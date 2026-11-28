@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | Apex Aminos</title>
+<meta name="description" content="Members-only sign in and request access. Access by approval. For research use only.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}html,body{overflow-x:clip}
+:root{--ink:#101112;--mut:#6b6e72;--line:#e3e4e5;--soft:#f3f3f2;--blue:#00A7D3;--pad:clamp(20px,4vw,56px)}
+body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:var(--ink);background:#fff;font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:64px;gap:40px}
+.logo img{height:32px;width:auto}
+nav.main{display:flex;gap:28px;font-size:14px}
+nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
+nav.main a[aria-current="page"]{opacity:1}
+.right{margin-left:auto;display:flex;gap:24px;font-size:14px;align-items:center}
+.right a.signin{opacity:.85}.right a.signin:hover{opacity:1}
+.right a.signin[aria-current="page"]{opacity:1}
+.menu{display:none;background:none;border:0;font:inherit;font-size:14px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;font-size:14px;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:.2s;cursor:pointer;font-family:inherit}
+.btn:hover{background:#2b2d30}
+.mnav{display:none;background:#fff;border-bottom:1px solid var(--line)}
+.mnav.is-open{display:block}
+.mnav a{display:block;padding:14px var(--pad);border-top:1px solid var(--line);font-size:15px}
+.intro{padding:clamp(56px,8vw,104px) 0 48px}
+.tag{font-size:13px;margin-bottom:14px;opacity:.7;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+.intro h1{font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.04em;margin-bottom:16px}
+.intro .lead{color:var(--mut);font-size:17px;max-width:520px}
+.auth{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.auth-col{padding:clamp(36px,5vw,64px) clamp(24px,4vw,56px);background:#fff}
+.auth-col + .auth-col{border-left:1px solid var(--line)}
+.eyebrow{font-size:13px;color:var(--mut);margin-bottom:10px}
+.auth-col h2{font-weight:400;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
+.auth-col .lead{color:var(--mut);font-size:15px;margin-bottom:28px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:13px;color:var(--mut)}
+.field input,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);height:44px;padding:0 12px;border-radius:0}
+.field textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0 22px;font-size:14px;line-height:1.4}
+.check input{margin-top:3px;flex:none;accent-color:var(--ink)}
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px}
+.form-row .btn{min-width:120px}
+.link{font:inherit;font-size:14px;color:var(--ink);border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
+.note{font-size:15px;line-height:1.5;background:var(--soft);padding:18px 18px}
+.note strong{font-weight:500}
+.hint{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
+.legal-line{font-size:12px;color:var(--mut);margin-top:36px}
+footer{background:#0b0c0d;color:#fff;padding:72px 0 36px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer .logo img{height:34px}
+footer p{color:#9a9da1;font-size:14px;margin-top:20px;max-width:340px}
+footer h4{font-weight:400;font-size:13px;color:#9a9da1;margin-bottom:14px}
+footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
+.legal{border-top:1px solid #26282b;margin-top:56px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:#7d8084}
+@media (max-width:1100px){
+ nav.main{display:none}.menu{display:block}
+ .right a.signin{display:none}
+}
+@media (min-width:1101px){
+ .mnav{display:none !important}
+}
+@media (max-width:760px){
+ header .wrap{height:56px;gap:16px}.logo img{height:24px}.right{gap:16px}
+ .right .btn{height:34px;padding:0 14px;font-size:13px}
+ .auth{grid-template-columns:1fr}
+ .auth-col + .auth-col{border-left:0;border-top:1px solid var(--line)}
+ .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="Apex Aminos home"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
+  <nav class="main" aria-label="Main">
+   <a href="index.html#catalog">Shop</a><a href="index.html#metabolic">Metabolic</a><a href="index.html#lab-testing">Lab testing</a><a href="index.html#ordering">Ordering</a><a href="index.html#about">About</a><a href="index.html#faq">Support</a>
+  </nav>
+  <div class="right">
+   <a class="signin" href="signin.html" aria-current="page">Sign in</a>
+   <a class="btn" href="index.html#contact">Get a quote</a>
+   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+ </div>
+</header>
+<nav class="mnav" id="mnav" hidden>
+ <a href="index.html#catalog">Shop</a>
+ <a href="index.html#metabolic">Metabolic</a>
+ <a href="index.html#lab-testing">Lab testing</a>
+ <a href="index.html#ordering">Ordering</a>
+ <a href="index.html#about">About</a>
+ <a href="index.html#faq">Support</a>
+ <a href="signin.html" aria-current="page">Sign in</a>
+ <a href="index.html#contact">Get a quote</a>
+</nav>
+
+<main>
+ <section class="intro">
+  <div class="wrap">
+   <div class="tag"><span class="dot"></span>Members only</div>
+   <h1>Access by approval.</h1>
+   <p class="lead">If you already have an account, sign in. If you're new, request access and we'll review your request.</p>
+  </div>
+ </section>
+
+ <!-- Preview mockup only. These forms do not send or store any data. Do not connect a backend. -->
+ <section class="auth" aria-label="Sign in and request access">
+  <div class="auth-col">
+   <div class="eyebrow">Returning customers</div>
+   <h2>Sign in</h2>
+   <p class="lead">Use the email on your account.</p>
+   <form id="signin-form" action="#" method="post" autocomplete="on">
+    <div class="field">
+     <label for="signin-email">Email</label>
+     <input id="signin-email" name="email" type="email" required autocomplete="username">
+    </div>
+    <div class="field">
+     <label for="signin-password">Password</label>
+     <input id="signin-password" name="password" type="password" required autocomplete="current-password">
+    </div>
+    <div class="form-row">
+     <button class="btn" type="submit">Sign in</button>
+     <button class="link" type="button" id="forgot-btn">Forgot password?</button>
+    </div>
+   </form>
+   <div class="note" id="signin-note" hidden></div>
+  </div>
+
+  <div class="auth-col">
+   <div class="eyebrow">New here</div>
+   <h2>Request access</h2>
+   <p class="lead">Tell us a little about yourself. We review every request.</p>
+   <form id="join-form" action="#" method="post" autocomplete="on">
+    <div class="field">
+     <label for="join-name">Name</label>
+     <input id="join-name" name="name" type="text" required autocomplete="name">
+    </div>
+    <div class="field">
+     <label for="join-email">Email</label>
+     <input id="join-email" name="email" type="email" required autocomplete="email">
+    </div>
+    <div class="field">
+     <label for="join-note">What you research, or your organization (optional)</label>
+     <textarea id="join-note" name="note" rows="3"></textarea>
+    </div>
+    <label class="check">
+     <input id="join-confirm" name="confirm" type="checkbox" required>
+     <span>I confirm this is for research use only, and that I am 18 or older.</span>
+    </label>
+    <div class="form-row">
+     <button class="btn" type="submit">Request access</button>
+    </div>
+   </form>
+   <div class="note" id="join-note-msg" hidden></div>
+  </div>
+ </section>
+
+ <div class="wrap">
+  <p class="legal-line">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance.</p>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="index.html"><img src="assets/logo-light.png" alt="Apex Aminos"></a><p>Research peptides, published lab reports, order tracking and real support, all in one place.</p></div>
+   <div class="col"><h4>Shop</h4><a href="index.html#catalog">All products</a><a href="index.html#catalog-metabolic">Metabolic</a><a href="index.html#catalog-peptides">Peptides</a><a href="index.html#catalog-blends">Blends</a></div>
+   <div class="col"><h4>Support</h4><a href="index.html#ordering">Shipping</a><a href="index.html#faq">FAQ</a><a href="signin.html" aria-current="page">Sign in</a></div>
+   <div class="col"><h4>Company</h4><a href="index.html#about">About us</a><a href="index.html#contact">Contact</a><a href="index.html#">Privacy policy</a><a href="index.html#">Terms</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Apex Aminos. All products are sold for research use only and are not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</span><span>Design mockup. Sample data and placeholder contact details.</span></div>
+ </div>
+</footer>
+
+<script>
+/* Preview mockup only. Do not send, store, or authenticate these forms. */
+(function(){
+  var menu = document.querySelector(".menu");
+  var mnav = document.getElementById("mnav");
+  if(menu && mnav){
+    menu.addEventListener("click", function(){
+      var open = !mnav.classList.contains("is-open");
+      mnav.classList.toggle("is-open", open);
+      mnav.hidden = !open;
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  }
+
+  function showNote(form, note, html){
+    form.hidden = true;
+    note.hidden = false;
+    note.innerHTML = html;
+    note.focus();
+  }
+
+  var signinForm = document.getElementById("signin-form");
+  var signinNote = document.getElementById("signin-note");
+  if(signinForm && signinNote){
+    signinNote.setAttribute("tabindex", "-1");
+    signinForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      showNote(signinForm, signinNote, "<strong>Member sign-in is coming soon.</strong> Nothing was sent or stored.");
+    });
+  }
+
+  var forgotBtn = document.getElementById("forgot-btn");
+  if(forgotBtn && signinNote && signinForm){
+    forgotBtn.addEventListener("click", function(){
+      showNote(signinForm, signinNote, "<strong>Password reset is not set up yet on this preview.</strong> Nothing was sent.");
+    });
+  }
+
+  var joinForm = document.getElementById("join-form");
+  var joinNote = document.getElementById("join-note-msg");
+  if(joinForm && joinNote){
+    joinNote.setAttribute("tabindex", "-1");
+    joinForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      showNote(joinForm, joinNote, "<strong>Request received.</strong> We review every request and will reach out. This preview does not send or store your request.");
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -29,6 +29,10 @@ nav.main{display:flex;gap:28px;font-size:14px}
 nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
 .right{margin-left:auto;display:flex;gap:24px;font-size:14px;align-items:center}
 .menu{display:none;background:none;border:0;font:inherit;font-size:14px;cursor:pointer}
+.right a.signin{opacity:.85}.right a.signin:hover{opacity:1}
+.mnav{display:none;background:#fff;border-bottom:1px solid var(--line)}
+.mnav.is-open{display:block}
+.mnav a{display:block;padding:14px var(--pad);border-top:1px solid var(--line);font-size:15px}
 /* buttons: small, square, quiet */
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;font-size:14px;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:.2s}
 .btn:hover{background:#2b2d30}
@@ -189,8 +193,12 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 .quote[data-step="3"] .quote-pane[data-step="3"]{display:block}
 body.quote-lock{overflow:hidden}
 /* responsive */
+@media (min-width:1101px){
+ .mnav{display:none !important}
+}
 @media (max-width:1100px){
  nav.main{display:none}.menu{display:block}
+ .right a.signin{display:none}
  .rail{grid-auto-columns:calc((100% - 16px)/2.3)}
  .cats{grid-template-columns:repeat(2,1fr)}
  .pgrid{grid-template-columns:repeat(2,1fr)}
@@ -257,11 +265,22 @@ body.quote-lock{overflow:hidden}
    <a href="#catalog">Shop</a><a href="#metabolic">Metabolic</a><a href="#lab-testing">Lab testing</a><a href="#ordering">Ordering</a><a href="#about">About</a><a href="#faq">Support</a>
   </nav>
   <div class="right">
+   <a class="signin" href="signin.html">Sign in</a>
    <a class="btn" href="#contact">Get a quote</a>
-   <button class="menu" aria-label="Open menu">Menu</button>
+   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
  </div>
 </header>
+<nav class="mnav" id="mnav" hidden>
+ <a href="#catalog">Shop</a>
+ <a href="#metabolic">Metabolic</a>
+ <a href="#lab-testing">Lab testing</a>
+ <a href="#ordering">Ordering</a>
+ <a href="#about">About</a>
+ <a href="#faq">Support</a>
+ <a href="signin.html">Sign in</a>
+ <a href="#contact">Get a quote</a>
+</nav>
 
 <main>
 <section class="hero h1">
@@ -599,7 +618,7 @@ body.quote-lock{overflow:hidden}
   <div class="fgrid">
    <div><a class="logo" href="#"><img src="assets/logo-light.png" alt="Apex Aminos"></a><p>Research peptides, published lab reports, order tracking and real support, all in one place.</p></div>
    <div class="col"><h4>Shop</h4><a href="#catalog">All products</a><a href="#catalog-metabolic">Metabolic</a><a href="#catalog-peptides">Peptides</a><a href="#catalog-blends">Blends</a></div>
-   <div class="col"><h4>Support</h4><a href="#ordering">Shipping</a><a href="#faq">FAQ</a></div>
+   <div class="col"><h4>Support</h4><a href="#ordering">Shipping</a><a href="#faq">FAQ</a><a href="signin.html">Sign in</a></div>
    <div class="col"><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
   </div>
   <div class="legal"><span>© 2026 Apex Aminos. All products are sold for research use only and are not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</span><span>Design mockup. Sample data and placeholder contact details.</span></div>
@@ -655,6 +674,19 @@ body.quote-lock{overflow:hidden}
  </div>
 </div>
 <script>
+(function(){
+  var menu = document.querySelector(".menu");
+  var mnav = document.getElementById("mnav");
+  if(menu && mnav){
+    menu.addEventListener("click", function(){
+      var open = !mnav.classList.contains("is-open");
+      mnav.classList.toggle("is-open", open);
+      mnav.hidden = !open;
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  }
+})();
 document.querySelectorAll(".sizes").forEach(function(group){
   group.addEventListener("click", function(e){
     var btn = e.target.closest("button");
