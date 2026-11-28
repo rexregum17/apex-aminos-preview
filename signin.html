@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in | Apex Aminos</title>
-<meta name="description" content="Members-only sign in and request access. Access by approval. For research use only.">
+<meta name="description" content="Welcome to Apex Aminos. Sign in or join by request. For research use only.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -139,7 +139,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 </style>
 </head>
 <body>
-<div class="banner">Members only · Access by approval · For research use only</div>
+<div class="banner">Welcome · Join by request · For research use only</div>
 <header>
  <div class="wrap">
   <a class="logo" href="index.html" aria-label="Apex Aminos home"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
@@ -166,17 +166,17 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 
 <main>
  <div class="hero-shell">
-  <section class="hero" aria-label="Members sign in">
+  <section class="hero" aria-label="Sign in or join">
    <div class="hero-row">
     <div class="hero-copy">
-     <p class="kicker">Members only</p>
-     <h1>Access by approval.</h1>
-     <p class="lead">If you already have an account, sign in. If you're new, request access and we'll review your request.</p>
+     <p class="kicker">Welcome</p>
+     <h1>Join by request.</h1>
+     <p class="lead">If you already have an account, sign in. If you're new, you can join by request.</p>
      <div class="actions">
       <button class="btn btn-light" type="button" data-panel="signin">Sign in</button>
       <button class="btn btn-ghost" type="button" data-panel="join">Request access</button>
      </div>
-     <p class="note">Accounts are opened after a review. This preview does not collect or store anything you enter.</p>
+     <p class="note">Joining is by request. This preview does not collect or store anything you enter.</p>
     </div>
 
     <!-- Preview mockup only. These forms do not send or store any data. Do not connect a backend. -->
@@ -206,7 +206,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 
      <div id="panel-join" hidden>
       <h2 id="join-heading">Request access</h2>
-      <p class="card-lead">We review every request.</p>
+      <p class="card-lead">A few questions, then you can create an account.</p>
       <!-- Preview mockup only. Scripted chat, no AI and no backend. Nothing is sent or stored. -->
       <div class="chat" id="join-chat">
        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Request access chat"></div>
@@ -254,12 +254,12 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
    <article>
     <div class="num">02</div>
     <h3>Request access</h3>
-    <p>If you're new, answer two short questions and create an account so we can review your request.</p>
+    <p>If you're new, answer two short questions and create an account.</p>
    </article>
    <article>
     <div class="num">03</div>
-    <h3>We review and reach out</h3>
-    <p>Every request is reviewed. If we can open an account, we'll get in touch.</p>
+    <h3>We'll be in touch</h3>
+    <p>We'll look at your request and get back to you.</p>
    </article>
   </div>
   <p class="legal-line">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance.</p>
@@ -324,7 +324,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     signinNote.setAttribute("tabindex", "-1");
     signinForm.addEventListener("submit", function(e){
       e.preventDefault();
-      showNote(signinForm, signinNote, "<strong>Member sign-in is coming soon.</strong> Nothing was sent or stored.");
+      showNote(signinForm, signinNote, "<strong>Sign-in is coming soon.</strong> Nothing was sent or stored.");
     });
   }
 
@@ -339,8 +339,8 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   var GREETING = "Hi. We'll ask two short questions, then you can create an account.";
   var Q1 = "How did you hear about us?";
   var Q2 = "What kind of research are you working on?";
-  var CLOSING = "Thanks, you're a good fit to apply. Create your account below.";
-  var Q1_CHIPS = ["Referral from a member", "Instagram", "X", "Google", "Other"];
+  var CLOSING = "Thanks! Create your account below.";
+  var Q1_CHIPS = ["Referral from a friend", "Instagram", "X", "Google", "Other"];
   var Q2_CHIPS = ["Academic lab", "Independent research", "Clinic or practice", "Other"];
 
   var chatLog = document.getElementById("chat-log");
@@ -542,7 +542,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     joinNote.setAttribute("tabindex", "-1");
     joinForm.addEventListener("submit", function(e){
       e.preventDefault();
-      showNote(joinForm, joinNote, "<strong>Request received.</strong> We review every request and will reach out. This preview does not send or store your request.");
+      showNote(joinForm, joinNote, "<strong>Request received.</strong> We'll be in touch. This preview does not send or store your request.");
     });
   }
 
