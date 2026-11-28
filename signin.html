@@ -39,7 +39,8 @@ nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
 .hero-shell{padding:16px 16px 0}
 .hero{position:relative;color:#fff;overflow:hidden;border-radius:28px;background:#101112 url(assets/signin-hero.webp) center 42% / cover no-repeat;min-height:560px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,18,.42) 0%,rgba(16,17,18,.66) 55%,rgba(16,17,18,.84) 100%)}
-.hero :focus-visible{outline-color:#fff}
+.hero-copy :focus-visible,.actions :focus-visible{outline-color:#fff}
+.hero-card :focus-visible{outline-color:var(--blue)}
 .hero-row{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;width:min(1160px,100%);margin-inline:auto;padding:72px clamp(24px,4vw,48px) 88px}
 .hero-copy{min-width:0}
 .kicker{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:16px}
@@ -73,6 +74,26 @@ nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
 .card-switch .link{color:var(--ink)}
 .msg{font-size:15px;line-height:1.5;background:var(--soft);padding:18px;margin:4px 0 8px}
 .msg strong{font-weight:500}
+.chat-log{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+.chat-row{display:flex;align-items:flex-end;gap:8px;max-width:100%}
+.chat-row.user{justify-content:flex-end}
+.chat-avatar{width:28px;height:28px;flex:none;object-fit:cover;background:#000}
+.chat-bubble{font-size:14px;line-height:1.45;padding:10px 12px;background:#fff;border:1px solid var(--line);max-width:85%;word-wrap:break-word}
+.chat-row.user .chat-bubble{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chat-dots{display:inline-flex;gap:5px;align-items:center;height:16px;min-width:32px}
+.chat-dots i{width:6px;height:6px;border-radius:50%;background:var(--mut);display:block;animation:chatdot 1s infinite ease-in-out}
+.chat-dots i:nth-child(2){animation-delay:.15s}
+.chat-dots i:nth-child(3){animation-delay:.3s}
+@keyframes chatdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.chat-dots i{animation:none;opacity:.7}}
+.chat-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{font:inherit;font-size:13px;line-height:1.3;padding:8px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.chip:hover{background:var(--soft)}
+.chat-type{display:flex;gap:8px;width:100%;margin:0 0 10px;align-items:center}
+.chat-type input{flex:1;min-width:0;height:44px;border:1px solid #d6d7d9;background:rgba(255,255,255,.78);padding:0 12px;font:inherit;font-size:14px;color:var(--ink)}
+.chat-type input:focus{outline:none;border-color:var(--ink);background:#fff}
+.chat-type .btn{height:44px;padding:0 14px;flex:none;font-size:14px}
+.chat-foot{margin-top:4px}
 .access{padding:88px 0 40px;text-align:center}
 .access h2{font-weight:400;font-size:clamp(32px,3.2vw,44px);letter-spacing:-.04em;line-height:1.12}
 .access .sub{color:var(--mut);font-size:17px;margin-top:12px;line-height:1.5}
@@ -185,27 +206,35 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 
      <div id="panel-join" hidden>
       <h2 id="join-heading">Request access</h2>
-      <p class="card-lead">Tell us a little about yourself. We review every request.</p>
-      <form id="join-form" action="#" method="post" autocomplete="on">
-       <div class="field">
-        <label for="join-name">Name</label>
-        <input id="join-name" name="name" type="text" required autocomplete="name">
-       </div>
-       <div class="field">
-        <label for="join-email">Email</label>
-        <input id="join-email" name="email" type="email" required autocomplete="email">
-       </div>
-       <div class="field">
-        <label for="join-note">What you research, or your organization (optional)</label>
-        <textarea id="join-note" name="note" rows="3"></textarea>
-       </div>
-       <label class="check">
-        <input id="join-confirm" name="confirm" type="checkbox" required>
-        <span>I confirm this is for research use only, and that I am 18 or older.</span>
-       </label>
-       <button class="btn btn-solid" type="submit">Request access</button>
-      </form>
-      <div class="msg" id="join-note-msg" hidden></div>
+      <p class="card-lead">We review every request.</p>
+      <!-- Preview mockup only. Scripted chat, no AI and no backend. Nothing is sent or stored. -->
+      <div class="chat" id="join-chat">
+       <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Request access chat"></div>
+       <div class="chat-prompts" id="chat-prompts"></div>
+       <form id="join-form" action="#" method="post" autocomplete="on" hidden>
+        <div class="field">
+         <label for="join-name">Name</label>
+         <input id="join-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="field">
+         <label for="join-email">Email</label>
+         <input id="join-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+         <label for="join-password">Password</label>
+         <input id="join-password" name="password" type="password" required autocomplete="new-password" minlength="8">
+        </div>
+        <label class="check">
+         <input id="join-confirm" name="confirm" type="checkbox" required>
+         <span>I confirm this is for research use only, and that I am 18 or older.</span>
+        </label>
+        <button class="btn btn-solid" type="submit">Request access</button>
+       </form>
+       <div class="msg" id="join-note-msg" hidden></div>
+      </div>
+      <div class="form-links chat-foot">
+       <button class="link" type="button" id="chat-restart">Start over</button>
+      </div>
       <p class="card-switch">Already have an account? <button class="link" type="button" data-panel="signin">Sign in</button></p>
      </div>
     </section>
@@ -225,7 +254,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
    <article>
     <div class="num">02</div>
     <h3>Request access</h3>
-    <p>If you're new, tell us your name, email, and optionally what you research.</p>
+    <p>If you're new, answer two short questions and create an account so we can review your request.</p>
    </article>
    <article>
     <div class="num">03</div>
@@ -274,13 +303,13 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     if(card && join && window.matchMedia("(max-width: 800px)").matches){
       card.scrollIntoView({behavior:"smooth", block:"nearest"});
     }
+    if(join) startChatIfNeeded();
   }
   document.querySelectorAll("[data-panel]").forEach(function(btn){
     btn.addEventListener("click", function(){
       showPanel(btn.getAttribute("data-panel"));
     });
   });
-  if(location.hash === "#join") showPanel("join");
 
   function showNote(form, note, html){
     form.hidden = true;
@@ -306,14 +335,223 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     });
   }
 
+  /* Preview mockup only. Scripted chat, no AI, no backend. Do not send or store answers. */
+  var GREETING = "Hi. We'll ask two short questions, then you can create an account.";
+  var Q1 = "How did you hear about us?";
+  var Q2 = "What kind of research are you working on?";
+  var CLOSING = "Thanks, you're a good fit to apply. Create your account below.";
+  var Q1_CHIPS = ["Referral from a member", "Instagram", "X", "Google", "Other"];
+  var Q2_CHIPS = ["Academic lab", "Independent research", "Clinic or practice", "Other"];
+
+  var chatLog = document.getElementById("chat-log");
+  var chatPrompts = document.getElementById("chat-prompts");
   var joinForm = document.getElementById("join-form");
   var joinNote = document.getElementById("join-note-msg");
+  var chatStarted = false;
+  var timers = [];
+  var skipDelays = false;
+
+  function preferLessMotion(){
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function later(ms, fn){
+    if(skipDelays || preferLessMotion()){ fn(); return; }
+    timers.push(setTimeout(fn, ms));
+  }
+  function clearTimers(){
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  function scrollLog(){
+    if(chatLog) chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function addBot(text){
+    var row = document.createElement("div");
+    row.className = "chat-row bot";
+    row.innerHTML = '<img class="chat-avatar" src="assets/favicon.png" width="28" height="28" alt="Apex Aminos"><p class="chat-bubble"></p>';
+    row.querySelector(".chat-bubble").textContent = text;
+    chatLog.appendChild(row);
+    scrollLog();
+    return row;
+  }
+  function addUser(text){
+    var row = document.createElement("div");
+    row.className = "chat-row user";
+    var bubble = document.createElement("p");
+    bubble.className = "chat-bubble";
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    chatLog.appendChild(row);
+    scrollLog();
+    return row;
+  }
+  function addTyping(){
+    var row = document.createElement("div");
+    row.className = "chat-row bot";
+    row.setAttribute("aria-hidden", "true");
+    row.innerHTML = '<img class="chat-avatar" src="assets/favicon.png" width="28" height="28" alt=""><p class="chat-bubble"><span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>';
+    chatLog.appendChild(row);
+    scrollLog();
+    return row;
+  }
+  function botThen(text, done){
+    var dots = addTyping();
+    later(700, function(){
+      if(dots && dots.parentNode) dots.parentNode.removeChild(dots);
+      addBot(text);
+      if(done) done();
+    });
+  }
+  function clearPrompts(){
+    if(chatPrompts) chatPrompts.innerHTML = "";
+  }
+  function showChips(labels, onPick){
+    clearPrompts();
+    labels.forEach(function(label){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = label;
+      btn.addEventListener("click", function(){ onPick(label); });
+      chatPrompts.appendChild(btn);
+    });
+  }
+  function showTypeField(placeholder, onSend){
+    var wrap = document.createElement("form");
+    wrap.className = "chat-type";
+    wrap.setAttribute("action", "#");
+    var input = document.createElement("input");
+    input.type = "text";
+    input.required = true;
+    input.maxLength = 120;
+    input.placeholder = placeholder;
+    input.setAttribute("aria-label", placeholder);
+    var send = document.createElement("button");
+    send.type = "submit";
+    send.className = "btn";
+    send.textContent = "Send";
+    wrap.appendChild(input);
+    wrap.appendChild(send);
+    wrap.addEventListener("submit", function(e){
+      e.preventDefault();
+      var value = (input.value || "").trim();
+      if(!value) return;
+      onSend(value);
+    });
+    chatPrompts.appendChild(wrap);
+    later(30, function(){ input.focus(); });
+  }
+
+  function askQ1(){
+    showChips(Q1_CHIPS, function(label){
+      if(label === "Other"){
+        clearPrompts();
+        showTypeField("Tell us in a few words", function(value){
+          clearPrompts();
+          addUser(value);
+          askQ2();
+        });
+        return;
+      }
+      clearPrompts();
+      addUser(label);
+      askQ2();
+    });
+  }
+  function askQ2(){
+    botThen(Q2, function(){
+      showChips(Q2_CHIPS, function(label){
+        if(label === "Other"){
+          clearPrompts();
+          showTypeField("Tell us in a few words", function(value){
+            clearPrompts();
+            addUser(value);
+            finishChat();
+          });
+          return;
+        }
+        clearPrompts();
+        addUser(label);
+        finishChat();
+      });
+      showTypeField("Or type a short answer", function(value){
+        clearPrompts();
+        addUser(value);
+        finishChat();
+      });
+    });
+  }
+  function finishChat(){
+    clearPrompts();
+    botThen(CLOSING, function(){
+      if(joinForm){
+        joinForm.hidden = false;
+        joinForm.reset();
+        later(30, function(){
+          var name = document.getElementById("join-name");
+          if(name) name.focus();
+        });
+      }
+    });
+  }
+
+  function resetJoinForm(){
+    if(joinForm){
+      joinForm.hidden = true;
+      joinForm.reset();
+    }
+    if(joinNote){
+      joinNote.hidden = true;
+      joinNote.innerHTML = "";
+    }
+  }
+  function startChat(opts){
+    opts = opts || {};
+    if(!chatLog || !chatPrompts) return;
+    clearTimers();
+    chatLog.innerHTML = "";
+    clearPrompts();
+    resetJoinForm();
+    chatStarted = true;
+    skipDelays = !!opts.instant || preferLessMotion();
+    if(opts.step === "signup"){
+      addBot(GREETING);
+      addBot(Q1);
+      addUser(opts.a1 || "Instagram");
+      addBot(Q2);
+      addUser(opts.a2 || "Independent research");
+      addBot(CLOSING);
+      if(joinForm) joinForm.hidden = false;
+      return;
+    }
+    botThen(GREETING, function(){
+      botThen(Q1, function(){ askQ1(); });
+    });
+  }
+  function startChatIfNeeded(){
+    if(!chatStarted) startChat();
+  }
+
+  var restartBtn = document.getElementById("chat-restart");
+  if(restartBtn){
+    restartBtn.addEventListener("click", function(){
+      startChat();
+    });
+  }
   if(joinForm && joinNote){
     joinNote.setAttribute("tabindex", "-1");
     joinForm.addEventListener("submit", function(e){
       e.preventDefault();
       showNote(joinForm, joinNote, "<strong>Request received.</strong> We review every request and will reach out. This preview does not send or store your request.");
     });
+  }
+
+  /* Preview helper: ?chat=q1 or ?chat=signup skips the typing pause for layout checks. */
+  var chatParam = new URLSearchParams(location.search).get("chat");
+  if(location.hash === "#join" || chatParam === "q1" || chatParam === "signup"){
+    showPanel("join");
+    if(chatParam === "q1") startChat({instant: true});
+    if(chatParam === "signup") startChat({instant: true, step: "signup"});
   }
 })();
 </script>
