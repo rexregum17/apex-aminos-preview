@@ -527,9 +527,9 @@ body.quote-lock{overflow:hidden}
  <div class="wrap">
   <div class="head"><div><div class="eyebrow">Shipping and ordering</div><h2 class="t">How ordering works</h2><p class="lead">Three simple steps, with updates the whole way.</p></div></div>
   <div class="three">
-   <div class="card"><div class="n">01</div><h3>Request a quote</h3><p>Tap "Get a quote" on any product, or email us with what you need.</p></div>
-   <div class="card"><div class="n">02</div><h3>Confirm and pay</h3><p>We confirm stock and your order, then send payment details.</p></div>
-   <div class="card"><div class="n">03</div><h3>Ships with tracking</h3><p>Your order ships with tracking and any test reports you requested.</p></div>
+   <div class="card"><div class="n">01</div><h3>Tell us what you need</h3><p>Pick your peptides, sizes and quantities.</p></div>
+   <div class="card"><div class="n">02</div><h3>We confirm stock and send you a payment link</h3><p>We check stock and send you a payment link.</p></div>
+   <div class="card"><div class="n">03</div><h3>Our U.S. warehouse ships your order and sends tracking</h3><p>It ships from our U.S. warehouse with tracking.</p></div>
   </div>
   <div class="facts">
    <div><b>U.S. stock</b><span>Fast domestic delivery from our U.S. inventory.</span></div>
@@ -621,9 +621,9 @@ body.quote-lock{overflow:hidden}
     <h2 id="quote-title">Here's how it works</h2>
     <p class="lead">Getting a quote takes three short steps. Then we'll take you to WhatsApp.</p>
     <ol class="quote-list">
-     <li><span class="n">01</span><div><h3>Tell us what you need</h3></div></li>
-     <li><span class="n">02</span><div><h3>We confirm the details and lab report</h3></div></li>
-     <li><span class="n">03</span><div><h3>It ships with tracking</h3></div></li>
+     <li><span class="n">01</span><div><h3>Tell us what you need</h3><p>Pick your peptides, sizes and quantities.</p></div></li>
+     <li><span class="n">02</span><div><h3>We confirm stock and send you a payment link</h3></div></li>
+     <li><span class="n">03</span><div><h3>Our U.S. warehouse ships your order and sends tracking</h3></div></li>
     </ol>
     <p class="quote-note">For research use only. Not for human consumption.</p>
    </div>
@@ -631,14 +631,14 @@ body.quote-lock{overflow:hidden}
     <h2 id="quote-title-2">What happens next</h2>
     <div class="quote-pick" data-quote-product hidden></div>
     <ol class="quote-list">
-     <li><span class="n">01</span><div><h3>Tell us what you need</h3><p>Send the product and size, or just describe what you're looking for. We'll continue on WhatsApp.</p></div></li>
-     <li><span class="n">02</span><div><h3>We confirm the details and lab report</h3><p>We'll confirm stock and packaging, and share the COA or lab report available for your lot.</p></div></li>
-     <li><span class="n">03</span><div><h3>It ships with tracking</h3><p>Once you confirm, your order ships with tracking. We'll keep you updated.</p></div></li>
+     <li><span class="n">01</span><div><h3>Tell us what you need</h3><p>Pick your peptides, sizes and quantities.</p></div></li>
+     <li><span class="n">02</span><div><h3>We confirm stock and send you a payment link</h3><p>We check stock and send you a payment link.</p></div></li>
+     <li><span class="n">03</span><div><h3>Our U.S. warehouse ships your order and sends tracking</h3><p>It ships from our U.S. warehouse with tracking.</p></div></li>
     </ol>
     <p class="quote-note">For research use only. Not for human consumption.</p>
    </div>
    <div class="quote-pane" data-step="3">
-    <p class="lead" data-quote-recap>You tell us what you need. We confirm the details and lab report. Then it ships with tracking.</p>
+    <p class="lead" data-quote-recap>You tell us what you need. We confirm stock and send you a payment link. Then our U.S. warehouse ships your order and sends tracking.</p>
     <h2 id="quote-title-3">Ready to go?</h2>
     <p class="lead" data-quote-cta-lead>We'll open WhatsApp with a short message ready for you to send.</p>
     <p class="quote-note">For research use only. Not for human consumption.</p>
@@ -717,7 +717,7 @@ document.querySelectorAll(".sizes").forEach(function(group){
       productBox.hidden = true;
       productBox.textContent = "";
     }
-    recapEl.textContent = "You tell us what you need. We confirm the details and lab report. Then it ships with tracking.";
+    recapEl.textContent = "You tell us what you need. We confirm stock and send you a payment link. Then our U.S. warehouse ships your order and sends tracking.";
     if(ctx.product && ctx.size){
       ctaLead.textContent = "We'll open WhatsApp with a short message ready for you to send. It will mention " + ctx.product + ", " + ctx.size + ".";
     }else if(ctx.product){
