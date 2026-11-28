@@ -17,13 +17,16 @@ html{scroll-behavior:smooth}html,body{overflow-x:clip}
 :root{--ink:#101112;--mut:#6b6e72;--line:#e3e4e5;--soft:#f3f3f2;--blue:#00A7D3;--pad:clamp(20px,4vw,56px)}
 body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:var(--ink);background:#fff;font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input,textarea{font:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.banner{background:var(--ink);color:#fff;text-align:center;font-size:13px;font-weight:500;letter-spacing:.02em;padding:10px 20px;line-height:1.4}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;height:64px;gap:40px}
 .logo img{height:32px;width:auto}
 nav.main{display:flex;gap:28px;font-size:14px}
 nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
-nav.main a[aria-current="page"]{opacity:1}
 .right{margin-left:auto;display:flex;gap:24px;font-size:14px;align-items:center}
 .right a.signin{opacity:.85}.right a.signin:hover{opacity:1}
 .right a.signin[aria-current="page"]{opacity:1}
@@ -33,31 +36,52 @@ nav.main a[aria-current="page"]{opacity:1}
 .mnav{display:none;background:#fff;border-bottom:1px solid var(--line)}
 .mnav.is-open{display:block}
 .mnav a{display:block;padding:14px var(--pad);border-top:1px solid var(--line);font-size:15px}
-.intro{padding:clamp(56px,8vw,104px) 0 48px}
-.tag{font-size:13px;margin-bottom:14px;opacity:.7;display:flex;align-items:center;gap:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
-.intro h1{font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.04em;margin-bottom:16px}
-.intro .lead{color:var(--mut);font-size:17px;max-width:520px}
-.auth{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.auth-col{padding:clamp(36px,5vw,64px) clamp(24px,4vw,56px);background:#fff}
-.auth-col + .auth-col{border-left:1px solid var(--line)}
-.eyebrow{font-size:13px;color:var(--mut);margin-bottom:10px}
-.auth-col h2{font-weight:400;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
-.auth-col .lead{color:var(--mut);font-size:15px;margin-bottom:28px}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.hero-shell{padding:16px 16px 0}
+.hero{position:relative;color:#fff;overflow:hidden;border-radius:28px;background:#101112 url(assets/signin-hero.webp) center 42% / cover no-repeat;min-height:560px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,18,.42) 0%,rgba(16,17,18,.66) 55%,rgba(16,17,18,.84) 100%)}
+.hero :focus-visible{outline-color:#fff}
+.hero-row{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;width:min(1160px,100%);margin-inline:auto;padding:72px clamp(24px,4vw,48px) 88px}
+.hero-copy{min-width:0}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:16px}
+.hero h1{color:#fff;font-weight:400;font-size:clamp(36px,4.4vw,58px);letter-spacing:-.045em;line-height:1.06;margin:0 0 20px;max-width:12ch}
+.hero .lead{font-size:18px;line-height:1.5;max-width:36ch;color:rgba(255,255,255,.8);margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.actions .btn{height:52px;padding:0 22px;font-size:15px}
+.btn-light{background:#fff;color:var(--ink);border-color:#fff}
+.btn-light:hover{background:#f3f3f2;border-color:#f3f3f2}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.hero .note{font-size:14px;margin-top:16px;color:rgba(255,255,255,.7);max-width:40ch}
+.hero-card{position:relative;background:rgba(255,255,255,.88);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 70px rgba(0,0,0,.38),0 4px 14px rgba(0,0,0,.16);padding:32px 28px 28px;color:var(--ink);overflow:hidden;border-radius:20px}
+.hero-card::before{content:"";position:absolute;left:8px;right:8px;top:0;height:46%;border-radius:16px 16px 80% 80%;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 70%,transparent 100%);pointer-events:none}
+.hero-card > *{position:relative;z-index:1}
+.hero-card h2{font-weight:400;font-size:28px;letter-spacing:-.04em;margin:0;padding-right:78px;line-height:1.1}
+.hero-card .card-lead{font-size:15px;color:var(--mut);margin:8px 0 20px;line-height:1.45}
+.badge{position:absolute;top:18px;right:18px;z-index:2;color:var(--mut);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);line-height:1}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .field label{font-size:13px;color:var(--mut)}
-.field input,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);height:44px;padding:0 12px;border-radius:0}
-.field textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
-.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0 22px;font-size:14px;line-height:1.4}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.78);border:1px solid #d6d7d9;height:52px;padding:0 16px}
+.field textarea{height:auto;min-height:88px;padding:12px 16px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0 18px;font-size:14px;line-height:1.4}
 .check input{margin-top:3px;flex:none;accent-color:var(--ink)}
-.form-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px}
-.form-row .btn{min-width:120px}
+.btn-solid{display:flex;width:100%;height:52px;margin-top:6px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:15px;box-shadow:0 8px 20px rgba(0,167,211,.32)}
+.btn-solid:hover{background:#0093bb;border-color:#0093bb}
+.form-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .link{font:inherit;font-size:14px;color:var(--ink);border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
-.note{font-size:15px;line-height:1.5;background:var(--soft);padding:18px 18px}
-.note strong{font-weight:500}
-.hint{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
-.legal-line{font-size:12px;color:var(--mut);margin-top:36px}
+.card-switch{font-size:14px;color:var(--mut);margin-top:16px}
+.card-switch .link{color:var(--ink)}
+.msg{font-size:15px;line-height:1.5;background:var(--soft);padding:18px;margin:4px 0 8px}
+.msg strong{font-weight:500}
+.access{padding:88px 0 40px;text-align:center}
+.access h2{font-weight:400;font-size:clamp(32px,3.2vw,44px);letter-spacing:-.04em;line-height:1.12}
+.access .sub{color:var(--mut);font-size:17px;margin-top:12px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:48px auto 0;text-align:left;width:min(1160px,100%);padding:0 var(--pad)}
+.steps article{border:1px solid var(--line);padding:28px 26px 30px;background:#fff}
+.steps .num{color:var(--blue);font-size:13px;font-weight:500;letter-spacing:.08em;margin-bottom:14px}
+.steps h3{font-weight:400;font-size:22px;letter-spacing:-.035em;margin:0 0 8px}
+.steps p{font-size:15px;line-height:1.5;color:var(--mut)}
+.legal-line{font-size:12px;color:var(--mut);margin:48px auto 0;max-width:640px;padding:0 var(--pad)}
 footer{background:#0b0c0d;color:#fff;padding:72px 0 36px}
 .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
 footer .logo img{height:34px}
@@ -65,23 +89,36 @@ footer p{color:#9a9da1;font-size:14px;margin-top:20px;max-width:340px}
 footer h4{font-weight:400;font-size:13px;color:#9a9da1;margin-bottom:14px}
 footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 .legal{border-top:1px solid #26282b;margin-top:56px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:#7d8084}
+@media (min-width:1101px){
+ .mnav{display:none !important}
+}
 @media (max-width:1100px){
  nav.main{display:none}.menu{display:block}
  .right a.signin{display:none}
 }
-@media (min-width:1101px){
- .mnav{display:none !important}
+@media (max-width:800px){
+ .hero{border-radius:22px;min-height:0}
+ .hero-shell{padding:12px 12px 0}
+ .hero-row{grid-template-columns:1fr;padding:48px 22px 56px;gap:32px}
+ .hero h1{max-width:none;font-size:38px}
+ .actions{flex-direction:column;align-items:stretch}
+ .actions .btn{width:100%}
+ .steps{grid-template-columns:1fr}
+ .access{padding:64px 0 28px}
 }
 @media (max-width:760px){
  header .wrap{height:56px;gap:16px}.logo img{height:24px}.right{gap:16px}
  .right .btn{height:34px;padding:0 14px;font-size:13px}
- .auth{grid-template-columns:1fr}
- .auth-col + .auth-col{border-left:0;border-top:1px solid var(--line)}
  .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+ .hero h1{font-size:34px}
+ .hero .lead{font-size:16px}
 }
 </style>
 </head>
 <body>
+<div class="banner">Members only · Access by approval · For research use only</div>
 <header>
  <div class="wrap">
   <a class="logo" href="index.html" aria-label="Apex Aminos home"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
@@ -107,69 +144,97 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 </nav>
 
 <main>
- <section class="intro">
-  <div class="wrap">
-   <div class="tag"><span class="dot"></span>Members only</div>
-   <h1>Access by approval.</h1>
-   <p class="lead">If you already have an account, sign in. If you're new, request access and we'll review your request.</p>
-  </div>
- </section>
+ <div class="hero-shell">
+  <section class="hero" aria-label="Members sign in">
+   <div class="hero-row">
+    <div class="hero-copy">
+     <p class="kicker">Members only</p>
+     <h1>Access by approval.</h1>
+     <p class="lead">If you already have an account, sign in. If you're new, request access and we'll review your request.</p>
+     <div class="actions">
+      <button class="btn btn-light" type="button" data-panel="signin">Sign in</button>
+      <button class="btn btn-ghost" type="button" data-panel="join">Request access</button>
+     </div>
+     <p class="note">Accounts are opened after a review. This preview does not collect or store anything you enter.</p>
+    </div>
 
- <!-- Preview mockup only. These forms do not send or store any data. Do not connect a backend. -->
- <section class="auth" aria-label="Sign in and request access">
-  <div class="auth-col">
-   <div class="eyebrow">Returning customers</div>
-   <h2>Sign in</h2>
-   <p class="lead">Use the email on your account.</p>
-   <form id="signin-form" action="#" method="post" autocomplete="on">
-    <div class="field">
-     <label for="signin-email">Email</label>
-     <input id="signin-email" name="email" type="email" required autocomplete="username">
-    </div>
-    <div class="field">
-     <label for="signin-password">Password</label>
-     <input id="signin-password" name="password" type="password" required autocomplete="current-password">
-    </div>
-    <div class="form-row">
-     <button class="btn" type="submit">Sign in</button>
-     <button class="link" type="button" id="forgot-btn">Forgot password?</button>
-    </div>
-   </form>
-   <div class="note" id="signin-note" hidden></div>
-  </div>
+    <!-- Preview mockup only. These forms do not send or store any data. Do not connect a backend. -->
+    <section class="hero-card" aria-label="Sign in and request access">
+     <span class="badge">Preview</span>
 
-  <div class="auth-col">
-   <div class="eyebrow">New here</div>
-   <h2>Request access</h2>
-   <p class="lead">Tell us a little about yourself. We review every request.</p>
-   <form id="join-form" action="#" method="post" autocomplete="on">
-    <div class="field">
-     <label for="join-name">Name</label>
-     <input id="join-name" name="name" type="text" required autocomplete="name">
-    </div>
-    <div class="field">
-     <label for="join-email">Email</label>
-     <input id="join-email" name="email" type="email" required autocomplete="email">
-    </div>
-    <div class="field">
-     <label for="join-note">What you research, or your organization (optional)</label>
-     <textarea id="join-note" name="note" rows="3"></textarea>
-    </div>
-    <label class="check">
-     <input id="join-confirm" name="confirm" type="checkbox" required>
-     <span>I confirm this is for research use only, and that I am 18 or older.</span>
-    </label>
-    <div class="form-row">
-     <button class="btn" type="submit">Request access</button>
-    </div>
-   </form>
-   <div class="note" id="join-note-msg" hidden></div>
-  </div>
- </section>
+     <div id="panel-signin">
+      <h2 id="signin-heading">Sign in</h2>
+      <p class="card-lead">Use the email on your account.</p>
+      <form id="signin-form" action="#" method="post" autocomplete="on">
+       <div class="field">
+        <label for="signin-email">Email</label>
+        <input id="signin-email" name="email" type="email" required autocomplete="username">
+       </div>
+       <div class="field">
+        <label for="signin-password">Password</label>
+        <input id="signin-password" name="password" type="password" required autocomplete="current-password">
+       </div>
+       <button class="btn btn-solid" type="submit">Sign in</button>
+       <div class="form-links">
+        <button class="link" type="button" id="forgot-btn">Forgot password?</button>
+       </div>
+      </form>
+      <div class="msg" id="signin-note" hidden></div>
+      <p class="card-switch">New here? <button class="link" type="button" data-panel="join">Request access</button></p>
+     </div>
 
- <div class="wrap">
-  <p class="legal-line">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance.</p>
+     <div id="panel-join" hidden>
+      <h2 id="join-heading">Request access</h2>
+      <p class="card-lead">Tell us a little about yourself. We review every request.</p>
+      <form id="join-form" action="#" method="post" autocomplete="on">
+       <div class="field">
+        <label for="join-name">Name</label>
+        <input id="join-name" name="name" type="text" required autocomplete="name">
+       </div>
+       <div class="field">
+        <label for="join-email">Email</label>
+        <input id="join-email" name="email" type="email" required autocomplete="email">
+       </div>
+       <div class="field">
+        <label for="join-note">What you research, or your organization (optional)</label>
+        <textarea id="join-note" name="note" rows="3"></textarea>
+       </div>
+       <label class="check">
+        <input id="join-confirm" name="confirm" type="checkbox" required>
+        <span>I confirm this is for research use only, and that I am 18 or older.</span>
+       </label>
+       <button class="btn btn-solid" type="submit">Request access</button>
+      </form>
+      <div class="msg" id="join-note-msg" hidden></div>
+      <p class="card-switch">Already have an account? <button class="link" type="button" data-panel="signin">Sign in</button></p>
+     </div>
+    </section>
+   </div>
+  </section>
  </div>
+
+ <section class="access" aria-labelledby="access-heading">
+  <h2 id="access-heading">How access works</h2>
+  <p class="sub">A short path for returning customers and new requests.</p>
+  <div class="steps">
+   <article>
+    <div class="num">01</div>
+    <h3>Sign in</h3>
+    <p>If you already have an account, use the email and password on file.</p>
+   </article>
+   <article>
+    <div class="num">02</div>
+    <h3>Request access</h3>
+    <p>If you're new, tell us your name, email, and optionally what you research.</p>
+   </article>
+   <article>
+    <div class="num">03</div>
+    <h3>We review and reach out</h3>
+    <p>Every request is reviewed. If we can open an account, we'll get in touch.</p>
+   </article>
+  </div>
+  <p class="legal-line">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance.</p>
+ </section>
 </main>
 
 <footer>
@@ -198,6 +263,24 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
       menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
   }
+
+  var panelSignin = document.getElementById("panel-signin");
+  var panelJoin = document.getElementById("panel-join");
+  function showPanel(name){
+    var join = name === "join";
+    if(panelSignin) panelSignin.hidden = join;
+    if(panelJoin) panelJoin.hidden = !join;
+    var card = document.querySelector(".hero-card");
+    if(card && join && window.matchMedia("(max-width: 800px)").matches){
+      card.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+  }
+  document.querySelectorAll("[data-panel]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      showPanel(btn.getAttribute("data-panel"));
+    });
+  });
+  if(location.hash === "#join") showPanel("join");
 
   function showNote(form, note, html){
     form.hidden = true;
