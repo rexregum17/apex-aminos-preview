@@ -148,6 +148,46 @@ footer p{color:#9a9da1;font-size:14px;margin-top:20px;max-width:340px}
 footer h4{font-weight:400;font-size:13px;color:#9a9da1;margin-bottom:14px}
 footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 .legal{border-top:1px solid #26282b;margin-top:56px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:#7d8084}
+
+/* quote modal */
+.quote{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
+.quote.is-open{display:flex}
+.quote-bg{position:absolute;inset:0;background:rgba(16,17,18,.52)}
+.quote-panel{position:relative;background:#fff;width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow:auto;display:flex;flex-direction:column}
+.quote-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.quote-prog{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:14px}
+.quote-dots{display:flex;gap:6px}
+.quote-dots i{display:block;width:22px;height:3px;background:var(--line)}
+.quote-dots i.on{background:var(--ink)}
+.quote-x{width:40px;height:40px;border:0;background:none;font:inherit;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.quote-x:hover{background:var(--soft)}
+.quote-body{padding:32px 28px 8px;flex:1}
+.quote-body h2{font-weight:400;font-size:clamp(28px,4.2vw,40px);letter-spacing:-.04em;line-height:1.08;margin-bottom:12px}.quote-body h2:focus{outline:none}
+.quote-body .lead{color:var(--mut);font-size:16px;max-width:none;margin-top:0}
+.quote-pick{background:var(--soft);padding:14px 16px;margin:0 0 24px;font-size:15px}
+.quote-pick b{font-weight:500}
+.quote-list{list-style:none;margin:26px 0 0;display:grid;gap:18px}
+.quote-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.quote-list .n{font-size:13px;color:var(--mut);padding-top:3px}
+.quote-list h3{font-weight:400;font-size:18px;letter-spacing:-.02em;line-height:1.25}
+.quote-list p{color:var(--mut);font-size:15px;margin-top:4px}
+.quote-note{font-size:12px;color:var(--mut);margin-top:28px}
+.quote-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 28px 28px;position:sticky;bottom:0;background:#fff}
+.quote-nav [data-quote-next]{margin-left:auto;min-width:112px}
+.quote-nav .btn{min-width:112px}
+.quote-nav .btn[hidden],.quote-back[hidden]{display:none}
+.quote-cta{display:none}
+.quote[data-step="3"] .quote-nav{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px 16px}
+.quote[data-step="3"] .quote-cta{display:contents}
+.quote[data-step="3"] [data-quote-wa]{grid-column:1/-1;grid-row:1;height:48px;padding:0 24px;width:100%;font-size:15px}
+.quote[data-step="3"] [data-quote-back]{grid-row:2;justify-self:start}
+.quote[data-step="3"] .quote-skip{grid-row:2;justify-self:end}
+.quote-skip{font:inherit;font-size:14px;color:var(--mut);border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
+.quote-pane{display:none}
+.quote[data-step="1"] .quote-pane[data-step="1"],
+.quote[data-step="2"] .quote-pane[data-step="2"],
+.quote[data-step="3"] .quote-pane[data-step="3"]{display:block}
+body.quote-lock{overflow:hidden}
 /* responsive */
 @media (max-width:1100px){
  nav.main{display:none}.menu{display:block}
@@ -178,6 +218,14 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
  .who div{grid-template-columns:1fr;gap:4px}
  .ways a{grid-template-columns:96px 1fr}.ways i{display:none}
  .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+}
+
+@media (max-width:760px){
+ .quote{padding:0;align-items:stretch}
+ .quote-panel{max-width:none;max-height:100dvh;min-height:100dvh}
+ .quote-bar,.quote-body,.quote-nav{padding-left:20px;padding-right:20px}
+ .quote-body{padding-top:28px}
+ .quote-nav{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 </head>
@@ -557,6 +605,55 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   <div class="legal"><span>© 2026 Apex Aminos. All products are sold for research use only and are not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</span><span>Design mockup. Sample data and placeholder contact details.</span></div>
  </div>
 </footer>
+
+<div class="quote" id="quote" data-step="1" hidden>
+ <div class="quote-bg" data-quote-close></div>
+ <div class="quote-panel" role="dialog" aria-modal="true" aria-labelledby="quote-title" tabindex="-1">
+  <div class="quote-bar">
+   <div class="quote-prog">
+    <span class="quote-count" aria-live="polite">1 of 3</span>
+    <span class="quote-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+   </div>
+   <button type="button" class="quote-x" aria-label="Close" data-quote-close>&times;</button>
+  </div>
+  <div class="quote-body">
+   <div class="quote-pane" data-step="1">
+    <h2 id="quote-title">Here's how it works</h2>
+    <p class="lead">Getting a quote takes three short steps. Then we'll take you to WhatsApp.</p>
+    <ol class="quote-list">
+     <li><span class="n">01</span><div><h3>Tell us what you need</h3></div></li>
+     <li><span class="n">02</span><div><h3>We confirm the details and lab report</h3></div></li>
+     <li><span class="n">03</span><div><h3>It ships with tracking</h3></div></li>
+    </ol>
+    <p class="quote-note">For research use only. Not for human consumption.</p>
+   </div>
+   <div class="quote-pane" data-step="2">
+    <h2 id="quote-title-2">What happens next</h2>
+    <div class="quote-pick" data-quote-product hidden></div>
+    <ol class="quote-list">
+     <li><span class="n">01</span><div><h3>Tell us what you need</h3><p>Send the product and size, or just describe what you're looking for. We'll continue on WhatsApp.</p></div></li>
+     <li><span class="n">02</span><div><h3>We confirm the details and lab report</h3><p>We'll confirm stock and packaging, and share the COA or lab report available for your lot.</p></div></li>
+     <li><span class="n">03</span><div><h3>It ships with tracking</h3><p>Once you confirm, your order ships with tracking. We'll keep you updated.</p></div></li>
+    </ol>
+    <p class="quote-note">For research use only. Not for human consumption.</p>
+   </div>
+   <div class="quote-pane" data-step="3">
+    <p class="lead" data-quote-recap>You tell us what you need. We confirm the details and lab report. Then it ships with tracking.</p>
+    <h2 id="quote-title-3">Ready to go?</h2>
+    <p class="lead" data-quote-cta-lead>We'll open WhatsApp with a short message ready for you to send.</p>
+    <p class="quote-note">For research use only. Not for human consumption.</p>
+   </div>
+  </div>
+  <div class="quote-nav">
+   <button type="button" class="btn ghost quote-back" data-quote-back hidden>Back</button>
+   <button type="button" class="btn" data-quote-next>Next</button>
+   <div class="quote-cta">
+    <a class="btn" data-quote-wa href="#" target="_blank" rel="noopener noreferrer">Start my quote on WhatsApp</a>
+    <button type="button" class="quote-skip" data-quote-close>Not yet</button>
+   </div>
+  </div>
+ </div>
+</div>
 <script>
 document.querySelectorAll(".sizes").forEach(function(group){
   group.addEventListener("click", function(e){
@@ -567,6 +664,210 @@ document.querySelectorAll(".sizes").forEach(function(group){
     });
   });
 });
+
+(function(){
+  var root = document.getElementById("quote");
+  if(!root) return;
+  var panel = root.querySelector(".quote-panel");
+  var countEl = root.querySelector(".quote-count");
+  var dots = root.querySelectorAll(".quote-dots i");
+  var backBtn = root.querySelector("[data-quote-back]");
+  var nextBtn = root.querySelector("[data-quote-next]");
+  var titleEls = {
+    1: root.querySelector("#quote-title"),
+    2: root.querySelector("#quote-title-2"),
+    3: root.querySelector("#quote-title-3")
+  };
+  var productBox = root.querySelector("[data-quote-product]");
+  var recapEl = root.querySelector("[data-quote-recap]");
+  var ctaLead = root.querySelector("[data-quote-cta-lead]");
+  var waLink = root.querySelector("[data-quote-wa]");
+  var lastFocus = null;
+  var step = 1;
+  var ctx = {product: "", size: ""};
+
+  // Replace this placeholder WhatsApp number with the live number when it's ready.
+  var WHATSAPP_NUMBER = "10000000000";
+
+  function packSize(size){
+    if(!size) return "";
+    if(/vial/i.test(size)) return size;
+    return size + ", 10 vials";
+  }
+
+  function productLine(){
+    if(!ctx.product) return "";
+    var size = ctx.size ? packSize(ctx.size) : "";
+    if(size) return "You're asking about " + ctx.product + ", " + size + ".";
+    return "You're asking about " + ctx.product + ". We can confirm the size with you.";
+  }
+
+  function updateCopy(){
+    var line = productLine();
+    if(line){
+      productBox.hidden = false;
+      productBox.textContent = "";
+      var safeName = document.createElement("b");
+      safeName.textContent = ctx.product;
+      var parts = line.split(ctx.product);
+      if(parts[0]) productBox.appendChild(document.createTextNode(parts[0]));
+      productBox.appendChild(safeName);
+      if(parts[1]) productBox.appendChild(document.createTextNode(parts[1]));
+    }else{
+      productBox.hidden = true;
+      productBox.textContent = "";
+    }
+    recapEl.textContent = "You tell us what you need. We confirm the details and lab report. Then it ships with tracking.";
+    if(ctx.product && ctx.size){
+      ctaLead.textContent = "We'll open WhatsApp with a short message ready for you to send. It will mention " + ctx.product + ", " + ctx.size + ".";
+    }else if(ctx.product){
+      ctaLead.textContent = "We'll open WhatsApp with a short message ready for you to send. It will mention " + ctx.product + ".";
+    }else{
+      ctaLead.textContent = "We'll open WhatsApp with a short message ready for you to send.";
+    }
+    var msg = "Hi, I would like a quote";
+    if(ctx.product && ctx.size) msg += " for " + ctx.product + ", " + packSize(ctx.size);
+    else if(ctx.product) msg += " for " + ctx.product;
+    msg += ". For research use only.";
+    waLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+  }
+
+  function setStep(n){
+    step = Math.max(1, Math.min(3, n));
+    root.setAttribute("data-step", String(step));
+    countEl.textContent = step + " of 3";
+    dots.forEach(function(dot, i){ dot.classList.toggle("on", i < step); });
+    backBtn.hidden = step === 1;
+    nextBtn.hidden = step === 3;
+    var title = titleEls[step];
+    if(title){
+      root.querySelector(".quote-panel").setAttribute("aria-labelledby", title.id);
+      title.setAttribute("tabindex", "-1");
+      title.focus();
+    }
+    updateCopy();
+  }
+
+  function focusables(){
+    return Array.prototype.filter.call(
+      panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      function(el){
+        if(el.hidden || el.getAttribute("hidden") !== null) return false;
+        if(el.closest(".quote-pane") && el.closest(".quote-pane").offsetParent === null) return false;
+        if(el.offsetParent === null && el !== panel) return false;
+        return true;
+      }
+    );
+  }
+
+  function openQuote(opts){
+    opts = opts || {};
+    ctx.product = opts.product || "";
+    ctx.size = opts.size || "";
+    lastFocus = document.activeElement;
+    root.hidden = false;
+    root.classList.add("is-open");
+    document.body.classList.add("quote-lock");
+    setStep(opts.step || 1);
+    updateCopy();
+  }
+
+  function closeQuote(){
+    root.classList.remove("is-open");
+    root.hidden = true;
+    document.body.classList.remove("quote-lock");
+    if(location.hash.indexOf("quote-step") === 1){
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function contextFromTrigger(el){
+    var card = el.closest(".pcard") || el.closest(".tile");
+    if(!card) return {product:"", size:""};
+    var nameEl = card.querySelector("h3");
+    var product = nameEl ? nameEl.textContent.trim() : "";
+    var picked = card.querySelector('.sizes button[aria-pressed="true"]');
+    var size = picked ? picked.textContent.trim() : "";
+    if(!size){
+      var chips = card.querySelectorAll(".sizes button");
+      if(chips.length === 1) size = chips[0].textContent.trim();
+    }
+    if(!size){
+      var meta = card.querySelector(".meta");
+      var m = meta ? meta.textContent.trim() : "";
+      // Single-size cards often look like "10 mg, 10 vials" or "10 mg/vial, 10 vials"
+      if(m && !/\band\b/.test(m) && (m.match(/\d/g) || []).join("").length <= 4){
+        size = m.replace(/,?\s*10 vials( per kit)?/i, "").replace(/\s*per kit/i, "").trim();
+        if(/^\d/.test(m) || /mg/i.test(m)) size = size;
+        else size = "";
+      }
+    }
+    return {product: product, size: size};
+  }
+
+  document.addEventListener("click", function(e){
+    var trigger = e.target.closest("a, button");
+    if(trigger && trigger.textContent.trim() === "Get a quote"){
+      e.preventDefault();
+      var ctxFrom = contextFromTrigger(trigger);
+      openQuote({step: 1, product: ctxFrom.product, size: ctxFrom.size});
+      return;
+    }
+    if(e.target.closest("[data-quote-close]")){
+      e.preventDefault();
+      closeQuote();
+      return;
+    }
+    if(e.target.closest("[data-quote-next]")){
+      setStep(step + 1);
+      return;
+    }
+    if(e.target.closest("[data-quote-back]")){
+      setStep(step - 1);
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(!root.classList.contains("is-open")) return;
+    if(e.key === "Escape"){
+      e.preventDefault();
+      closeQuote();
+      return;
+    }
+    if(e.key !== "Tab") return;
+    var list = focusables();
+    if(!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if(e.shiftKey && document.activeElement === first){
+      e.preventDefault();
+      last.focus();
+    }else if(!e.shiftKey && document.activeElement === last){
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  function parseQuoteHash(){
+    var raw = location.hash.replace(/^#/, "");
+    if(raw.indexOf("quote-step-") !== 0) return null;
+    var parts = raw.split("?");
+    var n = parseInt(parts[0].replace("quote-step-", ""), 10);
+    var params = new URLSearchParams(parts[1] || "");
+    if(!n || n < 1 || n > 3) return null;
+    return {step: n, product: params.get("product") || "", size: params.get("size") || ""};
+  }
+
+  var fromHash = parseQuoteHash();
+  if(fromHash) openQuote(fromHash);
+  window.addEventListener("hashchange", function(){
+    var next = parseQuoteHash();
+    if(next) openQuote(next);
+    else if(root.classList.contains("is-open")) closeQuote();
+  });
+})();
 </script>
+
 </body>
 </html>
