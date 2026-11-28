@@ -57,7 +57,7 @@ h2.t{font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-sp
 /* model-style product tiles */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*16px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .tile{scroll-snap-align:start;display:flex;flex-direction:column}
-.shot{background:var(--soft);aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}
+.shot{background:#e8e6e3;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
 .shot.dk{background:linear-gradient(180deg,#26282b,#0f1011)}
 .shot svg{width:34%;margin-bottom:16%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}
 .shot .badge{position:absolute;top:14px;left:14px;font-size:12px;background:#fff;padding:4px 9px}
@@ -69,10 +69,26 @@ h2.t{font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-sp
 .tile .row a:first-child{border-bottom:1px solid var(--ink)}
 .tile .row a+a{color:var(--mut)}
 /* categories */
-.cats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin-top:56px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
 .cats a{padding:22px 0 0;font-size:20px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;border-right:1px solid var(--line);padding-right:20px;margin-right:20px}
 .cats a:last-child{border:0}
 .cats span{font-size:13px;color:var(--mut)}
+
+/* catalog */
+.cat-block{padding-top:72px}
+.cat-block:first-of-type{padding-top:8px}
+.cat-block>h3{font-weight:400;font-size:13px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+.pcard{display:flex;flex-direction:column;min-height:100%}
+.pcard .cat{font-size:12px;color:var(--mut)}
+.pcard h3{font-weight:400;font-size:22px;letter-spacing:-.025em;margin:2px 0 8px;line-height:1.2}
+.pcard .meta{font-size:13px;color:var(--mut)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.sizes button{height:32px;padding:0 11px;font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.sizes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.pcard .row{display:flex;gap:16px;margin-top:auto;padding-top:8px;font-size:14px}
+.pcard .row a:first-child{border-bottom:1px solid var(--ink)}
+.pcard .row a+a{color:var(--mut)}
 /* lab split */
 .split{display:grid;grid-template-columns:1.15fr 1fr;min-height:640px;background:var(--soft)}
 .split .img{background:url(assets/lab.jpg) center/cover}
@@ -136,7 +152,8 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 @media (max-width:1100px){
  nav.main{display:none}.menu{display:block}
  .rail{grid-auto-columns:calc((100% - 16px)/2.3)}
- .cats{grid-template-columns:repeat(3,1fr)}
+ .cats{grid-template-columns:repeat(2,1fr)}
+ .pgrid{grid-template-columns:repeat(2,1fr)}
  .cats a{border-right:0;margin-right:0;padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
 }
 @media (max-width:760px){
@@ -151,6 +168,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
  .hero p{font-size:16px}
  .rail{grid-auto-columns:78%}
  .cats{grid-template-columns:1fr}.cats a{padding:16px 0}
+ .pgrid{grid-template-columns:1fr}
  .split{grid-template-columns:1fr}.split .img{min-height:280px}
  .rep dl{grid-template-columns:repeat(2,auto)}
  .three,.facts,.reviews{grid-template-columns:1fr}
@@ -188,7 +206,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
  <div class="wrap">
   <a class="logo" href="#" aria-label="Apex Aminos home"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
   <nav class="main" aria-label="Main">
-   <a href="#products">Peptides</a><a href="#metabolic">Metabolic</a><a href="#lab-testing">Lab testing</a><a href="#ordering">Ordering</a><a href="#about">About</a><a href="#faq">Support</a>
+   <a href="#catalog">Shop</a><a href="#metabolic">Metabolic</a><a href="#lab-testing">Lab testing</a><a href="#ordering">Ordering</a><a href="#about">About</a><a href="#faq">Support</a>
   </nav>
   <div class="right">
    <a class="btn" href="#contact">Get a quote</a>
@@ -203,7 +221,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   <div class="tag"><span class="dot"></span>Lab tested. U.S. stocked.</div>
   <h1>Research peptides,<br>proven by the lab.</h1>
   <p>Browse the catalog, pick what you need and get a quote from our team. Real support from first question to tracking at your door.</p>
-  <div class="ctas"><a class="btn" href="#products">Shop peptides</a><a class="btn ghost" href="#lab-testing">View lab reports</a></div>
+  <div class="ctas"><a class="btn" href="#catalog">Shop peptides</a><a class="btn ghost" href="#lab-testing">View lab reports</a></div>
  </div>
  <div class="foot wrap">For research use only. Not for human consumption.</div>
 </section>
@@ -211,9 +229,9 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 <section class="hero h2 on-dark" id="metabolic">
  <div class="wrap">
   <div class="tag"><span class="dot"></span>Metabolic line</div>
-  <h2>Semaglutide. Tirzepatide.<br>Retatrutide.</h2>
+  <h2>Retatrutide.<br>Tirzepatide.</h2>
   <p>Our most requested research compounds, with batch reports available from support for every order.</p>
-  <div class="ctas"><a class="btn" href="#products">Shop metabolic</a><a class="btn ghost" href="#contact">Get a quote</a></div>
+  <div class="ctas"><a class="btn" href="#catalog-metabolic">Shop metabolic</a><a class="btn ghost" href="#contact">Get a quote</a></div>
  </div>
  <div class="foot wrap">For research use only. Batch reports on request.</div>
 </section>
@@ -221,21 +239,224 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 <section class="s" id="products">
  <div class="wrap">
   <div class="head">
-   <div><div class="eyebrow">Shop</div><h2 class="t">Popular products</h2><p class="lead">Our customers' top picks. Tap "Get a quote" on any of them to get started.</p></div>
-   <a class="link" href="#">See all 82 products</a>
+   <div><div class="eyebrow">Shop</div><h2 class="t">Popular products</h2><p class="lead">A few of the research compounds people ask about most. Tap "Get a quote" to get started.</p></div>
+   <a class="link" href="#catalog">See all 25 products</a>
   </div>
   <div class="rail">
-   <article class="tile"><div class="shot dk"><span class="badge">Report on request</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Metabolic</div><h3>Semaglutide</h3><div class="meta">Batch report available from support</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
-   <article class="tile"><div class="shot dk"><span class="badge">Report on request</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Metabolic</div><h3>Tirzepatide</h3><div class="meta">Batch report available from support</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
-   <article class="tile"><div class="shot dk"><span class="badge">Report on request</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Metabolic</div><h3>Retatrutide</h3><div class="meta">Batch report available from support</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
-   <article class="tile"><div class="shot"><span class="badge">Report on request</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Peptide</div><h3>BPC-157</h3><div class="meta">Batch report available from support</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
-   <article class="tile"><div class="shot"><span class="badge">Report on request</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Peptide</div><h3>TB-500</h3><div class="meta">Thymosin B4 acetate. Report from support</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
-   <article class="tile"><div class="shot"><span class="badge">Report published</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Peptide</div><h3>GHK-Cu</h3><div class="meta">Published report: 100mg, Lot CU100</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
-   <article class="tile"><div class="shot"><span class="badge">Report published</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Compound</div><h3>Glutathione</h3><div class="meta">Published report: 600mg, Lot GGT600</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
-   <article class="tile"><div class="shot"><span class="badge">Report on request</span><svg viewBox="0 0 100 210"><use href="#vial"/></svg></div><div class="cat">Peptide</div><h3>DSIP</h3><div class="meta">Batch report available from support</div><div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab report</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-retatrutide.webp" alt="Retatrutide vial"></div><div class="cat">Metabolic</div><h3>Retatrutide</h3><div class="meta">10, 15, 20, 30, 40, 50 and 60 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-retatrutide">View sizes</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-tirzepatide.webp" alt="Tirzepatide vial"></div><div class="cat">Metabolic</div><h3>Tirzepatide</h3><div class="meta">10, 15, 20, 30, 40, 50 and 60 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-tirzepatide">View sizes</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-ghk-cu.webp" alt="GHK-Cu vial"></div><div class="cat">Peptide</div><h3>GHK-Cu</h3><div class="meta">50 mg and 100 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-ghk-cu">View sizes</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-bpc-157.webp" alt="BPC-157 vial"></div><div class="cat">Peptide</div><h3>BPC-157</h3><div class="meta">5 mg and 10 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-bpc-157">View sizes</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-tb-500.webp" alt="TB-500 vial"></div><div class="cat">Peptide</div><h3>TB-500</h3><div class="meta">10 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-tb-500">View sizes</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-glutathione.webp" alt="Glutathione vial"></div><div class="cat">Compound</div><h3>Glutathione</h3><div class="meta">600 mg and 1500 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-glutathione">View sizes</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-mots-c.webp" alt="MOTS-c vial"></div><div class="cat">Peptide</div><h3>MOTS-c</h3><div class="meta">10, 20 and 40 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-mots-c">View sizes</a></div></article>
+   <article class="tile"><div class="shot"><img src="assets/vial-nad.webp" alt="NAD+ vial"></div><div class="cat">Compound</div><h3>NAD+</h3><div class="meta">500 mg and 1000 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-nad">View sizes</a></div></article>
   </div>
   <div class="cats">
-   <a href="#">Metabolic <span>Shop</span></a><a href="#">Peptides <span>Shop</span></a><a href="#">Blends <span>Shop</span></a><a href="#">Compounds <span>Shop</span></a><a href="#">Supplies <span>Shop</span></a>
+   <a href="#catalog-metabolic">Metabolic <span>Shop</span></a><a href="#catalog-peptides">Peptides <span>Shop</span></a><a href="#catalog-blends">Blends <span>Shop</span></a><a href="#catalog-compounds">Compounds <span>Shop</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="catalog" style="padding-top:0">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="eyebrow">Catalog</div><h2 class="t">All 25 products</h2><p class="lead">Names and sizes only. Each size is packed as 10 vials. For research use only. Not for human consumption.</p></div>
+  </div>
+  <div class="cat-block" id="catalog-metabolic">
+   <h3>Metabolic</h3>
+   <div class="pgrid">
+   <article class="pcard" id="product-retatrutide">
+    <div class="cat">Metabolic</div>
+    <h3>Retatrutide</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">15 mg</button><button type="button" aria-pressed="false">20 mg</button><button type="button" aria-pressed="false">30 mg</button><button type="button" aria-pressed="false">40 mg</button><button type="button" aria-pressed="false">50 mg</button><button type="button" aria-pressed="false">60 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-tirzepatide">
+    <div class="cat">Metabolic</div>
+    <h3>Tirzepatide</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">15 mg</button><button type="button" aria-pressed="false">20 mg</button><button type="button" aria-pressed="false">30 mg</button><button type="button" aria-pressed="false">40 mg</button><button type="button" aria-pressed="false">50 mg</button><button type="button" aria-pressed="false">60 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   </div>
+  </div>
+  <div class="cat-block" id="catalog-peptides">
+   <h3>Peptides</h3>
+   <div class="pgrid">
+   <article class="pcard" id="product-ghk-cu">
+    <div class="cat">Peptide</div>
+    <h3>GHK-Cu</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">50 mg</button><button type="button" aria-pressed="false">100 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-bpc-157">
+    <div class="cat">Peptide</div>
+    <h3>BPC-157</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button><button type="button" aria-pressed="false">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-tb-500">
+    <div class="cat">Peptide</div>
+    <h3>TB-500</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-mots-c">
+    <div class="cat">Peptide</div>
+    <h3>MOTS-c</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">20 mg</button><button type="button" aria-pressed="false">40 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-tesamorelin">
+    <div class="cat">Peptide</div>
+    <h3>Tesamorelin</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">20 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-selank">
+    <div class="cat">Peptide</div>
+    <h3>Selank</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button><button type="button" aria-pressed="false">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-melanotan-i">
+    <div class="cat">Peptide</div>
+    <h3>Melanotan I</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-melanotan-ii">
+    <div class="cat">Peptide</div>
+    <h3>Melanotan II</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-semax">
+    <div class="cat">Peptide</div>
+    <h3>Semax</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button><button type="button" aria-pressed="false">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-ipamorelin">
+    <div class="cat">Peptide</div>
+    <h3>Ipamorelin</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-ss-31">
+    <div class="cat">Peptide</div>
+    <h3>SS-31</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-cjc-1295-dac">
+    <div class="cat">Peptide</div>
+    <h3>CJC-1295 with DAC</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-cjc-1295-no-dac">
+    <div class="cat">Peptide</div>
+    <h3>CJC-1295 no DAC</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-pt-141">
+    <div class="cat">Peptide</div>
+    <h3>PT-141</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-kpv">
+    <div class="cat">Peptide</div>
+    <h3>KPV</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   </div>
+  </div>
+  <div class="cat-block" id="catalog-blends">
+   <h3>Blends</h3>
+   <div class="pgrid">
+   <article class="pcard" id="product-ghk-tb-bpc-kpv">
+    <div class="cat">Blend</div>
+    <h3>GHK-Cu 50 mg + TB-500 10 mg + BPC-157 10 mg + KPV 10 mg</h3>
+    <div class="meta">80 mg/vial, 10 vials</div>
+    
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-bpc-ghk-cu">
+    <div class="cat">Blend</div>
+    <h3>BPC-157 10 mg + GHK-Cu 50 mg</h3>
+    <div class="meta">70 mg/vial, 10 vials</div>
+    
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-bpc-tb-5">
+    <div class="cat">Blend</div>
+    <h3>BPC-157 5 mg + TB-500 5 mg</h3>
+    <div class="meta">10 mg/vial, 10 vials</div>
+    
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-bpc-tb-10">
+    <div class="cat">Blend</div>
+    <h3>BPC-157 10 mg + TB-500 10 mg</h3>
+    <div class="meta">10 mg + 10 mg per vial, 10 vials</div>
+    
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-cjc-ipa">
+    <div class="cat">Blend</div>
+    <h3>CJC + Ipamorelin</h3>
+    <div class="meta">10 mg/vial, 10 vials</div>
+    
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   </div>
+  </div>
+  <div class="cat-block" id="catalog-compounds">
+   <h3>Compounds</h3>
+   <div class="pgrid">
+   <article class="pcard" id="product-glutathione">
+    <div class="cat">Compound</div>
+    <h3>Glutathione</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">600 mg</button><button type="button" aria-pressed="false">1500 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-nad">
+    <div class="cat">Compound</div>
+    <h3>NAD+</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">500 mg</button><button type="button" aria-pressed="false">1000 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   <article class="pcard" id="product-5-amino-1mq">
+    <div class="cat">Compound</div>
+    <h3>5-Amino-1MQ</h3>
+    <div class="meta">10 vials per kit</div>
+    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">50 mg</button></div>
+    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
+   </article>
+   </div>
   </div>
  </div>
 </section>
@@ -247,8 +468,8 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   <h2 class="t">Lab tested.<br>See the proof.</h2>
   <p class="lead">Each report shows the lot number, purity, test method and date, so you know exactly what you are getting.</p>
   <div class="reports">
-   <div class="rep"><h3>Glutathione 600mg <em>Published</em></h3><dl><div><dt>Lot</dt><dd>GGT600</dd></div><div><dt>Purity</dt><dd>99.93%</dd></div><div><dt>Method</dt><dd>HPLC-UV / LC-MS</dd></div><div><dt>Date</dt><dd>Jul 31, 2026</dd></div></dl><a href="#">View the PDF</a></div>
-   <div class="rep"><h3>GHK-Cu 100mg <em>Published</em></h3><dl><div><dt>Lot</dt><dd>CU100</dd></div><div><dt>Purity</dt><dd>99.51%</dd></div><div><dt>Method</dt><dd>HPLC-UV / LC-MS</dd></div><div><dt>Date</dt><dd>Jul 31, 2026</dd></div></dl><a href="#">View the PDF</a></div>
+   <div class="rep"><h3>Glutathione 600mg <em>Published</em></h3><dl><div><dt>Lot</dt><dd>2607-G</dd></div><div><dt>Purity</dt><dd>99.93%</dd></div><div><dt>Method</dt><dd>HPLC-UV / LC-MS</dd></div><div><dt>Date</dt><dd>Jul 31, 2026</dd></div></dl><a href="#">View the PDF</a></div>
+   <div class="rep"><h3>GHK-Cu 100mg <em>Published</em></h3><dl><div><dt>Lot</dt><dd>2607-C</dd></div><div><dt>Purity</dt><dd>99.51%</dd></div><div><dt>Method</dt><dd>HPLC-UV / LC-MS</dd></div><div><dt>Date</dt><dd>Jul 31, 2026</dd></div></dl><a href="#">View the PDF</a></div>
   </div>
   <p class="note">We only post reports that are cleared for public viewing. Others are available from support for your order. Sample data for this mockup.</p>
  </div>
@@ -329,12 +550,23 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
  <div class="wrap">
   <div class="fgrid">
    <div><a class="logo" href="#"><img src="assets/logo-light.png" alt="Apex Aminos"></a><p>Research peptides, published lab reports, order tracking and real support, all in one place.</p></div>
-   <div class="col"><h4>Shop</h4><a href="#products">All products</a><a href="#metabolic">Metabolic</a><a href="#products">Peptides</a><a href="#lab-testing">Lab testing</a></div>
+   <div class="col"><h4>Shop</h4><a href="#catalog">All products</a><a href="#catalog-metabolic">Metabolic</a><a href="#catalog-peptides">Peptides</a><a href="#catalog-blends">Blends</a></div>
    <div class="col"><h4>Support</h4><a href="#ordering">Shipping</a><a href="#faq">FAQ</a></div>
    <div class="col"><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
   </div>
   <div class="legal"><span>© 2026 Apex Aminos. All products are sold for research use only and are not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</span><span>Design mockup. Sample data and placeholder contact details.</span></div>
  </div>
 </footer>
+<script>
+document.querySelectorAll(".sizes").forEach(function(group){
+  group.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    group.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+  });
+});
+</script>
 </body>
 </html>
