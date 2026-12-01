@@ -39,6 +39,14 @@ section h2{font-weight:400;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;
 section p,section li{color:var(--ink)}
 .prose{max-width:40em}
 .prose p{margin:0 0 12px;color:#3a3c3f}
+.prose strong{font-weight:500}
+.why{max-width:46em;margin:0 0 24px}
+.why h3{font-weight:500;font-size:17px;letter-spacing:-.02em;margin:0 0 8px}
+.why p{margin:0;color:#3a3c3f}
+.problems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:4px}
+.fix{border:1px solid var(--line);padding:22px 20px;margin-top:20px;background:var(--soft)}
+.fix h3{font-weight:500;font-size:17px;letter-spacing:-.02em;margin:0 0 8px}
+.fix p{margin:0;color:#3a3c3f;max-width:46em}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .card{border:1px solid var(--line);padding:22px 20px;background:#fff}
 .card h3{font-weight:500;font-size:17px;letter-spacing:-.02em;margin:0 0 8px}
@@ -58,7 +66,7 @@ section p,section li{color:var(--ink)}
 .price p{margin:0;color:#3a3c3f}
 .legal{font-size:12px;color:var(--mut);margin-top:56px;max-width:54em}
 @media (max-width:860px){
-  .grid,.shots,.flow{grid-template-columns:1fr}
+  .grid,.shots,.flow,.problems{grid-template-columns:1fr}
   .wrap{padding-top:36px}
 }
 </style>
@@ -88,16 +96,45 @@ section p,section li{color:var(--ink)}
     </div>
   </div>
 
-  <section>
+  <section id="problem">
     <h2>The problem</h2>
-    <div class="prose">
-      <p>Independent distributors already know customers who want research peptides. What they usually cannot do, or should not do, is take payment, hold stock, ship from a U.S. warehouse or run customer support.</p>
-      <p>Without a shared system, referrals are easy to lose, prices drift, and there is no clean record of who earned what. This preview shows a single, one-level program that keeps fulfillment and payment with you, and gives distributors a code they can share.</p>
+    <div class="why">
+      <h3>Why this exists</h3>
+      <p>I built this because I kept running into the same thing. People trusted me, but they didn't trust themselves to order on their own, so they asked me to do it for them. They just want a good price and a good product, without the uncertainty of going through a middleman. I didn't want to be the middleman holding their money. This gives every distributor's people a simple, guided way to order with confidence, and every problem below is one I've dealt with myself.</p>
+    </div>
+    <div class="problems">
+      <div class="card">
+        <h3>Nobody wants to be the middleman.</h3>
+        <p>People who already sell on the side don't want to collect money, chase orders or handle complaints.</p>
+      </div>
+      <div class="card">
+        <h3>Referrals don't get credit.</h3>
+        <p>When someone sends a friend to a supplier, there's no simple way to prove the sale came from them, so they stop sending people.</p>
+      </div>
+      <div class="card">
+        <h3>Sending people to a WhatsApp number feels shady.</h3>
+        <p>Customers get nervous about messaging a stranger, and the person who referred them looks bad.</p>
+      </div>
+      <div class="card">
+        <h3>Buyers are worried about quality.</h3>
+        <p>Most people have heard stories about cheap gray market product, and they want to know they won't get scammed or sold something bad.</p>
+      </div>
+      <div class="card">
+        <h3>Suppliers are great at product and shipping, not at marketing.</h3>
+        <p>They need people out there bringing in customers.</p>
+      </div>
+    </div>
+    <div class="fix">
+      <h3>The fix</h3>
+      <p>Distributors do the marketing and pull people in. The supplier does what it does best: product, payment, shipping and support. Customers get a clean, professional experience, and distributors get paid on every order they bring in.</p>
     </div>
   </section>
 
   <section>
     <h2>How it works</h2>
+    <div class="prose">
+      <p>Distributors market and bring people in. You handle product, payment, shipping and support. The customer gets a clean, professional path to a quote, and the distributor is paid on the orders they refer.</p>
+    </div>
     <div class="flow">
       <div class="step"><div class="n">1</div><h3>You issue a code</h3><p>Each distributor gets a unique code and a preset markup, for example APX-JOHN at 15 percent. <span class="ex">Example</span></p></div>
       <div class="step"><div class="n">2</div><h3>The customer joins</h3><p>They sign in or join with that code, or arrive on a link such as ?ref=APX-JOHN. The site confirms who referred them.</p></div>
@@ -183,6 +220,7 @@ section p,section li{color:var(--ink)}
     <h2>Tracking and trust</h2>
     <div class="prose">
       <p>Every quote and paid order is logged by distributor code. The payout queue is built from those paid orders, so the amount owed can be matched to the record. Distributors see the same statuses on their own dashboard. If there is no code, the order still appears in the supplier admin, with no markup applied.</p>
+      <p><strong>Trust that's real.</strong> We recommend a third-party lab report on every batch, and clear sourcing so customers can see where products come from. That is a recommendation for how this program should run, not a claim about current practice.</p>
       <p>This preview uses example figures only, clearly labeled, so you can walk through the flow without treating any number as a live result.</p>
     </div>
   </section>
