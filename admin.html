@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/platform.css">
 </head>
 <body>
-<!-- Preview mockup only. Example data. No live payments or messages. localStorage may save toggle and table edits on this device. -->
+<!-- Preview mockup only. Example data. No live payments or messages. localStorage may save toggle, table and chat edits on this device. -->
 <header class="top">
   <div class="top-inner">
     <a class="logo" href="index.html"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
@@ -28,6 +28,7 @@
 <div class="shell">
   <nav class="side" aria-label="Admin">
     <button type="button" class="navbtn is-on" data-view="overview">Overview</button>
+    <button type="button" class="navbtn" data-view="chats">Chats <span id="chats-nav-badge" class="chats-nav-badge" hidden></span></button>
     <button type="button" class="navbtn" data-view="distributors">Distributors</button>
     <button type="button" class="navbtn" data-view="orders">Orders</button>
     <button type="button" class="navbtn" data-view="inbox">Quote inbox</button>
@@ -121,6 +122,38 @@
       <h1>Quote inbox</h1>
       <p class="lead">Incoming quote requests, with an auto-calculated price of base plus the distributor markup. Public customer pages never show these amounts. <span class="ex">Example data</span></p>
       <div id="inbox-list"></div>
+    </section>
+
+
+    <section id="view-chats" class="hidden">
+      <div class="chats-head">
+        <div>
+          <h1>Chats</h1>
+          <p class="lead">Every customer conversation, tracked from request to shipped. Names, orders and any figures on this screen are example data. Nothing is sent from this preview.</p>
+        </div>
+        <span class="ex">Example data</span>
+      </div>
+      <div class="chats-toolbar">
+        <div class="chats-modes" role="tablist" aria-label="Chat view">
+          <button type="button" class="chats-mode is-on" data-mode="pipeline" role="tab" aria-selected="true">Pipeline</button>
+          <button type="button" class="chats-mode" data-mode="inbox" role="tab" aria-selected="false">Inbox</button>
+        </div>
+        <label class="chats-search"><span class="visually-hidden">Search chats</span>
+          <input id="chats-search" type="search" placeholder="Search name, code, order or product">
+        </label>
+        <label class="visually-hidden" for="chats-stage">Stage</label>
+        <select id="chats-stage"></select>
+        <label class="visually-hidden" for="chats-code">Distributor code</label>
+        <select id="chats-code"></select>
+        <button type="button" id="chats-unread" class="chats-toggle">Unread</button>
+        <button type="button" id="chats-mine" class="chats-toggle">Assigned to me</button>
+      </div>
+      <div id="chats-chips" class="chats-chips"></div>
+      <div id="chats-board" class="chats-board"></div>
+      <div id="chats-inbox" class="chats-inbox hidden">
+        <div id="chats-list" class="chats-list" role="list"></div>
+        <div id="chats-panes" class="chats-panes"></div>
+      </div>
     </section>
 
     <section id="view-payouts" class="hidden">
@@ -369,16 +402,20 @@
     });
   });
 
-  function showView(name){
+  function showView(name, hashName){
     document.querySelectorAll("main > section").forEach(function(sec){
       sec.classList.toggle("hidden", sec.id !== "view-"+name);
     });
     document.querySelectorAll(".navbtn").forEach(function(btn){
       btn.classList.toggle("is-on", btn.getAttribute("data-view") === name);
     });
+    document.body.classList.toggle("is-chats", name === "chats");
+    var outHash = hashName || name;
     if(history.replaceState){
-      history.replaceState(null, "", "admin.html#" + name);
+      var page = (location.pathname.split("/").pop() || "admin.html");
+      history.replaceState(null, "", page + (location.search || "") + "#" + outHash);
     }
+    document.dispatchEvent(new CustomEvent("apex-view", {detail:{view:name, hash:outHash}}));
   }
   document.querySelectorAll(".navbtn").forEach(function(btn){
     btn.addEventListener("click", function(){ showView(btn.getAttribute("data-view")); });
@@ -388,14 +425,19 @@
   renderInbox();
   renderPayouts();
 
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats"};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1};
+  function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1};
-  showView(known[hash] ? hash : "overview");
+  var view = resolveView(hash);
+  showView(view || "overview", view ? hash : "overview");
   window.addEventListener("hashchange", function(){
     var h = (location.hash || "#overview").replace("#","");
-    if(known[h]) showView(h);
+    var v = resolveView(h);
+    if(v) showView(v, h);
   });
 })();
 </script>
+<script src="assets/admin-chats.js"></script>
 </body>
 </html>

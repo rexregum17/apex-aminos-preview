@@ -1,0 +1,801 @@
+/* Preview mockup only. Example data. Nothing is sent. localStorage may save stage, notes and replies on this device unless a demo link is open. */
+(function(){
+  "use strict";
+
+  var STAGES = [
+    {id:"new", label:"New request"},
+    {id:"quoting", label:"Quoting"},
+    {id:"link", label:"Payment link sent"},
+    {id:"paid", label:"Paid"},
+    {id:"shipped", label:"Shipped"},
+    {id:"closed", label:"Closed"}
+  ];
+  var STAGE_IDS = STAGES.map(function(s){ return s.id; });
+  var TEAM = [
+    {id:"alex", name:"Alex", initials:"AX", you:true},
+    {id:"priya", name:"Priya", initials:"PR"},
+    {id:"sam", name:"Sam", initials:"SM"}
+  ];
+  var ME = "alex";
+  var STORE = "apexAdminChats";
+  var QUICK = [
+    {id:"stock", label:"Checking stock now", text:"Checking stock now."},
+    {id:"pay", label:"Here's your payment link", text:"Here's your payment link. You can pay from this conversation.", action:"link"},
+    {id:"ship", label:"Your order shipped", text:"Your order shipped. Tracking is in the order details.", action:"tracking"}
+  ];
+
+  function team(id){
+    for(var i=0;i<TEAM.length;i++) if(TEAM[i].id===id) return TEAM[i];
+    return null;
+  }
+  function stageLabel(id){
+    for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===id) return STAGES[i].label;
+    return id;
+  }
+  function nextStage(id){
+    var i = STAGE_IDS.indexOf(id);
+    return i >= 0 && i < STAGE_IDS.length-1 ? STAGE_IDS[i+1] : null;
+  }
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function clone(v){ return JSON.parse(JSON.stringify(v)); }
+
+  function seedChats(){
+    return [
+      {
+        id:"c1", firstName:"Maya", email:"maya@example.com",
+        code:"APX-JOHN", distributor:"John",
+        product:"BPC-157, 5 mg, 5 vials", order:"APX-1062",
+        stage:"new", assignee:"alex", unread:2,
+        quoteTotal:"$84.00", notes:"Asked about kit count. Waiting on a stock check.",
+        tracking:"",
+        history:[{stage:"new", at:"2026-12-01T13:58:00-05:00", by:"System"}],
+        messages:[
+          {who:"customer", text:"Hi, I'd like a quote for BPC-157, 5 mg, 5 vials.", at:"2026-12-01T13:58:00-05:00"},
+          {who:"customer", text:"This is through John's code, APX-JOHN.", at:"2026-12-01T13:58:40-05:00"}
+        ]
+      },
+      {
+        id:"c2", firstName:"Luis", email:"luis@example.com",
+        code:"APX-MAYA", distributor:"Maya",
+        product:"GHK-Cu, 50 mg, 2 vials", order:"APX-1063",
+        stage:"new", assignee:"", unread:1,
+        quoteTotal:"$96.00", notes:"",
+        tracking:"",
+        history:[{stage:"new", at:"2026-12-01T13:42:00-05:00", by:"System"}],
+        messages:[
+          {who:"customer", text:"Can you quote GHK-Cu, 50 mg, 2 vials? I was referred by Maya.", at:"2026-12-01T13:42:00-05:00"}
+        ]
+      },
+      {
+        id:"c3", firstName:"Jordan", email:"jordan@example.com",
+        code:"APX-JOHN", distributor:"John",
+        product:"Retatrutide, 10 mg, 10 kits", order:"APX-1058",
+        stage:"quoting", assignee:"alex", unread:0,
+        quoteTotal:"$138.00", notes:"Stock confirmed. Quote is ready to send as a payment link.",
+        tracking:"",
+        history:[
+          {stage:"new", at:"2026-12-01T11:10:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-12-01T11:22:00-05:00", by:"Alex"}
+        ],
+        messages:[
+          {who:"customer", text:"I need a quote for Retatrutide, 10 mg, 10 kits.", at:"2026-12-01T11:10:00-05:00"},
+          {who:"supplier", text:"Thanks, Jordan. I'll check stock and follow up in this chat.", at:"2026-12-01T11:18:00-05:00", by:"Alex"},
+          {who:"customer", text:"Great. I'm using APX-JOHN.", at:"2026-12-01T11:20:00-05:00"},
+          {who:"supplier", text:"Checking stock now.", at:"2026-12-01T11:22:00-05:00", by:"Alex"},
+          {who:"supplier", text:"We have that size in stock. I'll send the next step in this chat.", at:"2026-12-01T12:40:00-05:00", by:"Alex"},
+          {who:"customer", text:"Sounds good, I'll wait here.", at:"2026-12-01T13:00:00-05:00"}
+        ]
+      },
+      {
+        id:"c4", firstName:"Nora", email:"nora@example.com",
+        code:"APX-RUI", distributor:"Rui",
+        product:"Tirzepatide, 20 mg, 5 kits", order:"APX-1059",
+        stage:"quoting", assignee:"priya", unread:1,
+        quoteTotal:"$155.00", notes:"Rui referred. Waiting on one size confirmation.",
+        tracking:"",
+        history:[
+          {stage:"new", at:"2026-12-01T10:05:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-12-01T10:20:00-05:00", by:"Priya"}
+        ],
+        messages:[
+          {who:"customer", text:"Looking for Tirzepatide, 20 mg, 5 kits. Rui sent me.", at:"2026-12-01T10:05:00-05:00"},
+          {who:"supplier", text:"Thanks, Nora. I'm putting the quote together now.", at:"2026-12-01T10:20:00-05:00", by:"Priya"},
+          {who:"customer", text:"Any update on timing?", at:"2026-12-01T11:02:00-05:00"}
+        ]
+      },
+      {
+        id:"c5", firstName:"Elena", email:"elena@example.com",
+        code:"APX-JOHN", distributor:"John",
+        product:"Tesamorelin, 10 mg, 2 vials", order:"APX-1056",
+        stage:"link", assignee:"alex", unread:0,
+        quoteTotal:"$110.00", notes:"Payment link sent. Follow up if we don't see a payment today.",
+        tracking:"",
+        history:[
+          {stage:"new", at:"2026-11-30T16:40:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-30T17:05:00-05:00", by:"Alex"},
+          {stage:"link", at:"2026-12-01T09:50:00-05:00", by:"Alex"}
+        ],
+        messages:[
+          {who:"customer", text:"I'd like Tesamorelin, 10 mg, 2 vials, through John.", at:"2026-11-30T16:40:00-05:00"},
+          {who:"supplier", text:"Thanks, Elena. I'll check stock and send the next step here.", at:"2026-11-30T17:05:00-05:00", by:"Alex"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-12-01T09:50:00-05:00", by:"Alex"},
+          {who:"customer", text:"Got it, I'll take care of it today.", at:"2026-12-01T10:05:00-05:00"}
+        ]
+      },
+      {
+        id:"c6", firstName:"Asha", email:"asha@example.com",
+        code:"APX-MAYA", distributor:"Maya",
+        product:"Ipamorelin, 5 mg, 10 vials", order:"APX-1055",
+        stage:"link", assignee:"priya", unread:0,
+        quoteTotal:"$142.00", notes:"",
+        tracking:"",
+        history:[
+          {stage:"new", at:"2026-11-30T15:12:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-30T15:40:00-05:00", by:"Priya"},
+          {stage:"link", at:"2026-12-01T08:15:00-05:00", by:"Priya"}
+        ],
+        messages:[
+          {who:"customer", text:"Quote for Ipamorelin, 5 mg, 10 vials please. Maya's code.", at:"2026-11-30T15:12:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-12-01T08:15:00-05:00", by:"Priya"},
+          {who:"customer", text:"Opening it now.", at:"2026-12-01T08:22:00-05:00"}
+        ]
+      },
+      {
+        id:"c7", firstName:"Omar", email:"omar@example.com",
+        code:"APX-MAYA", distributor:"Maya",
+        product:"TB-500, 5 mg, 2 vials", order:"APX-1049",
+        stage:"paid", assignee:"sam", unread:0,
+        quoteTotal:"$88.00", notes:"Payment confirmed. Pack this afternoon.",
+        tracking:"",
+        history:[
+          {stage:"new", at:"2026-11-30T12:00:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-30T12:30:00-05:00", by:"Sam"},
+          {stage:"link", at:"2026-11-30T13:10:00-05:00", by:"Sam"},
+          {stage:"paid", at:"2026-12-01T08:50:00-05:00", by:"Sam"}
+        ],
+        messages:[
+          {who:"customer", text:"TB-500, 5 mg, 2 vials, through Maya.", at:"2026-11-30T12:00:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-30T13:10:00-05:00", by:"Sam"},
+          {who:"customer", text:"Paid just now. Please confirm when you see it.", at:"2026-12-01T08:44:00-05:00"},
+          {who:"supplier", text:"We have the payment. We'll pack this and add tracking when it ships.", at:"2026-12-01T08:50:00-05:00", by:"Sam"}
+        ]
+      },
+      {
+        id:"c8", firstName:"Tess", email:"tess@example.com",
+        code:"APX-RUI", distributor:"Rui",
+        product:"Selank, 10 mg, 3 vials", order:"APX-1044",
+        stage:"shipped", assignee:"alex", unread:0,
+        quoteTotal:"$76.00", notes:"Shipped this morning.",
+        tracking:"9400 1000 0000 0000 0000 00",
+        history:[
+          {stage:"new", at:"2026-11-29T14:20:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-29T14:45:00-05:00", by:"Alex"},
+          {stage:"link", at:"2026-11-29T15:10:00-05:00", by:"Alex"},
+          {stage:"paid", at:"2026-11-30T09:20:00-05:00", by:"Alex"},
+          {stage:"shipped", at:"2026-12-01T09:05:00-05:00", by:"Alex"}
+        ],
+        messages:[
+          {who:"customer", text:"I'd like Selank, 10 mg, 3 vials. Rui referred me.", at:"2026-11-29T14:20:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-29T15:10:00-05:00", by:"Alex"},
+          {who:"customer", text:"Paid, thank you.", at:"2026-11-30T09:16:00-05:00"},
+          {who:"supplier", text:"Your order shipped. Tracking number 9400 1000 0000 0000 0000 00.", at:"2026-12-01T09:05:00-05:00", by:"Alex"}
+        ]
+      },
+      {
+        id:"c9", firstName:"Wes", email:"wes@example.com",
+        code:"APX-JOHN", distributor:"John",
+        product:"BPC-157, 10 mg, 5 vials", order:"APX-1038",
+        stage:"closed", assignee:"priya", unread:0,
+        quoteTotal:"$102.00", notes:"Delivered. Closed after the customer confirmed.",
+        tracking:"9400 1000 0000 0000 0000 11",
+        history:[
+          {stage:"new", at:"2026-11-26T11:00:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-26T11:30:00-05:00", by:"Priya"},
+          {stage:"link", at:"2026-11-26T12:00:00-05:00", by:"Priya"},
+          {stage:"paid", at:"2026-11-27T09:10:00-05:00", by:"Priya"},
+          {stage:"shipped", at:"2026-11-28T10:00:00-05:00", by:"Priya"},
+          {stage:"closed", at:"2026-11-28T16:40:00-05:00", by:"Priya"}
+        ],
+        messages:[
+          {who:"customer", text:"BPC-157, 10 mg, 5 vials, APX-JOHN.", at:"2026-11-26T11:00:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-26T12:00:00-05:00", by:"Priya"},
+          {who:"supplier", text:"Your order shipped. Tracking number 9400 1000 0000 0000 0000 11.", at:"2026-11-28T10:00:00-05:00", by:"Priya"},
+          {who:"customer", text:"It arrived. Thank you.", at:"2026-11-28T16:20:00-05:00"},
+          {who:"supplier", text:"Glad it arrived. I'll close this conversation.", at:"2026-11-28T16:40:00-05:00", by:"Priya"}
+        ]
+      }
+    ];
+  }
+
+  var demo = false;
+  var previewNow = null;
+  var mode = "pipeline";
+  var openIds = [];
+  var focusId = null;
+  var detailsOn = false;
+  var mobileThread = false;
+  var filters = {q:"", stage:"", code:"", unread:false, mine:false};
+  var chats = [];
+  var liveTimer = 0;
+  var liveStep = 0;
+  var liveQueue = [
+    {id:"c2", text:"Just checking in on that quote when you have a moment."},
+    {id:"c4", text:"I can wait until later today if that's easier."},
+    {id:"c1", text:"Happy to send any extra details you need."}
+  ];
+
+  function now(){
+    return previewNow ? previewNow : Date.now();
+  }
+  function lastAt(chat){
+    var m = chat.messages[chat.messages.length-1];
+    return m ? Date.parse(m.at) : 0;
+  }
+  function relTime(iso){
+    var t = Date.parse(iso);
+    if(!t) return "";
+    var d = Math.max(0, now() - t);
+    var m = Math.round(d/60000);
+    if(m < 1) return "Just now";
+    if(m < 60) return m + "m";
+    var h = Math.round(m/60);
+    if(h < 24) return h + "h";
+    var days = Math.round(h/24);
+    if(days < 7) return days + "d";
+    return new Date(t).toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"America/New_York"});
+  }
+  function clock(iso){
+    var t = Date.parse(iso);
+    if(!t) return "";
+    return new Date(t).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/New_York"});
+  }
+  function avatar(id){
+    var t = team(id);
+    if(!t) return '<span class="chats-av t-none" title="Unassigned">?</span>';
+    var title = t.you ? t.name + " (you)" : t.name;
+    return '<span class="chats-av t-'+esc(t.id)+'" title="'+esc(title)+'">'+esc(t.initials)+'</span>';
+  }
+
+  function load(){
+    chats = seedChats();
+    if(demo) return;
+    try{
+      var raw = localStorage.getItem(STORE);
+      if(!raw) return;
+      var saved = JSON.parse(raw);
+      if(!saved || !saved.chats) return;
+      var byId = {};
+      saved.chats.forEach(function(c){ byId[c.id] = c; });
+      chats.forEach(function(c){
+        var s = byId[c.id];
+        if(!s) return;
+        if(s.stage) c.stage = s.stage;
+        if(typeof s.assignee === "string") c.assignee = s.assignee;
+        if(typeof s.unread === "number") c.unread = s.unread;
+        if(typeof s.notes === "string") c.notes = s.notes;
+        if(typeof s.tracking === "string") c.tracking = s.tracking;
+        if(s.history && s.history.length) c.history = s.history;
+        if(s.messages && s.messages.length) c.messages = s.messages;
+      });
+    }catch(e){}
+  }
+  function persist(){
+    if(demo) return;
+    try{
+      localStorage.setItem(STORE, JSON.stringify({chats:chats}));
+    }catch(e){}
+  }
+
+  function byId(id){
+    for(var i=0;i<chats.length;i++) if(chats[i].id===id) return chats[i];
+    return null;
+  }
+  function lastText(chat){
+    var m = chat.messages[chat.messages.length-1];
+    return m ? m.text : "";
+  }
+  function matches(chat){
+    if(filters.stage && chat.stage !== filters.stage) return false;
+    if(filters.code && chat.code !== filters.code) return false;
+    if(filters.unread && !chat.unread) return false;
+    if(filters.mine && chat.assignee !== ME) return false;
+    var q = (filters.q||"").trim().toLowerCase();
+    if(!q) return true;
+    var blob = [chat.firstName, chat.code, chat.distributor, chat.product, chat.order, lastText(chat)].join(" ").toLowerCase();
+    return blob.indexOf(q) !== -1;
+  }
+  function visible(){
+    return chats.filter(matches).sort(function(a,b){ return lastAt(b) - lastAt(a); });
+  }
+  function unreadCount(){
+    var n = 0;
+    chats.forEach(function(c){ if(c.unread) n += 1; });
+    return n;
+  }
+
+  function renderBadge(){
+    var el = document.getElementById("chats-nav-badge");
+    if(!el) return;
+    var n = unreadCount();
+    el.hidden = n < 1;
+    el.textContent = String(n);
+  }
+
+  function renderChips(){
+    var root = document.getElementById("chats-chips");
+    if(!root) return;
+    var bits = [];
+    if(filters.q) bits.push(["q", 'Search: "'+filters.q+'"']);
+    if(filters.stage) bits.push(["stage", stageLabel(filters.stage)]);
+    if(filters.code) bits.push(["code", filters.code]);
+    if(filters.unread) bits.push(["unread", "Unread"]);
+    if(filters.mine) bits.push(["mine", "Assigned to me"]);
+    if(!bits.length){ root.innerHTML = ""; return; }
+    root.innerHTML = bits.map(function(b){
+      return '<span class="chats-chip">'+esc(b[1])+' <button type="button" data-clear="'+esc(b[0])+'" aria-label="Clear '+esc(b[1])+'">x</button></span>';
+    }).join("");
+  }
+
+  function renderBoard(){
+    var root = document.getElementById("chats-board");
+    if(!root) return;
+    var list = visible();
+    root.innerHTML = STAGES.map(function(st){
+      var items = list.filter(function(c){ return c.stage===st.id; });
+      var cards = items.map(cardHtml).join("") || '<p class="chats-empty">No chats in this stage.</p>';
+      return '<section class="chats-col" data-stage="'+st.id+'">'+
+        '<header class="chats-col-head"><h2>'+esc(st.label)+'</h2><span class="n">'+items.length+'</span></header>'+
+        '<div class="chats-col-body" data-drop="'+st.id+'">'+cards+'</div>'+
+        '</section>';
+    }).join("");
+  }
+
+  function cardHtml(c){
+    var unread = c.unread ? '<span class="chats-unread" aria-label="'+c.unread+' unread">'+c.unread+'</span>' : "";
+    var open = openIds.indexOf(c.id) !== -1 ? " is-open" : "";
+    return '<button type="button" class="chats-card'+open+'" draggable="true" data-id="'+esc(c.id)+'">'+
+      '<div class="chats-card-top"><strong>'+esc(c.firstName)+'</strong>'+unread+avatar(c.assignee)+'</div>'+
+      '<div class="code">'+esc(c.code)+'</div>'+
+      '<div class="prod">'+esc(c.product)+'</div>'+
+      '<div class="meta">'+esc(c.order)+' · '+esc(relTime(c.messages[c.messages.length-1].at))+'</div>'+
+      '<p class="snip">'+esc(lastText(c))+'</p>'+
+      '</button>';
+  }
+
+  function renderList(){
+    var root = document.getElementById("chats-list");
+    if(!root) return;
+    var list = visible();
+    if(!list.length){
+      root.innerHTML = '<p class="chats-empty">No conversations match these filters.</p>';
+      return;
+    }
+    root.innerHTML = list.map(function(c){
+      var unread = c.unread ? '<span class="chats-unread" aria-label="'+c.unread+' unread">'+c.unread+'</span>' : "";
+      var cls = "chats-row" + (openIds.indexOf(c.id)!==-1 ? " is-open" : "") + (c.unread ? " is-unread" : "");
+      return '<button type="button" class="'+cls+'" data-id="'+esc(c.id)+'">'+
+        '<div class="who"><strong>'+esc(c.firstName)+'</strong>'+unread+avatar(c.assignee)+'</div>'+
+        '<span class="when">'+esc(relTime(c.messages[c.messages.length-1].at))+'</span>'+
+        '<div class="sub">'+esc(c.code)+' · '+esc(c.product)+'</div>'+
+        '</button>';
+    }).join("");
+  }
+
+  function paneHtml(id){
+    var c = byId(id);
+    if(!c) return "";
+    var focus = id===focusId ? " is-focus" : "";
+    var det = detailsOn && id===focusId ? " is-details" : "";
+    var opts = STAGES.map(function(s){
+      return '<option value="'+s.id+'"'+(s.id===c.stage?" selected":"")+'>'+esc(s.label)+'</option>';
+    }).join("");
+    var msgs = c.messages.map(function(m){
+      var who = m.who==="supplier" ? (m.by || "Apex") : c.firstName;
+      var cls = "chat-msg" + (m.who==="supplier" ? " out" : "") + (m.fresh ? " is-new" : "");
+      return '<div class="'+cls+'"><div class="by">'+esc(who)+' · '+esc(clock(m.at))+'</div>'+esc(m.text)+'</div>';
+    }).join("");
+    var quick = QUICK.map(function(q){
+      return '<button type="button" data-quick="'+q.id+'">'+esc(q.label)+'</button>';
+    }).join("");
+    var canLink = c.stage==="new" || c.stage==="quoting";
+    var canTrack = c.stage==="paid";
+    var hist = c.history.map(function(h){
+      return '<li><strong>'+esc(stageLabel(h.stage))+'</strong><br>'+esc(clock(h.at))+' · '+esc(h.by)+'</li>';
+    }).join("");
+    var assign = '<option value="">Unassigned</option>' + TEAM.map(function(t){
+      var label = t.you ? t.name + " (you)" : t.name;
+      return '<option value="'+t.id+'"'+(c.assignee===t.id?" selected":"")+'>'+esc(label)+'</option>';
+    }).join("");
+    var total = c.quoteTotal ? '<p>Quote total '+esc(c.quoteTotal)+' <span class="ex">Example data</span></p>' : "";
+    var track = c.tracking ? '<p>Tracking '+esc(c.tracking)+'</p>' : "";
+    return '<article class="chat-pane'+focus+det+'" data-pane="'+esc(id)+'">'+
+      '<header class="chat-pane-head">'+
+        '<button type="button" class="chat-iconbtn chat-back" data-back>Back</button>'+
+        '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+esc(c.code)+' · '+esc(c.order)+'</p></div>'+
+        '<label class="visually-hidden" for="stage-'+esc(id)+'">Stage</label>'+
+        '<select id="stage-'+esc(id)+'" data-stage-for="'+esc(id)+'">'+opts+'</select>'+
+        '<button type="button" class="chat-iconbtn" data-details="'+esc(id)+'" aria-expanded="'+(det?"true":"false")+'" title="Details">i</button>'+
+        '<button type="button" class="chat-iconbtn" data-close="'+esc(id)+'" title="Close">x</button>'+
+      '</header>'+
+      '<div class="chat-body">'+
+        '<div class="chat-thread" data-thread="'+esc(id)+'">'+msgs+'</div>'+
+        '<aside class="chat-side">'+
+          '<h3>Customer</h3><p>'+esc(c.firstName)+'<br>'+esc(c.email)+'</p>'+
+          '<h3>Distributor</h3><p>'+esc(c.code)+' · '+esc(c.distributor)+'</p>'+
+          '<h3>Order</h3><p>'+esc(c.order)+'<br>'+esc(c.product)+'</p>'+total+track+
+          '<h3>Assigned</h3><div class="field"><select data-assign="'+esc(id)+'">'+assign+'</select></div>'+
+          '<h3>Stage history</h3><ul>'+hist+'</ul>'+
+          '<h3>Internal notes</h3>'+
+          '<textarea data-notes="'+esc(id)+'" placeholder="Notes only your team can see">'+esc(c.notes)+'</textarea>'+
+          '<button type="button" class="btn ghost sm" data-save-notes="'+esc(id)+'" style="margin-top:8px">Save note</button>'+
+          '<p class="chat-hint">Saved on this device only.</p>'+
+        '</aside>'+
+      '</div>'+
+      '<div class="chat-compose">'+
+        '<div class="chat-quick">'+quick+'</div>'+
+        '<div class="chat-actions">'+
+          '<button type="button" class="btn blue sm" data-pay="'+esc(id)+'" '+(canLink?"":"disabled")+'>Send payment link</button>'+
+          '<button type="button" class="btn ghost sm" data-track="'+esc(id)+'" '+(canTrack?"":"disabled")+'>Add tracking</button>'+
+        '</div>'+
+        '<form class="chat-form" data-reply="'+esc(id)+'">'+
+          '<textarea rows="1" placeholder="Write a reply"></textarea>'+
+          '<button class="btn sm" type="submit">Send</button>'+
+        '</form>'+
+        '<p class="chat-hint">Preview only. Nothing is sent.</p>'+
+      '</div>'+
+    '</article>';
+  }
+
+  function renderPanes(){
+    var root = document.getElementById("chats-panes");
+    var inbox = document.getElementById("chats-inbox");
+    if(!root || !inbox) return;
+    var ids = openIds.filter(byId);
+    openIds = ids;
+    inbox.classList.toggle("is-multi", ids.length >= 3);
+    inbox.classList.toggle("is-thread", mobileThread && ids.length > 0);
+    var view = document.getElementById("view-chats");
+    if(view) view.classList.toggle("is-thread", mode==="inbox" && mobileThread && ids.length > 0);
+    if(!ids.length){
+      root.className = "chats-panes count-1";
+      root.innerHTML = '<div class="chat-blank">Select a conversation to open it here. You can open up to three at once.</div>';
+      return;
+    }
+    root.className = "chats-panes count-"+Math.min(3, ids.length);
+    root.innerHTML = ids.map(paneHtml).join("");
+    ids.forEach(function(id){
+      var thread = root.querySelector('[data-thread="'+id+'"]');
+      if(thread) thread.scrollTop = thread.scrollHeight;
+    });
+  }
+
+  function renderToolbar(){
+    var pipeBtn = document.querySelector('.chats-mode[data-mode="pipeline"]');
+    var inBtn = document.querySelector('.chats-mode[data-mode="inbox"]');
+    if(pipeBtn) pipeBtn.classList.toggle("is-on", mode==="pipeline");
+    if(inBtn) inBtn.classList.toggle("is-on", mode==="inbox");
+    var board = document.getElementById("chats-board");
+    var inbox = document.getElementById("chats-inbox");
+    if(board) board.classList.toggle("hidden", mode!=="pipeline");
+    if(inbox) inbox.classList.toggle("hidden", mode!=="inbox");
+    var stage = document.getElementById("chats-stage");
+    var code = document.getElementById("chats-code");
+    var search = document.getElementById("chats-search");
+    if(stage && stage.value !== filters.stage) stage.value = filters.stage;
+    if(code && code.value !== filters.code) code.value = filters.code;
+    if(search && search.value !== filters.q) search.value = filters.q;
+    var unread = document.getElementById("chats-unread");
+    var mine = document.getElementById("chats-mine");
+    if(unread) unread.classList.toggle("is-on", filters.unread);
+    if(mine) mine.classList.toggle("is-on", filters.mine);
+  }
+
+  function render(){
+    renderToolbar();
+    renderChips();
+    renderBoard();
+    renderList();
+    renderPanes();
+    renderBadge();
+  }
+
+  function isoNow(){
+    return new Date(now()).toISOString();
+  }
+  function pushHistory(chat, stage){
+    chat.history.push({stage:stage, at:isoNow(), by:"Alex"});
+  }
+  function moveStage(chat, stage, opts){
+    opts = opts || {};
+    if(!chat || !stage || chat.stage===stage) return;
+    chat.stage = stage;
+    pushHistory(chat, stage);
+    if(opts.message){
+      chat.messages.push({who:"supplier", text:opts.message, at:isoNow(), by:"Alex"});
+    }
+    persist();
+    render();
+  }
+  function sendReply(chat, text){
+    text = (text||"").trim();
+    if(!chat || !text) return;
+    chat.messages.push({who:"supplier", text:text, at:isoNow(), by:"Alex"});
+    chat.unread = 0;
+    persist();
+    render();
+  }
+  function sendPayment(chat){
+    if(chat.stage!=="new" && chat.stage!=="quoting") return;
+    moveStage(chat, "link", {message:"Here's your payment link. You can pay from this conversation."});
+  }
+  function addTracking(chat){
+    if(!chat || chat.stage!=="paid") return;
+    if(!chat.tracking) chat.tracking = "9400 1000 0000 0000 0000 22";
+    moveStage(chat, "shipped", {message:"Your order shipped. Tracking number "+chat.tracking+"."});
+  }
+
+  function openChat(id, add){
+    var chat = byId(id);
+    if(!chat) return;
+    if(!add){
+      if(openIds.indexOf(id)===-1){
+        if(openIds.length >= 3) openIds.shift();
+        openIds.push(id);
+      }
+    } else {
+      if(openIds.indexOf(id)===-1){
+        if(openIds.length >= 3) openIds.shift();
+        openIds.push(id);
+      }
+    }
+    focusId = id;
+    mobileThread = true;
+    if(chat.unread){ chat.unread = 0; persist(); }
+    if(mode!=="inbox") mode = "inbox";
+    render();
+  }
+  function closeChat(id){
+    openIds = openIds.filter(function(x){ return x!==id; });
+    if(focusId===id) focusId = openIds[openIds.length-1] || null;
+    if(!openIds.length) mobileThread = false;
+    render();
+  }
+
+  function bind(){
+    var root = document.getElementById("view-chats");
+    if(!root || root.dataset.bound) return;
+    root.dataset.bound = "1";
+
+    document.querySelectorAll(".chats-mode").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        mode = btn.getAttribute("data-mode");
+        if(mode==="pipeline") mobileThread = false;
+        render();
+      });
+    });
+    var search = document.getElementById("chats-search");
+    if(search){
+      search.addEventListener("input", function(){ filters.q = search.value; render(); });
+    }
+    var stage = document.getElementById("chats-stage");
+    if(stage){
+      stage.innerHTML = '<option value="">All stages</option>' + STAGES.map(function(s){
+        return '<option value="'+s.id+'">'+esc(s.label)+'</option>';
+      }).join("");
+      stage.addEventListener("change", function(){ filters.stage = stage.value; render(); });
+    }
+    var code = document.getElementById("chats-code");
+    if(code){
+      var codes = [];
+      chats.forEach(function(c){ if(codes.indexOf(c.code)===-1) codes.push(c.code); });
+      code.innerHTML = '<option value="">All codes</option>' + codes.map(function(c){
+        return '<option value="'+esc(c)+'">'+esc(c)+'</option>';
+      }).join("");
+      code.addEventListener("change", function(){ filters.code = code.value; render(); });
+    }
+    document.getElementById("chats-unread").addEventListener("click", function(){
+      filters.unread = !filters.unread; render();
+    });
+    document.getElementById("chats-mine").addEventListener("click", function(){
+      filters.mine = !filters.mine; render();
+    });
+    document.getElementById("chats-chips").addEventListener("click", function(e){
+      var btn = e.target.closest("[data-clear]");
+      if(!btn) return;
+      var k = btn.getAttribute("data-clear");
+      if(k==="q") filters.q = "";
+      if(k==="stage") filters.stage = "";
+      if(k==="code") filters.code = "";
+      if(k==="unread") filters.unread = false;
+      if(k==="mine") filters.mine = false;
+      render();
+    });
+
+    var board = document.getElementById("chats-board");
+    board.addEventListener("click", function(e){
+      var card = e.target.closest(".chats-card");
+      if(!card) return;
+      openChat(card.getAttribute("data-id"), e.shiftKey || e.metaKey);
+    });
+    board.addEventListener("dragstart", function(e){
+      var card = e.target.closest(".chats-card");
+      if(!card) return;
+      card.classList.add("is-dragging");
+      e.dataTransfer.setData("text/plain", card.getAttribute("data-id"));
+      e.dataTransfer.effectAllowed = "move";
+    });
+    board.addEventListener("dragend", function(e){
+      var card = e.target.closest(".chats-card");
+      if(card) card.classList.remove("is-dragging");
+      board.querySelectorAll(".chats-col.is-over").forEach(function(col){ col.classList.remove("is-over"); });
+    });
+    board.addEventListener("dragover", function(e){
+      var col = e.target.closest(".chats-col");
+      if(!col) return;
+      e.preventDefault();
+      board.querySelectorAll(".chats-col.is-over").forEach(function(c){ if(c!==col) c.classList.remove("is-over"); });
+      col.classList.add("is-over");
+      e.dataTransfer.dropEffect = "move";
+    });
+    board.addEventListener("drop", function(e){
+      var col = e.target.closest(".chats-col");
+      if(!col) return;
+      e.preventDefault();
+      var id = e.dataTransfer.getData("text/plain");
+      var chat = byId(id);
+      var stage = col.getAttribute("data-stage");
+      col.classList.remove("is-over");
+      if(chat && stage) moveStage(chat, stage);
+    });
+
+    document.getElementById("chats-list").addEventListener("click", function(e){
+      var row = e.target.closest(".chats-row");
+      if(!row) return;
+      openChat(row.getAttribute("data-id"), e.shiftKey || e.metaKey || openIds.length>0);
+    });
+
+    var panes = document.getElementById("chats-panes");
+    panes.addEventListener("click", function(e){
+      var pane = e.target.closest(".chat-pane");
+      if(pane) focusId = pane.getAttribute("data-pane");
+      var back = e.target.closest("[data-back]");
+      if(back){ mobileThread = false; render(); return; }
+      var close = e.target.closest("[data-close]");
+      if(close){ closeChat(close.getAttribute("data-close")); return; }
+      var details = e.target.closest("[data-details]");
+      if(details){
+        var id = details.getAttribute("data-details");
+        detailsOn = !(detailsOn && focusId===id);
+        focusId = id;
+        render();
+        return;
+      }
+      var pay = e.target.closest("[data-pay]");
+      if(pay && !pay.disabled){ sendPayment(byId(pay.getAttribute("data-pay"))); return; }
+      var track = e.target.closest("[data-track]");
+      if(track && !track.disabled){ addTracking(byId(track.getAttribute("data-track"))); return; }
+      var quick = e.target.closest("[data-quick]");
+      if(quick){
+        var chat = byId(pane && pane.getAttribute("data-pane"));
+        var q = QUICK.filter(function(x){ return x.id===quick.getAttribute("data-quick"); })[0];
+        if(!chat || !q) return;
+        if(q.action==="link") sendPayment(chat);
+        else if(q.action==="tracking") addTracking(chat);
+        else sendReply(chat, q.text);
+        return;
+      }
+      var save = e.target.closest("[data-save-notes]");
+      if(save){
+        var c = byId(save.getAttribute("data-save-notes"));
+        var area = panes.querySelector('[data-notes="'+save.getAttribute("data-save-notes")+'"]');
+        if(c && area){ c.notes = area.value; persist(); render(); }
+      }
+    });
+    panes.addEventListener("change", function(e){
+      var st = e.target.getAttribute("data-stage-for");
+      if(st){ moveStage(byId(st), e.target.value); return; }
+      var as = e.target.getAttribute("data-assign");
+      if(as){
+        var c = byId(as);
+        if(c){ c.assignee = e.target.value; persist(); render(); }
+      }
+    });
+    panes.addEventListener("submit", function(e){
+      var form = e.target.closest("[data-reply]");
+      if(!form) return;
+      e.preventDefault();
+      var area = form.querySelector("textarea");
+      sendReply(byId(form.getAttribute("data-reply")), area && area.value);
+    });
+    panes.addEventListener("keydown", function(e){
+      if(e.key!=="Enter" || e.shiftKey) return;
+      var area = e.target.closest(".chat-form textarea");
+      if(!area) return;
+      e.preventDefault();
+      var form = area.closest("[data-reply]");
+      sendReply(byId(form.getAttribute("data-reply")), area.value);
+    });
+  }
+
+  function startLive(){
+    if(demo || liveTimer) return;
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    liveTimer = setInterval(function(){
+      var item = liveQueue[liveStep % liveQueue.length];
+      liveStep += 1;
+      var chat = byId(item.id);
+      if(!chat) return;
+      chat.messages.push({who:"customer", text:item.text, at:new Date().toISOString(), fresh:true});
+      if(openIds.indexOf(chat.id)===-1) chat.unread = (chat.unread||0)+1;
+      persist();
+      render();
+      setTimeout(function(){
+        chat.messages.forEach(function(m){ m.fresh = false; });
+        var el = document.querySelector(".chat-msg.is-new");
+        if(el) el.classList.remove("is-new");
+      }, 2500);
+    }, 16000);
+  }
+  function stopLive(){
+    if(liveTimer){ clearInterval(liveTimer); liveTimer = 0; }
+  }
+
+  function applyHash(hash){
+    hash = (hash||"").replace(/^#/, "");
+    if(hash==="chats-inbox"){
+      mode = "inbox";
+      openIds = ["c3"];
+      focusId = "c3";
+      detailsOn = true;
+      mobileThread = true;
+      var c = byId("c3");
+      if(c) c.unread = 0;
+    } else if(hash==="chats-multi"){
+      mode = "inbox";
+      openIds = ["c1","c3","c5"];
+      focusId = "c3";
+      detailsOn = false;
+      mobileThread = true;
+      openIds.forEach(function(id){ var ch = byId(id); if(ch) ch.unread = 0; });
+    } else {
+      mode = "pipeline";
+      openIds = [];
+      focusId = null;
+      detailsOn = false;
+      mobileThread = false;
+    }
+    render();
+    window.scrollTo(0,0);
+  }
+
+  function init(){
+    var params = new URLSearchParams(location.search);
+    var hash = (location.hash||"").replace(/^#/, "");
+    var demoParam = params.get("demo") || params.get("chats");
+    if(demoParam==="inbox") hash = "chats-inbox";
+    if(demoParam==="multi") hash = "chats-multi";
+    if(demoParam==="pipeline") hash = "chats-pipeline";
+    demo = /^(chats-inbox|chats-multi|chats-pipeline)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
+    if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
+    load();
+    bind();
+    if(document.body.classList.contains("is-chats")) applyHash(hash || "chats");
+    else { renderBadge(); }
+    if(!demo) startLive();
+  }
+
+  document.addEventListener("apex-view", function(e){
+    if(!e.detail || e.detail.view!=="chats") { stopLive(); return; }
+    if(!chats.length) load();
+    bind();
+    applyHash(e.detail.hash || "chats");
+    if(!demo) startLive();
+  });
+
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
