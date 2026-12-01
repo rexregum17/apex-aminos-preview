@@ -99,40 +99,41 @@ nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
 .ref-banner strong{font-weight:500}
 .field-hint{font-size:13px;color:var(--mut)}
 
-/* Preview mockup only. Email code check. Nothing is sent or stored. */
+/* Preview mockup only. 4-digit passcode. Any digits work. Nothing is sent or stored. */
 :root{--ok:#1f9a56;--ok-soft:#e8f6ee}
-#panel-join.is-verifying .join-intro,
-#panel-join.is-verifying #join-chat,
-#panel-join.is-verifying .chat-foot,
-#panel-join.is-verifying .card-switch,
-#panel-join.is-verifying #ref-banner{display:none !important}
-.verify-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 0 16px;color:var(--ink)}
-.verify-icon svg{width:22px;height:22px;display:block}
-.otp-stage{position:relative;margin:4px 0 18px;min-height:76px;display:flex;align-items:center;justify-content:center}
-.otp-row{display:flex;gap:10px;justify-content:center;transition:gap .45s ease, opacity .4s ease, transform .45s ease}
-.otp-input{width:min(64px,18vw);height:72px;text-align:center;font-size:28px;font-weight:500;border:1px solid #d6d7d9;background:rgba(255,255,255,.9);color:var(--ink);caret-color:var(--ink);border-radius:10px}
-.otp-input:focus{border-color:var(--ink);background:#fff}
-.otp-input:disabled{opacity:1;color:var(--ink)}
-.otp-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:scale(.7)}
-.otp-mark svg{width:68px;height:68px;display:block}
-.otp-mark.is-on{opacity:1;transform:scale(1);transition:transform .45s ease, opacity .3s ease}
-.otp-stage.is-merging .otp-row{gap:0;transform:scale(.2);opacity:0}
+#panel-join.is-finishing .join-intro,
+#panel-join.is-finishing .chat-log,
+#panel-join.is-finishing .chat-prompts,
+#panel-join.is-finishing .field:not(.pin-field),
+#panel-join.is-finishing .check,
+#panel-join.is-finishing .chat-foot,
+#panel-join.is-finishing .card-switch,
+#panel-join.is-finishing #ref-banner{display:none !important}
+#panel-join.is-done .join-intro,
+#panel-join.is-done #join-chat,
+#panel-join.is-done .chat-foot,
+#panel-join.is-done .card-switch,
+#panel-join.is-done #ref-banner{display:none !important}
+.pin-stage{position:relative;margin:4px 0 6px;min-height:76px;display:flex;align-items:center;justify-content:center}
+.pin-row{display:flex;gap:10px;justify-content:center;transition:gap .45s ease, opacity .4s ease, transform .45s ease}
+.pin-input{width:min(64px,18vw);height:72px;text-align:center;font-size:28px;font-weight:500;border:1px solid #d6d7d9;background:rgba(255,255,255,.9);color:var(--ink);caret-color:var(--ink);border-radius:10px}
+.pin-input:focus{border-color:var(--ink);background:#fff}
+.pin-input:disabled{opacity:1;color:var(--ink)}
+.pin-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:scale(.7)}
+.pin-mark svg{width:68px;height:68px;display:block}
+.pin-mark.is-on{opacity:1;transform:scale(1);transition:transform .45s ease, opacity .3s ease}
+.pin-stage.is-merging .pin-row{gap:0;transform:scale(.2);opacity:0}
 .btn-solid.is-wait{pointer-events:none}
 .btn-solid.is-ok,.btn-solid.is-ok:hover{background:var(--ok);border-color:var(--ok);box-shadow:0 8px 20px rgba(31,154,86,.28);color:#fff}
-.btn-spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;margin-right:8px;flex:none;animation:otp-spin .7s linear infinite}
-@keyframes otp-spin{to{transform:rotate(360deg)}}
-.verify-resend{font-size:14px;color:var(--mut);text-align:center;margin-top:14px;line-height:1.45}
-.verify-note{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
-.verify-badge{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px 0 16px}
-.verify-badge svg{width:28px;height:28px;display:block}
-.verify-rows{list-style:none;margin:0 0 20px;border:1px solid var(--line);background:rgba(255,255,255,.7)}
-.verify-rows li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);font-size:15px}
-.verify-rows li:first-child{border-top:0}
-.verify-tick{width:22px;height:22px;flex:none;color:var(--ok)}
+.btn-spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;margin-right:8px;flex:none;animation:pin-spin .7s linear infinite}
+@keyframes pin-spin{to{transform:rotate(360deg)}}
+.pin-badge{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px 0 16px}
+.pin-badge svg{width:28px;height:28px;display:block}
 @media (prefers-reduced-motion:reduce){
-  .otp-row,.otp-mark,.btn-spin{animation:none;transition:none}
-  .otp-stage.is-merging .otp-row{transform:none}
+  .pin-row,.pin-mark,.btn-spin{animation:none;transition:none}
+  .pin-stage.is-merging .pin-row{transform:none}
 }
+
 
 .access{padding:88px 0 40px;text-align:center}
 .access h2{font-weight:400;font-size:clamp(32px,3.2vw,44px);letter-spacing:-.04em;line-height:1.12}
@@ -224,23 +225,41 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
      <span class="badge">Preview</span>
 
      <div id="panel-signin">
+      <div id="signin-entry">
       <h2 id="signin-heading">Sign in</h2>
-      <p class="card-lead">Use the email on your account.</p>
+      <p class="card-lead">Use the email and 4-digit passcode on your account.</p>
       <form id="signin-form" action="#" method="post" autocomplete="on">
        <div class="field">
         <label for="signin-email">Email</label>
         <input id="signin-email" name="email" type="email" required autocomplete="username">
        </div>
-       <div class="field">
-        <label for="signin-password">Password</label>
-        <input id="signin-password" name="password" type="password" required autocomplete="current-password">
+       <div class="field pin-field">
+        <label id="signin-pin-label">4-digit passcode</label>
+       <div class="pin-stage" id="signin-pin-stage">
+        <div class="pin-row" role="group" aria-labelledby="signin-pin-label">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 1" data-i="0">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 2" data-i="1">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 3" data-i="2">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 4" data-i="3">
+        </div>
+         <div class="pin-mark" id="signin-pin-mark" aria-hidden="true">
+          <svg viewBox="0 0 68 68" fill="none">
+           <circle cx="34" cy="34" r="34" fill="var(--ok)"></circle>
+           <path d="M20 35.5l9 9 19-20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+         </div>
        </div>
-       <button class="btn btn-solid" type="submit">Sign in</button>
-       <div class="form-links">
-        <button class="link" type="button" id="forgot-btn">Forgot password?</button>
        </div>
+       <button class="btn btn-solid" id="signin-btn" type="submit">Sign in</button>
       </form>
-      <div class="msg" id="signin-note" hidden></div>
+      </div>
+      <div id="signin-welcome" hidden>
+       <div class="pin-badge" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M6 15l6 6 11-13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+       </div>
+       <h2>Welcome back</h2>
+       <p class="card-lead">You're signed in. This preview does not send or store anything.</p>
+      </div>
       <p class="card-switch">New here? <button class="link" type="button" data-panel="join">Request access</button></p>
      </div>
 
@@ -263,9 +282,22 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
          <label for="join-email">Email</label>
          <input id="join-email" name="email" type="email" required autocomplete="email">
         </div>
-        <div class="field">
-         <label for="join-password">Password</label>
-         <input id="join-password" name="password" type="password" required autocomplete="new-password" minlength="8">
+        <div class="field pin-field">
+         <label id="join-pin-label">Create a 4-digit passcode</label>
+       <div class="pin-stage" id="join-pin-stage">
+        <div class="pin-row" role="group" aria-labelledby="join-pin-label">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 1" data-i="0">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 2" data-i="1">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 3" data-i="2">
+         <input class="pin-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 4" data-i="3">
+        </div>
+         <div class="pin-mark" id="join-pin-mark" aria-hidden="true">
+          <svg viewBox="0 0 68 68" fill="none">
+           <circle cx="34" cy="34" r="34" fill="var(--ok)"></circle>
+           <path d="M20 35.5l9 9 19-20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+         </div>
+       </div>
         </div>
         <div class="field">
          <label for="join-code">Distributor code (optional)</label>
@@ -285,58 +317,13 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
       </div>
       <p class="card-switch">Already have an account? <button class="link" type="button" data-panel="signin">Sign in</button></p>
 
-      <!-- Preview mockup only. Email code is not sent or checked. Any 4 digits work. Nothing is stored. -->
-      <div id="verify-panel" hidden>
-        <div id="verify-step-code">
-          <div class="verify-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="M3 7l9 7 9-7"></path>
-            </svg>
-          </div>
-          <h2 id="verify-heading">Check your inbox</h2>
-          <p class="card-lead">Enter the 4-digit code we sent to <strong id="verify-email-mask"></strong></p>
-          <form id="verify-form" action="#" method="post">
-            <div class="otp-stage" id="otp-stage">
-              <div class="otp-row" id="otp-row" role="group" aria-label="4-digit code">
-                <input class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]*" aria-label="Digit 1" data-otp="0">
-                <input class="otp-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 2" data-otp="1">
-                <input class="otp-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 3" data-otp="2">
-                <input class="otp-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 4" data-otp="3">
-              </div>
-              <div class="otp-mark" id="otp-mark" aria-hidden="true">
-                <svg viewBox="0 0 68 68" fill="none">
-                  <circle cx="34" cy="34" r="34" fill="var(--ok)"></circle>
-                  <path d="M20 35.5l9 9 19-20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </div>
-            </div>
-            <button class="btn btn-solid" id="verify-btn" type="submit">Verify code</button>
-          </form>
-          <p class="verify-resend" id="verify-resend-wait">Didn't get a code? Resend in <span id="verify-count">0:30</span></p>
-          <p class="verify-resend" id="verify-resend-ready" hidden>Didn't get a code? <button type="button" class="link" id="verify-resend-btn">Resend</button></p>
-          <p class="verify-note" id="verify-resent" hidden>Code sent again on this preview. Nothing was emailed.</p>
-        </div>
-        <div id="verify-step-done" hidden>
-          <div class="verify-badge" aria-hidden="true">
-            <svg viewBox="0 0 28 28" fill="none">
-              <path d="M6 15l6 6 11-13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </div>
-          <h2>You're verified</h2>
-          <p class="card-lead">Your email is confirmed and your request is in. Welcome.</p>
-          <ul class="verify-rows">
-            <li>
-              <svg class="verify-tick" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"></circle><path d="M6 11.2l3.2 3.2 6.8-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-              Email confirmed
-            </li>
-            <li>
-              <svg class="verify-tick" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"></circle><path d="M6 11.2l3.2 3.2 6.8-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-              Device trusted
-            </li>
-          </ul>
-          <button class="btn btn-solid" type="button" id="verify-continue">Continue</button>
-        </div>
+      <div id="join-done" hidden>
+       <div class="pin-badge" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M6 15l6 6 11-13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+       </div>
+       <h2>You're all set</h2>
+       <p class="card-lead">Your request is in.</p>
+       <button class="btn btn-solid" type="button" id="join-continue">Continue</button>
       </div>
      </div>
     </section>
@@ -351,7 +338,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
    <article>
     <div class="num">01</div>
     <h3>Sign in</h3>
-    <p>If you already have an account, use the email and password on file.</p>
+    <p>If you already have an account, use the email and 4-digit passcode on file.</p>
    </article>
    <article>
     <div class="num">02</div>
@@ -401,12 +388,13 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     var join = name === "join";
     if(panelSignin) panelSignin.hidden = join;
     if(panelJoin) panelJoin.hidden = !join;
-    if(!join && typeof closeVerify === "function") closeVerify(true);
+    if(join && typeof resetSigninWelcome === "function") resetSigninWelcome();
+    if(!join && typeof resetJoinPin === "function") resetJoinPin();
     var card = document.querySelector(".hero-card");
     if(card && join && window.matchMedia("(max-width: 800px)").matches){
       card.scrollIntoView({behavior:"smooth", block:"nearest"});
     }
-    if(join && !(panelJoin && panelJoin.classList.contains("is-verifying"))) startChatIfNeeded();
+    if(join && !(panelJoin && panelJoin.classList.contains("is-done"))) startChatIfNeeded();
   }
   document.querySelectorAll("[data-panel]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -422,21 +410,8 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   }
 
   var signinForm = document.getElementById("signin-form");
-  var signinNote = document.getElementById("signin-note");
-  if(signinForm && signinNote){
-    signinNote.setAttribute("tabindex", "-1");
-    signinForm.addEventListener("submit", function(e){
-      e.preventDefault();
-      showNote(signinForm, signinNote, "<strong>Sign-in is coming soon.</strong> Nothing was sent or stored.");
-    });
-  }
-
-  var forgotBtn = document.getElementById("forgot-btn");
-  if(forgotBtn && signinNote && signinForm){
-    forgotBtn.addEventListener("click", function(){
-      showNote(signinForm, signinNote, "<strong>Password reset is not set up yet on this preview.</strong> Nothing was sent.");
-    });
-  }
+  var signinBtn = document.getElementById("signin-btn");
+  var signinEmail = document.getElementById("signin-email");
 
   /* Preview mockup only. Scripted chat, no AI, no backend. Do not send or store answers. */
   var GREETING = "Hi. We'll ask two short questions, then you can create an account.";
@@ -603,7 +578,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   }
 
   function resetJoinForm(){
-    if(typeof closeVerify === "function") closeVerify();
+    if(typeof resetJoinPin === "function") resetJoinPin();
     if(joinForm){
       joinForm.hidden = true;
       joinForm.reset();
@@ -650,246 +625,225 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   }
   if(joinForm && joinNote){
     joinNote.setAttribute("tabindex", "-1");
-    joinForm.addEventListener("submit", function(e){
-      e.preventDefault();
-      var email = (document.getElementById("join-email") || {}).value || "";
-      openVerify({email: email});
-    });
   }
 
-  /* Preview mockup only. Any 4 digits work. Nothing is sent, stored, or actually emailed. */
-  var verifyPanel = document.getElementById("verify-panel");
-  var verifyStepCode = document.getElementById("verify-step-code");
-  var verifyStepDone = document.getElementById("verify-step-done");
-  var verifyBtn = document.getElementById("verify-btn");
-  var otpInputs = Array.prototype.slice.call(document.querySelectorAll(".otp-input"));
-  var otpStage = document.getElementById("otp-stage");
-  var otpMark = document.getElementById("otp-mark");
-  var verifyCount = document.getElementById("verify-count");
-  var verifyWait = document.getElementById("verify-resend-wait");
-  var verifyReady = document.getElementById("verify-resend-ready");
-  var verifyResent = document.getElementById("verify-resent");
-  var verifyTimers = [];
-  var verifyBusy = false;
+  /* Preview mockup only. Any 4-digit passcode works. Nothing is sent or stored. */
+  var pinTimers = [];
   var RECEIVED_HTML = "<strong>Request received.</strong> We'll be in touch. This preview does not send or store your request.";
+  var signinWelcome = document.getElementById("signin-welcome");
+  var signinEntry = document.getElementById("signin-entry");
+  var joinDone = document.getElementById("join-done");
+  var joinContinue = document.getElementById("join-continue");
 
-  function maskEmail(email){
-    var v = String(email || "").trim();
-    var at = v.indexOf("@");
-    if(at < 1) return "your email";
-    var local = v.slice(0, at);
-    var domain = v.slice(at);
-    var keep = Math.min(2, local.length);
-    return local.slice(0, keep) + "***" + domain;
+  function clearPinTimers(){
+    pinTimers.forEach(function(id){ clearTimeout(id); });
+    pinTimers = [];
   }
-  function clearVerifyTimers(){
-    verifyTimers.forEach(function(id){ clearTimeout(id); clearInterval(id); });
-    verifyTimers = [];
-  }
-  function laterVerify(ms, fn){
+  function laterPin(ms, fn){
     if(preferLessMotion()){ fn(); return; }
-    verifyTimers.push(setTimeout(fn, ms));
+    pinTimers.push(setTimeout(fn, ms));
   }
-  function setVerifyButton(mode){
-    if(!verifyBtn) return;
-    verifyBtn.classList.remove("is-wait", "is-ok");
-    verifyBtn.disabled = false;
+  function bindPin(prefix){
+    var stage = document.getElementById(prefix + "-pin-stage");
+    if(!stage) return null;
+    var inputs = Array.prototype.slice.call(stage.querySelectorAll(".pin-input"));
+    var mark = document.getElementById(prefix + "-pin-mark");
+    var busy = false;
+    function value(){
+      return inputs.map(function(el){ return (el.value || "").replace(/\D/g, "").charAt(0) || ""; }).join("");
+    }
+    function setDigits(digits){
+      digits = String(digits || "").replace(/\D/g, "").slice(0, 4);
+      inputs.forEach(function(el, i){ el.value = digits.charAt(i) || ""; });
+    }
+    function reset(){
+      busy = false;
+      if(stage) stage.classList.remove("is-merging");
+      if(mark) mark.classList.remove("is-on");
+      inputs.forEach(function(el){ el.value = ""; el.disabled = false; });
+    }
+    function disable(){ inputs.forEach(function(el){ el.disabled = true; }); }
+    function merge(){
+      if(stage) stage.classList.add("is-merging");
+      if(mark) mark.classList.add("is-on");
+    }
+    function onComplete(){}
+    inputs.forEach(function(input, idx){
+      input.addEventListener("input", function(){
+        if(busy) return;
+        var v = (input.value || "").replace(/\D/g, "");
+        if(v.length > 1){
+          setDigits((value().slice(0, idx) + v).slice(0, 4));
+          var next = inputs[Math.min(idx + v.length, 3)];
+          if(next) next.focus();
+        }else{
+          input.value = v.charAt(0) || "";
+          if(input.value && inputs[idx + 1]) inputs[idx + 1].focus();
+        }
+        if(value().length === 4) onComplete();
+      });
+      input.addEventListener("keydown", function(e){
+        if(busy) return;
+        if(e.key === "Backspace" && !input.value && idx > 0){
+          inputs[idx - 1].focus();
+          inputs[idx - 1].value = "";
+          e.preventDefault();
+        }
+        if(e.key === "ArrowLeft" && idx > 0){ inputs[idx - 1].focus(); e.preventDefault(); }
+        if(e.key === "ArrowRight" && idx < 3){ inputs[idx + 1].focus(); e.preventDefault(); }
+      });
+      input.addEventListener("paste", function(e){
+        if(busy) return;
+        var text = (e.clipboardData || window.clipboardData).getData("text") || "";
+        var digits = text.replace(/\D/g, "");
+        if(!digits) return;
+        e.preventDefault();
+        setDigits(digits);
+        var n = Math.min(digits.length, 4);
+        var el = inputs[n < 4 ? n : 3];
+        if(el) el.focus();
+        if(digits.length >= 4) onComplete();
+      });
+    });
+    return {
+      value: value, setDigits: setDigits, reset: reset, merge: merge, disable: disable,
+      setOnComplete: function(fn){ onComplete = fn || function(){}; },
+      setBusy: function(v){ busy = !!v; },
+      inputs: inputs, stage: stage, mark: mark
+    };
+  }
+  function setButton(btn, mode, waitLabel, okLabel, readyLabel){
+    if(!btn) return;
+    btn.classList.remove("is-wait", "is-ok");
+    btn.disabled = false;
     if(mode === "wait"){
-      verifyBtn.classList.add("is-wait");
-      verifyBtn.disabled = true;
-      verifyBtn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span>Verifying...';
+      btn.classList.add("is-wait");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span>' + waitLabel;
     }else if(mode === "ok"){
-      verifyBtn.classList.add("is-ok");
-      verifyBtn.disabled = true;
-      verifyBtn.textContent = "Verified";
+      btn.classList.add("is-ok");
+      btn.disabled = true;
+      btn.textContent = okLabel;
     }else{
-      verifyBtn.textContent = "Verify code";
+      btn.textContent = readyLabel;
     }
   }
-  function otpValue(){
-    return otpInputs.map(function(el){ return (el.value || "").replace(/\D/g, "").charAt(0) || ""; }).join("");
-  }
-  function setOtpDigits(digits){
-    digits = String(digits || "").replace(/\D/g, "").slice(0, 4);
-    otpInputs.forEach(function(el, i){
-      el.value = digits.charAt(i) || "";
+  function playPinSuccess(pin, btn, labels, then){
+    if(!pin || pin.value().length < 4) return;
+    pin.setBusy(true);
+    pin.disable();
+    setButton(btn, "wait", labels.wait, labels.ok, labels.ready);
+    var reduce = preferLessMotion();
+    laterPin(reduce ? 0 : 600, function(){
+      pin.merge();
+      setButton(btn, "ok", labels.wait, labels.ok, labels.ready);
+      laterPin(reduce ? 0 : 900, function(){ if(then) then(); });
     });
   }
-  function resetOtpBoxes(){
-    if(otpStage) otpStage.classList.remove("is-merging");
-    if(otpMark) otpMark.classList.remove("is-on");
-    otpInputs.forEach(function(el){
-      el.value = "";
-      el.disabled = false;
-    });
-    setVerifyButton("ready");
-    verifyBusy = false;
+
+  var signinPin = bindPin("signin");
+  var joinPin = bindPin("join");
+
+  function resetSigninWelcome(){
+    clearPinTimers();
+    if(signinPin) signinPin.reset();
+    if(signinBtn) setButton(signinBtn, "ready", "Signing in...", "Signed in", "Sign in");
+    if(signinEntry) signinEntry.hidden = false;
+    if(signinWelcome) signinWelcome.hidden = true;
   }
-  function startResendClock(){
-    clearVerifyTimers();
-    if(verifyWait) verifyWait.hidden = false;
-    if(verifyReady) verifyReady.hidden = true;
-    var left = 30;
-    function tick(){
-      var m = Math.floor(left / 60);
-      var s = left % 60;
-      if(verifyCount) verifyCount.textContent = m + ":" + String(s).padStart(2, "0");
-      if(left <= 0){
-        if(verifyWait) verifyWait.hidden = true;
-        if(verifyReady) verifyReady.hidden = false;
+  function showSigninWelcome(){
+    if(signinEntry) signinEntry.hidden = true;
+    if(signinWelcome) signinWelcome.hidden = false;
+  }
+  function trySignIn(){
+    if(!signinPin || signinPin.value().length < 4) return false;
+    if(signinEmail && !signinEmail.checkValidity()){
+      signinEmail.reportValidity();
+      return false;
+    }
+    playPinSuccess(signinPin, signinBtn, {wait:"Signing in...", ok:"Signed in", ready:"Sign in"}, showSigninWelcome);
+    return true;
+  }
+  if(signinPin){
+    signinPin.setOnComplete(function(){ trySignIn(); });
+  }
+  if(signinForm){
+    signinForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      if(signinPin && signinPin.value().length < 4){
+        var empty = signinPin.inputs.filter(function(el){ return !el.value; })[0];
+        if(empty) empty.focus();
         return;
       }
-      left -= 1;
-      verifyTimers.push(setTimeout(tick, 1000));
-    }
-    tick();
+      trySignIn();
+    });
   }
-  function showReceived(){
-    if(panelJoin) panelJoin.classList.remove("is-verifying");
-    if(verifyPanel) verifyPanel.hidden = true;
-    if(joinForm && joinNote){
-      showNote(joinForm, joinNote, RECEIVED_HTML);
-    }
-  }
-  function closeVerify(keepChat){
-    clearVerifyTimers();
-    verifyBusy = false;
-    if(panelJoin) panelJoin.classList.remove("is-verifying");
-    if(verifyPanel) verifyPanel.hidden = true;
-    if(verifyStepCode) verifyStepCode.hidden = false;
-    if(verifyStepDone) verifyStepDone.hidden = true;
-    resetOtpBoxes();
-    if(verifyResent) verifyResent.hidden = true;
-    if(!keepChat) return;
-  }
-  function openVerify(opts){
-    opts = opts || {};
-    clearVerifyTimers();
-    var email = opts.email || "jordan@example.com";
-    var mask = document.getElementById("verify-email-mask");
-    if(mask) mask.textContent = maskEmail(email);
+
+  function resetJoinPin(){
+    clearPinTimers();
+    if(joinPin) joinPin.reset();
     if(panelJoin){
-      panelJoin.hidden = false;
-      panelJoin.classList.add("is-verifying");
+      panelJoin.classList.remove("is-finishing", "is-done");
     }
-    if(panelSignin) panelSignin.hidden = true;
-    if(joinNote){ joinNote.hidden = true; joinNote.innerHTML = ""; }
-    if(joinForm) joinForm.hidden = true;
-    if(verifyPanel) verifyPanel.hidden = false;
-    if(verifyStepCode) verifyStepCode.hidden = false;
-    if(verifyStepDone) verifyStepDone.hidden = true;
-    if(verifyResent) verifyResent.hidden = true;
-    resetOtpBoxes();
-    if(opts.digits) setOtpDigits(opts.digits);
+    if(joinDone) joinDone.hidden = true;
+    var jb = joinForm && joinForm.querySelector('button[type="submit"]');
+    if(jb) setButton(jb, "ready", "Saving...", "Saved", "Request access");
+  }
+  function showJoinDone(){
+    if(panelJoin){
+      panelJoin.classList.remove("is-finishing");
+      panelJoin.classList.add("is-done");
+    }
+    if(joinDone) joinDone.hidden = false;
+    if(joinContinue) joinContinue.focus();
+  }
+  if(joinForm){
+    joinForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      if(!joinPin || joinPin.value().length < 4){
+        var empty = joinPin && joinPin.inputs.filter(function(el){ return !el.value; })[0];
+        if(empty) empty.focus();
+        return;
+      }
+      if(panelJoin) panelJoin.classList.add("is-finishing");
+      var jb = joinForm.querySelector('button[type="submit"]');
+      playPinSuccess(joinPin, jb, {wait:"Saving...", ok:"Saved", ready:"Request access"}, showJoinDone);
+    });
+  }
+  if(joinContinue){
+    joinContinue.addEventListener("click", function(){
+      if(panelJoin) panelJoin.classList.remove("is-finishing", "is-done");
+      if(joinDone) joinDone.hidden = true;
+      if(joinForm && joinNote) showNote(joinForm, joinNote, RECEIVED_HTML);
+    });
+  }
+  function previewSignIn(opts){
+    opts = opts || {};
+    showPanel("signin");
+    resetSigninWelcome();
+    if(signinEmail) signinEmail.value = opts.email || "jordan@example.com";
+    if(opts.digits && signinPin) signinPin.setDigits(opts.digits);
     if(opts.stage === "check"){
-      setOtpDigits(opts.digits || "2468");
-      otpInputs.forEach(function(el){ el.disabled = true; });
-      if(otpStage) otpStage.classList.add("is-merging");
-      if(otpMark) otpMark.classList.add("is-on");
-      setVerifyButton("ok");
-      if(verifyWait) verifyWait.hidden = true;
-      if(verifyReady) verifyReady.hidden = true;
-    }else if(opts.stage === "done"){
-      if(verifyStepCode) verifyStepCode.hidden = true;
-      if(verifyStepDone) verifyStepDone.hidden = false;
-      if(verifyWait) verifyWait.hidden = true;
-      if(verifyReady) verifyReady.hidden = true;
-    }else if(opts.preview){
-      if(verifyCount) verifyCount.textContent = "0:30";
-      if(verifyWait) verifyWait.hidden = false;
-      if(verifyReady) verifyReady.hidden = true;
-      var focusAt = otpValue().length;
+      if(signinPin){
+        signinPin.setDigits(opts.digits || "2468");
+        signinPin.disable();
+        signinPin.merge();
+        signinPin.setBusy(true);
+      }
+      setButton(signinBtn, "ok", "Signing in...", "Signed in", "Sign in");
+    }else if(opts.stage === "welcome"){
+      if(signinPin){
+        signinPin.setDigits(opts.digits || "2468");
+        signinPin.merge();
+      }
+      showSigninWelcome();
+    }else if(signinPin){
+      var focusAt = signinPin.value().length;
       if(focusAt > 3) focusAt = 3;
-      var el = otpInputs[focusAt] || otpInputs[0];
+      var el = signinPin.inputs[focusAt] || signinPin.inputs[0];
       if(el) el.focus();
-    }else{
-      startResendClock();
-      var focusAt2 = otpValue().length;
-      if(focusAt2 > 3) focusAt2 = 3;
-      laterVerify(30, function(){
-        var box = otpInputs[focusAt2] || otpInputs[0];
-        if(box) box.focus();
-      });
     }
   }
-  function finishVerify(){
-    if(verifyStepCode) verifyStepCode.hidden = true;
-    if(verifyStepDone) verifyStepDone.hidden = false;
-    var cont = document.getElementById("verify-continue");
-    if(cont) cont.focus();
-  }
-  function runVerify(){
-    if(verifyBusy) return;
-    if(otpValue().length < 4) return;
-    verifyBusy = true;
-    otpInputs.forEach(function(el){ el.disabled = true; });
-    setVerifyButton("wait");
-    var reduce = preferLessMotion();
-    function merge(){
-      if(otpStage) otpStage.classList.add("is-merging");
-      if(otpMark) otpMark.classList.add("is-on");
-      setVerifyButton("ok");
-      laterVerify(reduce ? 0 : 900, finishVerify);
-    }
-    laterVerify(reduce ? 0 : 700, merge);
-  }
-
-  if(document.getElementById("verify-form")){
-    document.getElementById("verify-form").addEventListener("submit", function(e){
-      e.preventDefault();
-      runVerify();
-    });
-  }
-  otpInputs.forEach(function(input, idx){
-    input.addEventListener("input", function(){
-      var v = (input.value || "").replace(/\D/g, "");
-      if(v.length > 1){
-        setOtpDigits((otpValue().slice(0, idx) + v).slice(0, 4));
-        var next = otpInputs[Math.min(idx + v.length, 3)];
-        if(next) next.focus();
-      }else{
-        input.value = v.charAt(0) || "";
-        if(input.value && otpInputs[idx + 1]) otpInputs[idx + 1].focus();
-      }
-      if(otpValue().length === 4) runVerify();
-    });
-    input.addEventListener("keydown", function(e){
-      if(e.key === "Backspace" && !input.value && idx > 0){
-        otpInputs[idx - 1].focus();
-        otpInputs[idx - 1].value = "";
-        e.preventDefault();
-      }
-      if(e.key === "ArrowLeft" && idx > 0){ otpInputs[idx - 1].focus(); e.preventDefault(); }
-      if(e.key === "ArrowRight" && idx < 3){ otpInputs[idx + 1].focus(); e.preventDefault(); }
-    });
-    input.addEventListener("paste", function(e){
-      var text = (e.clipboardData || window.clipboardData).getData("text") || "";
-      var digits = text.replace(/\D/g, "");
-      if(!digits) return;
-      e.preventDefault();
-      setOtpDigits(digits);
-      var n = Math.min(digits.length, 4);
-      var el = otpInputs[n < 4 ? n : 3];
-      if(el) el.focus();
-      if(digits.length >= 4) runVerify();
-    });
-  });
-  var resendBtn = document.getElementById("verify-resend-btn");
-  if(resendBtn){
-    resendBtn.addEventListener("click", function(){
-      if(verifyResent) verifyResent.hidden = false;
-      startResendClock();
-    });
-  }
-  var continueBtn = document.getElementById("verify-continue");
-  if(continueBtn){
-    continueBtn.addEventListener("click", function(){
-      clearVerifyTimers();
-      showReceived();
-    });
-  }
-
-
 
   /* Preview helper: ?chat=q1 or ?chat=signup skips the typing pause for layout checks. */
   function applyRefToJoin(data){
@@ -935,26 +889,27 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 
   var chatParam = new URLSearchParams(location.search).get("chat");
   var hasRef = !!(window.APEX_REF && APEX_REF.fromQuery());
-  var otpParam = new URLSearchParams(location.search).get("otp");
-  var verifyHash = location.hash === "#verify" || location.hash === "#verify-check" || location.hash === "#verify-done";
-  if(otpParam || verifyHash){
-    if(panelJoin) panelJoin.classList.add("is-verifying");
-    showPanel("join");
+  var pinParam = new URLSearchParams(location.search).get("pin") || new URLSearchParams(location.search).get("otp");
+  var hash = location.hash || "";
+  var pinDemo = hash === "#passcode" || hash === "#verify" || hash === "#passcode-check" || hash === "#verify-check" || hash === "#passcode-welcome" || hash === "#verify-done" || !!pinParam;
+  if(pinDemo && pinParam !== "join"){
     var stage = "entry";
-    if(otpParam === "check" || location.hash === "#verify-check") stage = "check";
-    if(otpParam === "done" || location.hash === "#verify-done") stage = "done";
-    var digits = (otpParam && /^[0-9]{1,4}$/.test(otpParam)) ? otpParam : (stage === "entry" ? "246" : "");
-    if(otpParam === "entry") digits = "246";
-    openVerify({
-      email: (document.getElementById("join-email") && document.getElementById("join-email").value) || "jordan@example.com",
+    if(pinParam === "check" || hash === "#passcode-check" || hash === "#verify-check") stage = "check";
+    if(pinParam === "welcome" || pinParam === "done" || hash === "#passcode-welcome" || hash === "#verify-done") stage = "welcome";
+    var digits = (pinParam && /^[0-9]{1,4}$/.test(pinParam)) ? pinParam : (stage === "entry" ? "246" : "2468");
+    if(pinParam === "entry") digits = "246";
+    previewSignIn({
+      email: "jordan@example.com",
       stage: stage,
-      digits: digits,
-      preview: true
+      digits: digits
     });
-  }else if(location.hash === "#join" || chatParam === "q1" || chatParam === "signup" || hasRef){
+  }else if(location.hash === "#join" || chatParam === "q1" || chatParam === "signup" || hasRef || pinParam === "join"){
     showPanel("join");
     if(chatParam === "q1") startChat({instant: true});
-    else if(chatParam === "signup") startChat({instant: true, step: "signup"});
+    else if(chatParam === "signup" || pinParam === "join"){
+      startChat({instant: true, step: "signup"});
+      if(joinPin) joinPin.setDigits("246");
+    }
   }
 })();
 </script>
