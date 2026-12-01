@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="assets/ref.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}html,body{overflow-x:clip}
@@ -790,6 +791,8 @@ document.querySelectorAll(".sizes").forEach(function(group){
 
   // Replace this placeholder WhatsApp number with the live number when it's ready.
   var WHATSAPP_NUMBER = "10000000000";
+  if(window.APEX_REF) APEX_REF.current();
+
 
   function packSize(size){
     if(!size) return "";
@@ -1171,11 +1174,14 @@ document.querySelectorAll(".sizes").forEach(function(group){
     h.textContent = "Your quote is ready";
     art.appendChild(h);
     var dl = document.createElement("dl");
+    var ref = (window.APEX_REF && APEX_REF.current()) || null;
+    var orderLabel = "APX-1042";
+    if(ref && ref.code) orderLabel = "APX-1042 · ref " + ref.code;
     var rows = [
       ["Product", ctx.product || "To be confirmed"],
       ["Size", ctx.size || "To be confirmed"],
       ["Quantity", chatAnswers.qty || "To be confirmed"],
-      ["Order code", "APX-1042"]
+      ["Order code", orderLabel]
     ];
     rows.forEach(function(pair){
       var row = document.createElement("div");

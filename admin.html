@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supplier admin | Apex Aminos</title>
+<meta name="description" content="Example supplier admin for the distributor platform. Preview mockup.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/platform.css">
+</head>
+<body>
+<!-- Preview mockup only. Example data. No live payments or messages. localStorage may save toggle and table edits on this device. -->
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
+    <span class="role">Supplier admin</span>
+    <div class="right">
+      <span class="ex">Example data</span>
+      <a class="link" href="pitch.html">Pitch page</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Admin">
+    <button type="button" class="navbtn is-on" data-view="overview">Overview</button>
+    <button type="button" class="navbtn" data-view="distributors">Distributors</button>
+    <button type="button" class="navbtn" data-view="orders">Orders</button>
+    <button type="button" class="navbtn" data-view="inbox">Quote inbox</button>
+    <button type="button" class="navbtn" data-view="payouts">Payouts</button>
+    <button type="button" class="navbtn" data-view="automations">Automations</button>
+    <button type="button" class="navbtn" data-view="compliance">Compliance</button>
+  </nav>
+  <main class="main">
+
+    <section id="view-overview">
+      <h1>Overview</h1>
+      <p class="lead">A snapshot of the example program. Figures on this screen are labeled example data and are not live results.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Active distributors</div><div class="v">2</div><div class="s">1 paused · <span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Quotes this week</div><div class="v">11</div><div class="s"><span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Paid orders this week</div><div class="v">6</div><div class="s"><span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Outstanding payouts</div><div class="v">$490</div><div class="s"><span class="ex">Example data</span></div></div>
+      </div>
+      <div class="card">
+        <h2>How money moves</h2>
+        <p class="muted">The customer pays the supplier. The supplier ships and supports the order. The distributor is paid the markup on a schedule. Distributors never collect payment and never handle customer service. One referral level only.</p>
+      </div>
+    </section>
+
+    <section id="view-distributors" class="hidden">
+      <h1>Distributors</h1>
+      <p class="lead">Each distributor has a code and a preset markup. You can pause a code at any time. <span class="ex">Example data</span></p>
+      <div class="card" style="overflow-x:auto">
+        <table id="dist-table">
+          <thead>
+            <tr><th>Code</th><th>Name</th><th>Markup</th><th>Status</th><th>Paid orders</th><th>Owed</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Add a distributor</h2>
+          <form id="add-dist">
+            <div class="field"><label for="d-name">Name</label><input id="d-name" required></div>
+            <div class="field"><label for="d-email">Email</label><input id="d-email" type="email" required></div>
+            <div class="field"><label for="d-code">Code</label><input id="d-code" placeholder="For example, APX-LEE" required></div>
+            <div class="field"><label for="d-markup">Markup %</label><input id="d-markup" type="number" min="0" max="40" value="12" required></div>
+            <button class="btn" type="submit">Add to this preview</button>
+            <p class="note">Saved only in this browser. Nothing is sent.</p>
+            <p class="toast" id="add-note" hidden></p>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Set markup</h2>
+          <p class="muted" style="margin-bottom:12px">Change the preset markup for a distributor, or add a product-level adjustment on top of it.</p>
+          <form id="set-markup">
+            <div class="field">
+              <label for="m-code">Distributor</label>
+              <select id="m-code"></select>
+            </div>
+            <div class="field"><label for="m-pct">Markup %</label><input id="m-pct" type="number" min="0" max="40" required></div>
+            <div class="field"><label for="m-product">Product adjustment, optional</label>
+              <select id="m-product">
+                <option value="">No product adjustment</option>
+                <option value="Retatrutide">Retatrutide, extra 2 points (example)</option>
+                <option value="BPC-157">BPC-157, no extra</option>
+                <option value="GHK-Cu">GHK-Cu, no extra</option>
+              </select>
+            </div>
+            <button class="btn ghost" type="submit">Update markup</button>
+            <p class="toast" id="markup-note" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-orders" class="hidden">
+      <h1>Orders</h1>
+      <p class="lead">Filter by distributor code. Every paid order is logged against a code so payouts can be matched. <span class="ex">Example data</span></p>
+      <div class="filter">
+        <label for="order-filter">Code</label>
+        <select id="order-filter">
+          <option value="">All codes</option>
+        </select>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Order</th><th>Code</th><th>Details</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="order-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-inbox" class="hidden">
+      <h1>Quote inbox</h1>
+      <p class="lead">Incoming quote requests, with an auto-calculated price of base plus the distributor markup. Public customer pages never show these amounts. <span class="ex">Example data</span></p>
+      <div id="inbox-list"></div>
+    </section>
+
+    <section id="view-payouts" class="hidden">
+      <h1>Payout queue</h1>
+      <p class="lead">Scheduled payouts to distributors. Mark paid when you have sent the transfer. <span class="ex">Example data</span></p>
+      <div class="row-actions" style="margin-bottom:14px">
+        <button class="btn ghost" type="button" id="export-csv">Export CSV</button>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Distributor</th><th>Code</th><th>Period</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody id="payout-body"></tbody>
+        </table>
+      </div>
+      <p class="toast" id="payout-note" hidden></p>
+    </section>
+
+    <section id="view-automations" class="hidden">
+      <h1>Automations</h1>
+      <p class="lead">These are the proposed automatic steps. Toggles on this preview only change what you see here. Nothing is sent.</p>
+      <div class="card">
+        <div class="switch"><input type="checkbox" id="auto-quote" checked><div><b>Auto-quote</b><p>The price is calculated from the product base plus the distributor markup, then sent to the customer as a payment link.</p></div></div>
+        <div class="switch"><input type="checkbox" id="auto-relay" checked><div><b>WhatsApp and chat relay</b><p>The customer requests a quote in the site chat. A bot can relay that request to the supplier on WhatsApp and bring the reply back into the customer's chat.</p></div></div>
+        <div class="switch"><input type="checkbox" id="auto-status" checked><div><b>Order status and tracking messages</b><p>When an order is marked paid or shipped, the customer gets an update in chat and by email, including tracking once it exists.</p></div></div>
+        <div class="switch"><input type="checkbox" id="auto-payout" checked><div><b>Payout calculation and reminders</b><p>Pending earnings are calculated from paid orders. You get a scheduled reminder when a payout is due.</p></div></div>
+        <div class="switch"><input type="checkbox" id="auto-email" checked><div><b>Weekly distributor earnings email</b><p>Each distributor receives a simple weekly summary of quotes, paid orders and pending earnings.</p></div></div>
+        <div class="switch"><input type="checkbox" id="auto-stock" checked><div><b>Low-stock alerts</b><p>The supplier is notified when a product in the catalog is running low, before a quote is promised.</p></div></div>
+        <div class="switch"><input type="checkbox" id="auto-follow" checked><div><b>Abandoned-quote follow-up</b><p>If a customer starts a quote and does not finish, one follow-up can be sent after a short wait.</p></div></div>
+        <div class="switch"><input type="checkbox" id="auto-onboard" checked><div><b>New-distributor onboarding email</b><p>When you add a distributor, they get their code, share link and the approved promo kit.</p></div></div>
+      </div>
+      <div class="card">
+        <h2>Automated flow</h2>
+        <p class="muted">A simple path from quote to payout. One referral level. The supplier stays in control of payment, shipping and support.</p>
+        <div class="timeline" role="list">
+          <div class="tl" role="listitem"><div class="n">1</div><h3>Quote request</h3><p>The customer starts a quote in the site chat. The distributor code is already attached.</p></div>
+          <div class="tl" role="listitem"><div class="n">2</div><h3>Price and link</h3><p>Base plus markup is calculated. A payment link is prepared for the supplier to send, or sent automatically.</p></div>
+          <div class="tl" role="listitem"><div class="n">3</div><h3>Pay, ship, track</h3><p>The supplier takes payment, ships from the U.S. warehouse, and the customer gets tracking.</p></div>
+          <div class="tl" role="listitem"><div class="n">4</div><h3>Record and pay out</h3><p>The order is logged to the code. The markup is added to pending earnings and paid on the schedule.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-compliance" class="hidden">
+      <h1>Compliance flags</h1>
+      <p class="lead">The program is built for research-use language only. Flags here are examples of what the admin can review.</p>
+      <div class="flag">Promo kit captions include the research-use reminder and do not make health, treatment or dosage claims. <span class="ex">Example</span></div>
+      <div class="flag">One draft caption was held for review because it was missing the research-use reminder. It was not published. <span class="ex">Example data</span></div>
+      <div class="flag">Public customer pages do not show prices. Amounts in this admin are marked as example data. <span class="ex">Example</span></div>
+      <div class="flag">One referral level only. There are no recruiting commissions and no payouts on other distributors. <span class="ex">Example</span></div>
+      <p class="legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This admin is a design mockup.</p>
+    </section>
+
+  </main>
+</div>
+<script>
+/* Preview mockup only. Example data. localStorage stays on this device. */
+(function(){
+  var storeKey = "apexAdminPreview";
+  var state = {
+    distributors: [
+      {code:"APX-JOHN", name:"John Ellis", email:"john@example.com", markup:15, status:"Active", orders:7, owed:310},
+      {code:"APX-MAYA", name:"Maya Chen", email:"maya@example.com", markup:12, status:"Active", orders:5, owed:180},
+      {code:"APX-RUI", name:"Rui Patel", email:"rui@example.com", markup:10, status:"Paused", orders:2, owed:0}
+    ],
+    orders: [
+      {id:"APX-1051", code:"APX-JOHN", details:"Retatrutide, 10 mg, 10 kits", status:"Quote sent", date:"Nov 30, 2026"},
+      {id:"APX-1048", code:"APX-JOHN", details:"BPC-157, 10 mg, 5 kits", status:"Quote sent", date:"Nov 30, 2026"},
+      {id:"APX-1042", code:"APX-JOHN", details:"Retatrutide, 10 mg, 10 kits", status:"Paid", date:"Nov 28, 2026"},
+      {id:"APX-1040", code:"APX-JOHN", details:"Tirzepatide, 15 mg, 10 kits", status:"Paid", date:"Nov 24, 2026"},
+      {id:"APX-1039", code:"APX-JOHN", details:"GHK-Cu, 100 mg, 10 kits", status:"Shipped", date:"Nov 21, 2026"},
+      {id:"APX-1047", code:"APX-MAYA", details:"Selank, 10 mg, 10 kits", status:"Paid", date:"Nov 29, 2026"},
+      {id:"APX-1037", code:"APX-MAYA", details:"TB-500, 10 mg, 10 kits", status:"Shipped", date:"Nov 18, 2026"},
+      {id:"APX-1031", code:"APX-RUI", details:"NAD+, 500 mg, 10 kits", status:"Shipped", date:"Nov 8, 2026"}
+    ],
+    payouts: [
+      {id:"p1", name:"John Ellis", code:"APX-JOHN", period:"Nov 1 to Nov 30, 2026", amount:"$310", status:"Due"},
+      {id:"p2", name:"Maya Chen", code:"APX-MAYA", period:"Nov 1 to Nov 30, 2026", amount:"$180", status:"Due"},
+      {id:"p3", name:"John Ellis", code:"APX-JOHN", period:"Oct 1 to Oct 31, 2026", amount:"$420", status:"Paid"}
+    ],
+    autos: {}
+  };
+
+  try{
+    var saved = JSON.parse(localStorage.getItem(storeKey) || "null");
+    if(saved && saved.distributors) state.distributors = saved.distributors;
+    if(saved && saved.payouts) state.payouts = saved.payouts;
+    if(saved && saved.autos) state.autos = saved.autos;
+  }catch(e){}
+
+  function persist(){
+    try{ localStorage.setItem(storeKey, JSON.stringify({distributors: state.distributors, payouts: state.payouts, autos: state.autos})); }catch(e){}
+  }
+
+  function pill(status){
+    var cls = "pill";
+    if(status === "Active" || status === "Paid" || status === "Shipped") cls += " on";
+    if(status === "Paused" || status === "Due") cls += " off";
+    return '<span class="'+cls+'">'+status+'</span>';
+  }
+
+  function renderDist(){
+    var body = document.querySelector("#dist-table tbody");
+    var sel = document.getElementById("m-code");
+    var filter = document.getElementById("order-filter");
+    body.innerHTML = "";
+    var keep = filter.value;
+    filter.innerHTML = '<option value="">All codes</option>';
+    sel.innerHTML = "";
+    state.distributors.forEach(function(d){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>"+d.code+"</td><td>"+d.name+"</td><td>"+d.markup+"%</td><td>"+pill(d.status)+"</td><td>"+d.orders+"</td><td>$"+d.owed+" <span class=\"ex\">Example</span></td>";
+      body.appendChild(tr);
+      var o = document.createElement("option");
+      o.value = d.code; o.textContent = d.code + " · " + d.name;
+      sel.appendChild(o);
+      var f = document.createElement("option");
+      f.value = d.code; f.textContent = d.code;
+      filter.appendChild(f);
+    });
+    if(keep) filter.value = keep;
+    renderOrders();
+  }
+
+  function renderOrders(){
+    var body = document.getElementById("order-body");
+    var code = document.getElementById("order-filter").value;
+    body.innerHTML = "";
+    state.orders.filter(function(o){ return !code || o.code === code; }).forEach(function(o){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>"+o.id+"</td><td>"+o.code+"</td><td>"+o.details+"</td><td>"+pill(o.status)+"</td><td>"+o.date+"</td>";
+      body.appendChild(tr);
+    });
+  }
+
+  var quotes = [
+    {id:"APX-1051", who:"Referred by John · APX-JOHN", details:"Retatrutide, 10 mg, 10 kits", base:"$120.00", mark:"15% · $18.00", total:"$138.00"},
+    {id:"APX-1052", who:"Referred by Maya · APX-MAYA", details:"BPC-157, 10 mg, 5 kits", base:"$90.00", mark:"12% · $10.80", total:"$100.80"},
+    {id:"APX-1053", who:"No distributor code", details:"Tirzepatide, 20 mg, 10 kits", base:"$140.00", mark:"None", total:"$140.00"}
+  ];
+  function renderInbox(){
+    var root = document.getElementById("inbox-list");
+    root.innerHTML = "";
+    quotes.forEach(function(q){
+      var card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = "<h3>"+q.id+" · "+q.details+"</h3>"+
+        "<p class=\"muted\">"+q.who+" · <span class=\"ex\">Example data</span></p>"+
+        "<table style=\"margin-top:10px\"><tbody>"+
+        "<tr><td>Base price</td><td>"+q.base+"</td></tr>"+
+        "<tr><td>Markup</td><td>"+q.mark+"</td></tr>"+
+        "<tr><td>Customer total</td><td>"+q.total+"</td></tr>"+
+        "</tbody></table>"+
+        "<div class=\"row-actions\" style=\"margin-top:12px\"><button class=\"btn blue sm\" type=\"button\" data-send=\""+q.id+"\">Send payment link</button></div>"+
+        "<p class=\"toast\" hidden></p>";
+      root.appendChild(card);
+    });
+    root.querySelectorAll("[data-send]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var toast = btn.parentElement.nextElementSibling;
+        toast.hidden = false;
+        toast.textContent = "Preview only. In the live version this sends a payment link for "+btn.getAttribute("data-send")+". Nothing was sent.";
+      });
+    });
+  }
+
+  function renderPayouts(){
+    var body = document.getElementById("payout-body");
+    body.innerHTML = "";
+    state.payouts.forEach(function(p){
+      var tr = document.createElement("tr");
+      var action = p.status === "Paid" ? "" : "<button class=\"btn sm\" type=\"button\" data-paid=\""+p.id+"\">Mark paid</button>";
+      tr.innerHTML = "<td>"+p.name+"</td><td>"+p.code+"</td><td>"+p.period+"</td><td>"+p.amount+" <span class=\"ex\">Example</span></td><td>"+pill(p.status)+"</td><td>"+action+"</td>";
+      body.appendChild(tr);
+    });
+    body.querySelectorAll("[data-paid]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-paid");
+        state.payouts.forEach(function(p){ if(p.id === id) p.status = "Paid"; });
+        persist();
+        renderPayouts();
+        var note = document.getElementById("payout-note");
+        note.hidden = false;
+        note.textContent = "Marked paid on this preview only. Nothing was sent to a bank.";
+      });
+    });
+  }
+
+  document.getElementById("add-dist").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = document.getElementById("d-code").value.trim().toUpperCase();
+    state.distributors.push({
+      code: code,
+      name: document.getElementById("d-name").value.trim(),
+      email: document.getElementById("d-email").value.trim(),
+      markup: Number(document.getElementById("d-markup").value || 0),
+      status: "Active",
+      orders: 0,
+      owed: 0
+    });
+    persist();
+    renderDist();
+    e.target.reset();
+    document.getElementById("d-markup").value = 12;
+    var n = document.getElementById("add-note");
+    n.hidden = false;
+    n.textContent = "Added "+code+" in this preview only.";
+  });
+
+  document.getElementById("set-markup").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = document.getElementById("m-code").value;
+    var pct = Number(document.getElementById("m-pct").value || 0);
+    var prod = document.getElementById("m-product").value;
+    state.distributors.forEach(function(d){ if(d.code === code) d.markup = pct; });
+    persist();
+    renderDist();
+    var n = document.getElementById("markup-note");
+    n.hidden = false;
+    n.textContent = "Markup for "+code+" set to "+pct+"%"+(prod ? ", with a product note for "+prod : "")+". Preview only.";
+  });
+
+  document.getElementById("order-filter").addEventListener("change", renderOrders);
+
+  document.getElementById("export-csv").addEventListener("click", function(){
+    var lines = ["name,code,period,amount,status"];
+    state.payouts.forEach(function(p){
+      lines.push([p.name,p.code,p.period,p.amount,p.status].map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(","));
+    });
+    var blob = new Blob([lines.join("\n")], {type:"text/csv"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "apex-payouts-example.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  var autoIds = ["auto-quote","auto-relay","auto-status","auto-payout","auto-email","auto-stock","auto-follow","auto-onboard"];
+  autoIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if(state.autos && Object.prototype.hasOwnProperty.call(state.autos, id)){
+      el.checked = !!state.autos[id];
+    }
+    el.addEventListener("change", function(){
+      state.autos[id] = el.checked;
+      persist();
+    });
+  });
+
+  function showView(name){
+    document.querySelectorAll("main > section").forEach(function(sec){
+      sec.classList.toggle("hidden", sec.id !== "view-"+name);
+    });
+    document.querySelectorAll(".navbtn").forEach(function(btn){
+      btn.classList.toggle("is-on", btn.getAttribute("data-view") === name);
+    });
+    if(history.replaceState){
+      history.replaceState(null, "", "admin.html#" + name);
+    }
+  }
+  document.querySelectorAll(".navbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){ showView(btn.getAttribute("data-view")); });
+  });
+
+  renderDist();
+  renderInbox();
+  renderPayouts();
+
+  var hash = (location.hash || "#overview").replace("#","");
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1};
+  showView(known[hash] ? hash : "overview");
+  window.addEventListener("hashchange", function(){
+    var h = (location.hash || "#overview").replace("#","");
+    if(known[h]) showView(h);
+  });
+})();
+</script>
+</body>
+</html>

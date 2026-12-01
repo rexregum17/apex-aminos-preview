@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="assets/ref.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}html,body{overflow-x:clip}
@@ -94,6 +95,10 @@ nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
 .chat-type input:focus{outline:none;border-color:var(--ink);background:#fff}
 .chat-type .btn{height:44px;padding:0 14px;flex:none;font-size:14px}
 .chat-foot{margin-top:4px}
+.ref-banner{font-size:14px;line-height:1.45;background:var(--soft);border:1px solid var(--line);padding:12px 14px;margin:0 0 16px}
+.ref-banner strong{font-weight:500}
+.field-hint{font-size:13px;color:var(--mut)}
+
 .access{padding:88px 0 40px;text-align:center}
 .access h2{font-weight:400;font-size:clamp(32px,3.2vw,44px);letter-spacing:-.04em;line-height:1.12}
 .access .sub{color:var(--mut);font-size:17px;margin-top:12px;line-height:1.5}
@@ -207,6 +212,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
      <div id="panel-join" hidden>
       <h2 id="join-heading">Request access</h2>
       <p class="card-lead">A few questions, then you can create an account.</p>
+      <div class="ref-banner" id="ref-banner" hidden></div>
       <!-- Preview mockup only. Scripted chat, no AI and no backend. Nothing is sent or stored. -->
       <div class="chat" id="join-chat">
        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Request access chat"></div>
@@ -223,6 +229,11 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
         <div class="field">
          <label for="join-password">Password</label>
          <input id="join-password" name="password" type="password" required autocomplete="new-password" minlength="8">
+        </div>
+        <div class="field">
+         <label for="join-code">Distributor code (optional)</label>
+         <input id="join-code" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="For example, APX-JOHN">
+         <span class="field-hint" id="join-code-hint" hidden></span>
         </div>
         <label class="check">
          <input id="join-confirm" name="confirm" type="checkbox" required>
@@ -481,12 +492,16 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
       });
     });
   }
+  function reapplyRef(){
+    if(window.APEX_REF) applyRefToJoin(APEX_REF.read() || APEX_REF.fromQuery());
+  }
   function finishChat(){
     clearPrompts();
     botThen(CLOSING, function(){
       if(joinForm){
         joinForm.hidden = false;
         joinForm.reset();
+        reapplyRef();
         later(30, function(){
           var name = document.getElementById("join-name");
           if(name) name.focus();
@@ -504,6 +519,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
       joinNote.hidden = true;
       joinNote.innerHTML = "";
     }
+    reapplyRef();
   }
   function startChat(opts){
     opts = opts || {};
@@ -522,6 +538,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
       addUser(opts.a2 || "Independent research");
       addBot(CLOSING);
       if(joinForm) joinForm.hidden = false;
+      reapplyRef();
       return;
     }
     botThen(GREETING, function(){
@@ -547,11 +564,53 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   }
 
   /* Preview helper: ?chat=q1 or ?chat=signup skips the typing pause for layout checks. */
+  function applyRefToJoin(data){
+    var banner = document.getElementById("ref-banner");
+    var input = document.getElementById("join-code");
+    var hint = document.getElementById("join-code-hint");
+    if(!data || !data.code){
+      if(banner){ banner.hidden = true; banner.textContent = ""; }
+      return;
+    }
+    if(input && !input.value) input.value = data.code;
+    var who = data.name ? ("Referred by " + data.name + ".") : "Distributor code applied.";
+    var msg = who + " Code " + data.code + ".";
+    if(banner){
+      banner.hidden = false;
+      banner.textContent = msg;
+    }
+    if(hint){
+      hint.hidden = false;
+      hint.textContent = data.name ? ("Referred by " + data.name + ".") : "This code will be saved with your request on this preview.";
+    }
+  }
+  function refreshCodeHint(){
+    var input = document.getElementById("join-code");
+    var hint = document.getElementById("join-code-hint");
+    if(!input || !window.APEX_REF) return;
+    var code = APEX_REF.norm(input.value);
+    if(!code){
+      if(hint && !APEX_REF.read()){ hint.hidden = true; hint.textContent = ""; }
+      return;
+    }
+    var saved = APEX_REF.save(code);
+    applyRefToJoin(saved);
+  }
+  var joinCode = document.getElementById("join-code");
+  if(joinCode){
+    joinCode.addEventListener("input", refreshCodeHint);
+    joinCode.addEventListener("blur", refreshCodeHint);
+  }
+
+  var refData = window.APEX_REF ? APEX_REF.current() : null;
+  if(refData) applyRefToJoin(refData);
+
   var chatParam = new URLSearchParams(location.search).get("chat");
-  if(location.hash === "#join" || chatParam === "q1" || chatParam === "signup"){
+  var hasRef = !!(window.APEX_REF && APEX_REF.fromQuery());
+  if(location.hash === "#join" || chatParam === "q1" || chatParam === "signup" || hasRef){
     showPanel("join");
     if(chatParam === "q1") startChat({instant: true});
-    if(chatParam === "signup") startChat({instant: true, step: "signup"});
+    else if(chatParam === "signup") startChat({instant: true, step: "signup"});
   }
 })();
 </script>

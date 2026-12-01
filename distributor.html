@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distributor portal | Apex Aminos</title>
+<meta name="description" content="Example distributor dashboard. Preview mockup. For research use only.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/platform.css">
+</head>
+<body>
+<!-- Preview mockup only. Example data. Nothing is sent. localStorage is used only for the copy confirmation. -->
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="index.html"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
+    <span class="role">Distributor portal</span>
+    <div class="right">
+      <span class="ex">Example data</span>
+      <span class="muted">John Ellis</span>
+      <a class="link" href="distributor-login.html">Sign out</a>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Distributor">
+    <a href="#overview" class="is-on">Overview</a>
+    <a href="#share">Share kit</a>
+    <a href="#orders">Orders</a>
+    <a href="#promo">Promo kit</a>
+    <a href="#notes">Notifications</a>
+  </nav>
+  <main class="main">
+    <h1>Welcome back, John.</h1>
+    <p class="lead">You refer customers with your code. The supplier quotes, takes payment, ships and supports them. You earn the difference between the base price and your preset markup, paid on a schedule. One referral level only.</p>
+
+    <section id="overview">
+      <div class="kpis">
+        <div class="kpi"><div class="l">Customers referred</div><div class="v">12</div><div class="s"><span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Quotes requested</div><div class="v">18</div><div class="s"><span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Paid orders</div><div class="v">7</div><div class="s"><span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Next payout</div><div class="v" style="font-size:22px">Dec 15, 2026</div><div class="s"><span class="ex">Example data</span></div></div>
+      </div>
+      <div class="grid-3">
+        <div class="kpi"><div class="l">Earned, all time</div><div class="v">$1,240</div><div class="s"><span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Pending</div><div class="v">$310</div><div class="s"><span class="ex">Example data</span></div></div>
+        <div class="kpi"><div class="l">Paid out</div><div class="v">$930</div><div class="s"><span class="ex">Example data</span></div></div>
+      </div>
+    </section>
+
+    <section id="share" class="card" style="margin-top:20px">
+      <h2>Your code and share link</h2>
+      <p class="muted" style="margin-bottom:14px">Customers sign in or join with this code so your referral is recorded on the quote. <span class="ex">Example data</span></p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label>Distributor code</label>
+            <input value="APX-JOHN" readonly>
+          </div>
+          <div class="field">
+            <label for="share-url">Share link</label>
+            <div class="share">
+              <input id="share-url" readonly value="https://rexregum17.github.io/apex-aminos-preview/signin.html?ref=APX-JOHN">
+              <button class="btn sm" type="button" id="copy-link">Copy link</button>
+            </div>
+            <p class="note" id="copy-note" hidden>Link copied on this device. Nothing was sent.</p>
+          </div>
+        </div>
+        <div>
+          <p class="muted" style="margin-bottom:8px">QR code for the same link</p>
+          <div class="qr"><img src="assets/qr-apx-john.png" width="246" height="246" alt="QR code for John Ellis referral link"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="orders" class="card">
+      <h2>Recent orders</h2>
+      <p class="muted" style="margin-bottom:12px">Statuses you will see: Quote sent, Paid, and Shipped. You do not take payment or handle customer support. <span class="ex">Example data</span></p>
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Details</th><th>Status</th><th>Date</th><th>Your share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>APX-1048</td><td>BPC-157, 10 mg, 5 kits</td><td><span class="pill">Quote sent</span></td><td>Nov 30, 2026</td><td>$22 <span class="ex">Example</span></td></tr>
+          <tr><td>APX-1042</td><td>Retatrutide, 10 mg, 10 kits</td><td><span class="pill on">Paid</span></td><td>Nov 28, 2026</td><td>$48 <span class="ex">Example</span></td></tr>
+          <tr><td>APX-1040</td><td>Tirzepatide, 15 mg, 10 kits</td><td><span class="pill on">Paid</span></td><td>Nov 24, 2026</td><td>$52 <span class="ex">Example</span></td></tr>
+          <tr><td>APX-1039</td><td>GHK-Cu, 100 mg, 10 kits</td><td><span class="pill on">Shipped</span></td><td>Nov 21, 2026</td><td>$36 <span class="ex">Example</span></td></tr>
+          <tr><td>APX-1033</td><td>MOTS-c, 20 mg, 10 kits</td><td><span class="pill on">Shipped</span></td><td>Nov 12, 2026</td><td>$30 <span class="ex">Example</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="promo" class="card">
+      <h2>Promo kit</h2>
+      <p class="lead">Approved captions you can share. Keep the research-use reminder. Do not add health, treatment or dosage claims.</p>
+      <div class="promo">
+        <h3>Caption 1</h3>
+        <pre>I refer research peptides through Apex Aminos. Join by request with my code APX-JOHN:
+
+https://rexregum17.github.io/apex-aminos-preview/signin.html?ref=APX-JOHN
+
+For research use only. Not for human consumption.</pre>
+        <button class="btn ghost sm" type="button" data-copy>Copy caption</button>
+      </div>
+      <div class="promo">
+        <h3>Caption 2</h3>
+        <pre>Need a research quote? Start on the Apex Aminos site and use code APX-JOHN so your request is linked to me. Quotes, payment, shipping and support are handled by the supplier.
+
+For research use only. Not for human consumption.</pre>
+        <button class="btn ghost sm" type="button" data-copy>Copy caption</button>
+      </div>
+      <div class="promo">
+        <h3>Caption 3</h3>
+        <pre>Published lab reports, U.S. warehouse shipping with tracking, and join by request. Use my distributor code APX-JOHN when you create your account.
+
+For research use only. Not for human consumption.</pre>
+        <button class="btn ghost sm" type="button" data-copy>Copy caption</button>
+      </div>
+    </section>
+
+    <section id="notes" class="card">
+      <h2>Notifications</h2>
+      <p class="muted" style="margin-bottom:8px"><span class="ex">Example data</span></p>
+      <ul class="list">
+        <li>Nov 30, 2026. Quote APX-1048 was sent to a customer you referred.</li>
+        <li>Nov 28, 2026. Order APX-1042 is marked Paid. Your pending total was updated.</li>
+        <li>Nov 21, 2026. Order APX-1039 shipped and tracking went to the customer.</li>
+        <li>Nov 15, 2026. Your next payout is scheduled for Dec 15, 2026.</li>
+      </ul>
+    </section>
+
+    <p class="legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This distributor portal is a design mockup. All figures are example data. Distributors do not take payment and do not provide customer support.</p>
+  </main>
+</div>
+<script>
+(function(){
+  var input = document.getElementById("share-url");
+  var note = document.getElementById("copy-note");
+  document.getElementById("copy-link").addEventListener("click", function(){
+    var text = input.value;
+    function done(){ note.hidden = false; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, done);
+    }else{
+      input.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      done();
+    }
+  });
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var block = btn.parentElement.querySelector("pre");
+      var text = block ? block.textContent : "";
+      function done(){ btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = "Copy caption"; }, 1600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, done);
+      }else{ done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

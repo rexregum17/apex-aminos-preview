@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distributor sign in | Apex Aminos</title>
+<meta name="description" content="Distributor portal sign in. Preview mockup. For research use only.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/platform.css">
+</head>
+<body>
+<!-- Preview mockup only. No real authentication. Nothing is sent or stored. -->
+<div class="login-wrap">
+  <div class="login-card">
+    <a href="index.html" aria-label="Apex Aminos home"><img src="assets/logo-dark.png" alt="Apex Aminos" style="height:32px;width:auto;margin-bottom:24px"></a>
+    <p class="ex">Example data</p>
+    <h1>Distributor sign in</h1>
+    <p class="lead">Open the example portal to see your code, share link, referrals and payouts.</p>
+    <form id="login" action="distributor.html" method="get">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="john@example.com" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" value="preview" autocomplete="current-password">
+      </div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <p class="auth-foot">This is a preview. Sign in opens the example dashboard and does not check a password or send anything. <a href="pitch.html" class="link" style="border-bottom:1px solid currentColor">Back to the pitch</a></p>
+  </div>
+</div>
+<script>
+document.getElementById("login").addEventListener("submit", function(e){
+  e.preventDefault();
+  location.href = "distributor.html";
+});
+</script>
+</body>
+</html>
