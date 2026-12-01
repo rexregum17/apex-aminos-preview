@@ -71,8 +71,25 @@ section p,section li{color:var(--ink)}
 .ex-illust{font-size:11px;line-height:1.4;color:var(--mut);margin-top:10px}
 .math{margin-top:16px;font-size:15px;color:#3a3c3f;max-width:54em}
 .legal{font-size:12px;color:var(--mut);margin-top:56px;max-width:54em}
+.research{margin-top:32px;padding:24px 22px;border:1px solid var(--line);background:#fff}
+.research h3{font-weight:500;font-size:17px;letter-spacing:-.02em;margin:0 0 8px}
+.research .meaning{margin:0 0 18px;color:#3a3c3f;max-width:46em}
+.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{border:1px solid var(--line);padding:16px 14px;background:var(--soft);min-width:0}
+.stat .n{font-size:26px;letter-spacing:-.03em;line-height:1.1;margin-bottom:8px}
+.stat p{font-size:14px;color:#3a3c3f;margin:0}
+.research .sources{margin:16px 0 0;font-size:13px;color:var(--mut);max-width:54em}
+.research .sources a{text-underline-offset:2px}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.brand{position:relative;border:1px solid var(--line);padding:24px 22px;background:#fff}
+.brand .lockup{height:36px;width:auto;margin:0 0 16px}
+.brand h3{font-weight:500;font-size:17px;letter-spacing:-.02em;margin:0 0 8px}
+.brand .wordmark{font-weight:400;font-size:22px;letter-spacing:-.03em;margin:0 0 10px;text-transform:none}
+.brand p{font-size:15px;color:#3a3c3f;margin:0}
+.badge-concept{position:absolute;top:16px;right:16px;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);padding:3px 7px;background:#fff}
+.launch-note{margin-top:16px;font-size:14px;color:var(--mut);max-width:46em}
 @media (max-width:860px){
-  .grid,.shots,.flow,.problems,.figures{grid-template-columns:1fr}
+  .grid,.shots,.flow,.problems,.figures,.research-grid,.brands{grid-template-columns:1fr}
   .wrap{padding-top:36px}
 }
 @media (min-width:861px) and (max-width:1100px){
@@ -238,6 +255,26 @@ section p,section li{color:var(--ink)}
         <p>Distributors earn only on their own customers' orders. There is no downline and no recruiting commission. This is not an MLM.</p>
       </div>
     </div>
+    <div class="research">
+      <h3>What research shows</h3>
+      <p class="meaning">Distributors bring in customers who trust them, stay longer and reorder more.</p>
+      <div class="research-grid">
+        <div class="stat">
+          <div class="n">18%</div>
+          <p>Referred customers are about 18% more likely to stay, and that loyalty doesn't fade over time.</p>
+        </div>
+        <div class="stat">
+          <div class="n">16%</div>
+          <p>Referred customers are worth at least 16% more over their lifetime.</p>
+        </div>
+        <div class="stat">
+          <div class="n">83%</div>
+          <p>83% of people trust recommendations from people they know, more than any other source, and 83% act on them at least some of the time.</p>
+        </div>
+      </div>
+      <p class="sources">Sources: <a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Schmitt-Skiera-vandenBulte-2011-Referral-Programs-Customer-Value.pdf">Wharton research</a> for the first two findings. <a href="https://www.nielsen.com/insights/2015/global-trust-in-advertising-2015/">Nielsen 2015</a> for trust in recommendations.</p>
+    </div>
+
     <h3 style="font-weight:500;font-size:17px;letter-spacing:-.02em;margin:28px 0 8px">A worked example of one month</h3>
     <p class="prose" style="color:#3a3c3f">These figures are a made-up illustration so you can see how the math could look. They are not results from this program or from any supplier.</p>
     <div class="figures">
@@ -327,6 +364,25 @@ section p,section li{color:var(--ink)}
       <p>All customer-facing copy stays in research-use language. Products are for research use only and not for human consumption. There are no health, treatment, dosage or weight-loss claims on the store, in the quote chat, or in the approved promo kit.</p>
       <p>Public customer pages do not show prices. Amounts appear only on internal dashboards and in this pitch, and they are labeled example data. This distributor affiliate program is single-tier. Distributors earn only on their own customers' orders. There is no downline and no recruiting commissions. It is not an MLM.</p>
     </div>
+  </section>
+
+  <section id="brands">
+    <h2>One platform, more than one brand</h2>
+    <div class="prose">
+      <p>The same distributor codes, dashboards and supplier admin can run more than one storefront. Each brand has its own site. Referrals and payouts still live in one place.</p>
+    </div>
+    <div class="brands">
+      <div class="brand">
+        <img class="lockup" src="assets/logo-dark.png" alt="Apex Aminos">
+        <p>The storefront in this preview. Customers request a quote. The supplier takes payment, ships and supports them. Distributors share a code and earn only on their own customers' orders.</p>
+      </div>
+      <div class="brand">
+        <span class="badge-concept">Concept</span>
+        <img class="lockup" src="assets/wagwell-lockup.png" alt="wagwell bio">
+        <p>A future storefront for the pet market, on the same distributor affiliate program. It is a concept in this preview only. There is no catalog and no checkout here.</p>
+      </div>
+    </div>
+    <p class="launch-note">Each brand launches only after the supplier's compliance review.</p>
   </section>
 
   <section>
