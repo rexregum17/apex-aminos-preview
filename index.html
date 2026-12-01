@@ -181,12 +181,65 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 .quote-nav .btn{min-width:112px}
 .quote-nav .btn[hidden],.quote-back[hidden]{display:none}
 .quote-cta{display:none}
-.quote[data-step="3"] .quote-nav{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px 16px}
+.quote[data-step="3"] .quote-nav{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 16px}
 .quote[data-step="3"] .quote-cta{display:contents}
-.quote[data-step="3"] [data-quote-wa]{grid-column:1/-1;grid-row:1;height:48px;padding:0 24px;width:100%;font-size:15px}
-.quote[data-step="3"] [data-quote-back]{grid-row:2;justify-self:start}
-.quote[data-step="3"] .quote-skip{grid-row:2;justify-self:end}
-.quote-skip{font:inherit;font-size:14px;color:var(--mut);border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
+.quote[data-step="3"] [data-quote-chat]{grid-column:1/-1;grid-row:1;height:48px;padding:0 24px;width:100%;font-size:15px}
+.quote[data-step="3"] .quote-wa-alt{grid-column:1/-1;grid-row:2;justify-self:center;text-align:center}
+.quote[data-step="3"] [data-quote-back]{grid-row:3;justify-self:start}
+.quote[data-step="3"] .quote-skip{grid-row:3;justify-self:end}
+.quote-skip,.quote-wa-alt{font:inherit;font-size:14px;color:var(--mut);border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
+.quote-wa-alt{font-size:13px}
+
+/* Preview mockup only. Quote chat styles. */
+.qchat{position:fixed;inset:0;z-index:90;display:none;padding:24px}
+.qchat.is-open{display:grid;place-items:center}
+.qchat-bg{position:absolute;inset:0;background:rgba(16,17,18,.52)}
+.qchat-panel{position:relative;background:#fff;width:100%;max-width:520px;max-height:calc(100dvh - 48px);display:flex;flex-direction:column;color:var(--ink);overflow:hidden}
+.qchat-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);flex:none}
+.qchat-bar h2{font-weight:400;font-size:18px;letter-spacing:-.02em;margin:0}
+.qchat-log{flex:1 1 auto;min-height:200px;min-width:0;width:100%;overflow-x:hidden;overflow-y:auto;padding:20px 22px 12px;display:flex;flex-direction:column;gap:12px}
+.qchat-row{display:flex;align-items:flex-end;gap:8px;width:100%;max-width:100%;box-sizing:border-box}
+.qchat-row.is-me{justify-content:flex-end}
+.qchat-avatar{width:28px;height:28px;flex:none;object-fit:cover;background:#000}
+.qchat-bubble{font-size:14px;line-height:1.45;padding:10px 12px;background:var(--soft);border:1px solid var(--line);max-width:85%;word-wrap:break-word}
+.qchat-row.is-me .qchat-bubble{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qchat-dots{display:inline-flex;gap:5px;align-items:center;height:16px;min-width:32px}
+.qchat-dots i{width:6px;height:6px;border-radius:50%;background:var(--mut);display:block;animation:qchatdot 1s infinite ease-in-out}
+.qchat-dots i:nth-child(2){animation-delay:.15s}
+.qchat-dots i:nth-child(3){animation-delay:.3s}
+@keyframes qchatdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.qchat-dots i{animation:none;opacity:.7}}
+.qchat-prompts{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 12px;flex:none}
+.qchat-chip{font:inherit;font-size:13px;line-height:1.3;padding:8px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.qchat-chip:hover{background:var(--soft)}
+.qchat-type{display:flex;gap:8px;width:100%;align-items:center}
+.qchat-type input{flex:1;min-width:0;height:44px;border:1px solid #d6d7d9;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:var(--ink)}
+.qchat-type input:focus{outline:none;border-color:var(--ink)}
+.qchat-type .btn{height:44px;padding:0 14px;flex:none;font-size:14px}
+.qchat-status{list-style:none;margin:2px 0 4px 36px;display:grid;gap:8px}
+.qchat-status li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.qchat-status .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.qchat-status li.is-on{color:var(--ink)}
+.qchat-status li.is-on .dot{background:var(--blue)}
+.qchat-status li.is-done{color:var(--ink)}
+.qchat-status li.is-done .dot{background:var(--ink)}
+.qchat-offer{border:1px solid var(--line);background:#fff;padding:18px 16px 16px;width:100%}
+.qchat-offer h3{font-weight:400;font-size:20px;letter-spacing:-.03em;margin:0 0 14px}
+.qchat-offer dl{display:grid;gap:8px;margin:0 0 14px}
+.qchat-offer .row{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.qchat-offer dt{color:var(--mut)}
+.qchat-offer dd{font-weight:500;text-align:right}
+.qchat-offer .ship,.qchat-offer .total-note{font-size:14px;color:var(--mut);margin:0 0 8px;line-height:1.45}
+.qchat-offer .btn{width:100%;height:48px;margin-top:10px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:15px}
+.qchat-offer .btn:hover{background:#0093bb;border-color:#0093bb}
+.qchat-pay-note{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.45}
+.qchat-foot{flex:none;padding:0 22px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.qchat-foot p{font-size:12px;color:var(--mut);margin:12px 0;line-height:1.45}
+.qchat-panel :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (max-width:760px){
+ .qchat{padding:0;place-items:stretch}
+ .qchat-panel{max-width:none;height:100dvh;min-height:100dvh;max-height:none}
+}
 .quote-pane{display:none}
 .quote[data-step="1"] .quote-pane[data-step="1"],
 .quote[data-step="2"] .quote-pane[data-step="2"],
@@ -638,7 +691,7 @@ body.quote-lock{overflow:hidden}
   <div class="quote-body">
    <div class="quote-pane" data-step="1">
     <h2 id="quote-title">Here's how it works</h2>
-    <p class="lead">Getting a quote takes three short steps. Then we'll take you to WhatsApp.</p>
+    <p class="lead">Getting a quote takes three short steps. Then we'll start a quote chat on this page.</p>
     <ol class="quote-list">
      <li><span class="n">01</span><div><h3>Tell us what you need</h3><p>Pick your peptides, sizes and quantities.</p></div></li>
      <li><span class="n">02</span><div><h3>We confirm stock and send you a payment link</h3></div></li>
@@ -659,7 +712,7 @@ body.quote-lock{overflow:hidden}
    <div class="quote-pane" data-step="3">
     <p class="lead" data-quote-recap>You tell us what you need. We confirm stock and send you a payment link. Then our U.S. warehouse ships your order and sends tracking.</p>
     <h2 id="quote-title-3">Ready to go?</h2>
-    <p class="lead" data-quote-cta-lead>We'll open WhatsApp with a short message ready for you to send.</p>
+    <p class="lead" data-quote-cta-lead>We'll start a short quote chat on this page.</p>
     <p class="quote-note">For research use only. Not for human consumption.</p>
    </div>
   </div>
@@ -667,9 +720,26 @@ body.quote-lock{overflow:hidden}
    <button type="button" class="btn ghost quote-back" data-quote-back hidden>Back</button>
    <button type="button" class="btn" data-quote-next>Next</button>
    <div class="quote-cta">
-    <a class="btn" data-quote-wa href="#" target="_blank" rel="noopener noreferrer">Start my quote on WhatsApp</a>
+    <button type="button" class="btn" data-quote-chat>Start my quote</button>
+    <a class="quote-wa-alt" data-quote-wa href="#" target="_blank" rel="noopener noreferrer">Or start this quote on WhatsApp</a>
     <button type="button" class="quote-skip" data-quote-close>Not yet</button>
    </div>
+  </div>
+ </div>
+</div>
+
+<!-- Preview mockup only. Scripted quote chat. No backend, no real WhatsApp, nothing is sent or stored. -->
+<div class="qchat" id="quote-chat" hidden>
+ <div class="qchat-bg" data-qchat-close></div>
+ <div class="qchat-panel" role="dialog" aria-modal="true" aria-labelledby="qchat-title" tabindex="-1">
+  <div class="qchat-bar">
+   <h2 id="qchat-title">Get a quote</h2>
+   <button type="button" class="quote-x" aria-label="Close" data-qchat-close>&times;</button>
+  </div>
+  <div class="qchat-log" id="qchat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Quote chat"></div>
+  <div class="qchat-prompts" id="qchat-prompts"></div>
+  <div class="qchat-foot">
+   <p>Payments are handled by the fulfillment partner who ships your order. For research use only. Not for human consumption.</p>
   </div>
  </div>
 </div>
@@ -751,11 +821,11 @@ document.querySelectorAll(".sizes").forEach(function(group){
     }
     recapEl.textContent = "You tell us what you need. We confirm stock and send you a payment link. Then our U.S. warehouse ships your order and sends tracking.";
     if(ctx.product && ctx.size){
-      ctaLead.textContent = "We'll open WhatsApp with a short message ready for you to send. It will mention " + ctx.product + ", " + ctx.size + ".";
+      ctaLead.textContent = "We'll start a short quote chat on this page for " + ctx.product + ", " + ctx.size + ".";
     }else if(ctx.product){
-      ctaLead.textContent = "We'll open WhatsApp with a short message ready for you to send. It will mention " + ctx.product + ".";
+      ctaLead.textContent = "We'll start a short quote chat on this page for " + ctx.product + ".";
     }else{
-      ctaLead.textContent = "We'll open WhatsApp with a short message ready for you to send.";
+      ctaLead.textContent = "We'll start a short quote chat on this page.";
     }
     var msg = "Hi, I would like a quote";
     if(ctx.product && ctx.size) msg += " for " + ctx.product + ", " + packSize(ctx.size);
@@ -846,6 +916,11 @@ document.querySelectorAll(".sizes").forEach(function(group){
       openQuote({step: 1, product: ctxFrom.product, size: ctxFrom.size});
       return;
     }
+    if(e.target.closest("[data-quote-chat]")){
+      e.preventDefault();
+      openQuoteChat();
+      return;
+    }
     if(e.target.closest("[data-quote-close]")){
       e.preventDefault();
       closeQuote();
@@ -891,12 +966,417 @@ document.querySelectorAll(".sizes").forEach(function(group){
     return {step: n, product: params.get("product") || "", size: params.get("size") || ""};
   }
 
+  function parseChatHash(){
+    var raw = location.hash.replace(/^#/, "");
+    if(raw.indexOf("quote-chat") !== 0) return null;
+    var parts = raw.split("?");
+    var params = new URLSearchParams(parts[1] || "");
+    return {
+      product: params.get("product") || "",
+      size: params.get("size") || "",
+      preview: params.get("preview") || ""
+    };
+  }
+
+  /* Preview mockup only. Scripted quote chat, no AI, no backend, no real WhatsApp. Do not send or store anything. */
+  var chatRoot = document.getElementById("quote-chat");
+  var chatPanel = chatRoot ? chatRoot.querySelector(".qchat-panel") : null;
+  var chatLog = document.getElementById("qchat-log");
+  var chatPrompts = document.getElementById("qchat-prompts");
+  var chatTimers = [];
+  var chatSkip = false;
+  var chatAnswers = {qty: "", state: ""};
+  var chatLastFocus = null;
+
+  function preferLessMotion(){
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function later(ms, fn){
+    if(chatSkip || preferLessMotion()){ fn(); return; }
+    chatTimers.push(setTimeout(fn, ms));
+  }
+  function clearChatTimers(){
+    chatTimers.forEach(clearTimeout);
+    chatTimers = [];
+  }
+  function scrollChat(){
+    if(chatLog) chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function addBot(text){
+    var row = document.createElement("div");
+    row.className = "qchat-row bot";
+    row.innerHTML = '<img class="qchat-avatar" src="assets/favicon.png" width="28" height="28" alt="Apex Aminos"><p class="qchat-bubble"></p>';
+    row.querySelector(".qchat-bubble").textContent = text;
+    chatLog.appendChild(row);
+    scrollChat();
+    return row;
+  }
+  function addUser(text){
+    var row = document.createElement("div");
+    row.className = "qchat-row is-me";
+    var bubble = document.createElement("p");
+    bubble.className = "qchat-bubble";
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    chatLog.appendChild(row);
+    scrollChat();
+    return row;
+  }
+  function addTyping(){
+    var row = document.createElement("div");
+    row.className = "qchat-row bot";
+    row.setAttribute("aria-hidden", "true");
+    row.innerHTML = '<img class="qchat-avatar" src="assets/favicon.png" width="28" height="28" alt=""><p class="qchat-bubble"><span class="qchat-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>';
+    chatLog.appendChild(row);
+    scrollChat();
+    return row;
+  }
+  function removeRow(row){
+    if(row && row.parentNode) row.parentNode.removeChild(row);
+  }
+  function botThen(text, done){
+    var dots = addTyping();
+    later(700, function(){
+      removeRow(dots);
+      addBot(text);
+      if(done) done();
+    });
+  }
+  function clearPrompts(){
+    if(chatPrompts) chatPrompts.innerHTML = "";
+  }
+  function showChips(labels, onPick){
+    clearPrompts();
+    labels.forEach(function(label){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "qchat-chip";
+      btn.textContent = label;
+      btn.addEventListener("click", function(){ onPick(label); });
+      chatPrompts.appendChild(btn);
+    });
+  }
+  function showTypeField(placeholder, onSend, extraBtn){
+    var wrap = document.createElement("form");
+    wrap.className = "qchat-type";
+    wrap.setAttribute("action", "#");
+    var input = document.createElement("input");
+    input.type = "text";
+    input.maxLength = 80;
+    input.placeholder = placeholder;
+    input.setAttribute("aria-label", placeholder);
+    var send = document.createElement("button");
+    send.type = "submit";
+    send.className = "btn";
+    send.textContent = "Send";
+    wrap.appendChild(input);
+    wrap.appendChild(send);
+    wrap.addEventListener("submit", function(e){
+      e.preventDefault();
+      var value = (input.value || "").trim();
+      if(!value) return;
+      onSend(value);
+    });
+    chatPrompts.appendChild(wrap);
+    if(extraBtn) chatPrompts.appendChild(extraBtn);
+    later(30, function(){ input.focus(); });
+  }
+
+  function confirmLine(){
+    if(ctx.product && ctx.size) return "This quote is for " + ctx.product + ", " + ctx.size + ".";
+    if(ctx.product) return "This quote is for " + ctx.product + ". We can confirm the size with you.";
+    return "Tell us what you would like a quote for, and we will take it from there.";
+  }
+  function qtyLabel(raw){
+    var n = String(raw).trim();
+    if(/^\d+$/.test(n)) return n + (n === "1" ? " kit" : " kits");
+    return n;
+  }
+
+  function askQuantity(){
+    showChips(["5", "10", "20", "Other"], function(label){
+      if(label === "Other"){
+        clearPrompts();
+        showTypeField("Enter a quantity", function(value){
+          clearPrompts();
+          chatAnswers.qty = qtyLabel(value);
+          addUser(chatAnswers.qty);
+          askState();
+        });
+        return;
+      }
+      clearPrompts();
+      chatAnswers.qty = qtyLabel(label);
+      addUser(chatAnswers.qty);
+      askState();
+    });
+  }
+  function askState(){
+    botThen("What state should we ship to? This is optional.", function(){
+      var skip = document.createElement("button");
+      skip.type = "button";
+      skip.className = "qchat-chip";
+      skip.textContent = "Skip";
+      skip.addEventListener("click", function(){
+        clearPrompts();
+        addUser("Skip");
+        startStatus();
+      });
+      showTypeField("State (optional)", function(value){
+        clearPrompts();
+        chatAnswers.state = value;
+        addUser(value);
+        startStatus();
+      }, skip);
+    });
+  }
+
+  function statusList(active){
+    var steps = ["Request sent", "Checking stock", "Quote ready"];
+    var ul = document.createElement("ul");
+    ul.className = "qchat-status";
+    ul.setAttribute("role", "status");
+    ul.setAttribute("aria-live", "polite");
+    steps.forEach(function(label, i){
+      var li = document.createElement("li");
+      if(i < active) li.className = "is-done";
+      else if(i === active) li.className = "is-on";
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      dot.setAttribute("aria-hidden", "true");
+      li.appendChild(dot);
+      li.appendChild(document.createTextNode(" " + label));
+      ul.appendChild(li);
+    });
+    var names = ["Request sent", "Checking stock", "Quote ready"];
+    if(active >= 0 && active < names.length) ul.setAttribute("aria-label", names[active]);
+    if(active >= names.length) ul.setAttribute("aria-label", "Quote ready");
+    return ul;
+  }
+  function setStatus(ul, active){
+    var items = ul.querySelectorAll("li");
+    items.forEach(function(li, i){
+      li.className = i < active ? "is-done" : (i === active ? "is-on" : "");
+    });
+    var names = ["Request sent", "Checking stock", "Quote ready"];
+    if(active >= names.length) ul.setAttribute("aria-label", "Quote ready");
+    else if(active >= 0) ul.setAttribute("aria-label", names[active]);
+  }
+
+  function offerCard(){
+    var art = document.createElement("article");
+    art.className = "qchat-offer";
+    art.setAttribute("aria-label", "Your quote is ready");
+    var h = document.createElement("h3");
+    h.textContent = "Your quote is ready";
+    art.appendChild(h);
+    var dl = document.createElement("dl");
+    var rows = [
+      ["Product", ctx.product || "To be confirmed"],
+      ["Size", ctx.size || "To be confirmed"],
+      ["Quantity", chatAnswers.qty || "To be confirmed"],
+      ["Order code", "APX-1042"]
+    ];
+    rows.forEach(function(pair){
+      var row = document.createElement("div");
+      row.className = "row";
+      var dt = document.createElement("dt");
+      dt.textContent = pair[0];
+      var dd = document.createElement("dd");
+      dd.textContent = pair[1];
+      row.appendChild(dt);
+      row.appendChild(dd);
+      dl.appendChild(row);
+    });
+    art.appendChild(dl);
+    var ship = document.createElement("p");
+    ship.className = "ship";
+    ship.textContent = "Ships from our U.S. warehouse with tracking.";
+    art.appendChild(ship);
+    var total = document.createElement("p");
+    total.className = "total-note";
+    total.textContent = "Your total is shown on the secure payment page.";
+    art.appendChild(total);
+    var pay = document.createElement("a");
+    pay.className = "btn";
+    pay.href = "#";
+    pay.setAttribute("data-qchat-pay", "true");
+    pay.textContent = "Pay securely";
+    pay.addEventListener("click", function(e){
+      e.preventDefault();
+      if(pay.getAttribute("data-done") === "true") return;
+      pay.setAttribute("data-done", "true");
+      var note = document.createElement("p");
+      note.className = "qchat-pay-note";
+      note.textContent = "Preview only. In the live version this opens the secure payment page.";
+      art.appendChild(note);
+      botThen("Once payment is confirmed, you'll get tracking here and by email.");
+    });
+    art.appendChild(pay);
+    var row = document.createElement("div");
+    row.className = "qchat-row";
+    row.appendChild(art);
+    chatLog.appendChild(row);
+    art.scrollIntoView({block:"nearest", inline:"nearest"});
+  }
+
+  function startStatus(opts){
+    opts = opts || {};
+    clearPrompts();
+    botThen("Thanks! We're getting your quote now.", function(){
+      var wrap = document.createElement("div");
+      var startActive = opts.freezeAt != null ? opts.freezeAt : 0;
+      var ul = statusList(startActive);
+      wrap.appendChild(ul);
+      chatLog.appendChild(wrap);
+      var dots = addTyping();
+      scrollChat();
+      if(opts.freezeAt != null) return;
+      later(1100, function(){ setStatus(ul, 1); });
+      later(2400, function(){ setStatus(ul, 2); });
+      later(3400, function(){
+        setStatus(ul, 3);
+        removeRow(dots);
+        offerCard();
+      });
+    });
+  }
+
+  function startQuoteChat(opts){
+    opts = opts || {};
+    if(!chatRoot || !chatLog) return;
+    clearChatTimers();
+    chatLog.innerHTML = "";
+    clearPrompts();
+    chatAnswers = {qty: "", state: ""};
+    chatSkip = !!opts.instant || preferLessMotion();
+    if(opts.product) ctx.product = opts.product;
+    if(opts.size) ctx.size = opts.size;
+    var preview = opts.preview || "";
+
+    if(preview === "qty"){
+      addBot("Hi. Let's get your quote started.");
+      addBot(confirmLine());
+      addBot("How many kits would you like?");
+      askQuantity();
+      return;
+    }
+    if(preview === "status" || preview === "ready"){
+      addBot("Hi. Let's get your quote started.");
+      addBot(confirmLine());
+      addBot("How many kits would you like?");
+      chatAnswers.qty = "10 kits";
+      addUser("10 kits");
+      addBot("What state should we ship to? This is optional.");
+      addUser("Skip");
+      if(preview === "status"){
+        addBot("Thanks! We're getting your quote now.");
+        var wrap = document.createElement("div");
+        wrap.appendChild(statusList(1));
+        chatLog.appendChild(wrap);
+        addTyping();
+        return;
+      }
+      addBot("Thanks! We're getting your quote now.");
+      var wrapReady = document.createElement("div");
+      wrapReady.appendChild(statusList(3));
+      chatLog.appendChild(wrapReady);
+      offerCard();
+      return;
+    }
+
+    botThen("Hi. Let's get your quote started.", function(){
+      botThen(confirmLine(), function(){
+        botThen("How many kits would you like?", function(){ askQuantity(); });
+      });
+    });
+  }
+
+  function chatFocusables(){
+    if(!chatPanel) return [];
+    return Array.prototype.filter.call(
+      chatPanel.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'),
+      function(el){
+        if(el.hidden || el.getAttribute("hidden") !== null) return false;
+        if(el.offsetParent === null && el !== chatPanel) return false;
+        return true;
+      }
+    );
+  }
+
+  function openQuoteChat(opts){
+    opts = opts || {};
+    if(!chatRoot) return;
+    if(opts.product || opts.size){
+      ctx.product = opts.product || ctx.product;
+      ctx.size = opts.size || ctx.size;
+    }
+    chatLastFocus = document.activeElement;
+    closeQuote();
+    chatRoot.hidden = false;
+    chatRoot.classList.add("is-open");
+    document.body.classList.add("quote-lock");
+    startQuoteChat({preview: opts.preview, instant: !!opts.preview, product: ctx.product, size: ctx.size});
+    later(30, function(){
+      if(chatPanel) chatPanel.focus();
+    });
+  }
+
+  function closeQuoteChat(){
+    if(!chatRoot) return;
+    clearChatTimers();
+    chatRoot.classList.remove("is-open");
+    chatRoot.hidden = true;
+    document.body.classList.remove("quote-lock");
+    if(location.hash.indexOf("quote-chat") === 1){
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    if(chatLastFocus && chatLastFocus.focus) chatLastFocus.focus();
+  }
+
+  if(chatRoot){
+    chatRoot.addEventListener("click", function(e){
+      if(e.target.closest("[data-qchat-close]")){
+        e.preventDefault();
+        closeQuoteChat();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function(e){
+    if(!chatRoot || !chatRoot.classList.contains("is-open")) return;
+    if(e.key === "Escape"){
+      e.preventDefault();
+      closeQuoteChat();
+      return;
+    }
+    if(e.key !== "Tab") return;
+    var list = chatFocusables();
+    if(!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if(e.shiftKey && document.activeElement === first){
+      e.preventDefault();
+      last.focus();
+    }else if(!e.shiftKey && document.activeElement === last){
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  var fromChat = parseChatHash();
   var fromHash = parseQuoteHash();
-  if(fromHash) openQuote(fromHash);
+  if(fromChat) openQuoteChat(fromChat);
+  else if(fromHash) openQuote(fromHash);
   window.addEventListener("hashchange", function(){
+    var chatNext = parseChatHash();
     var next = parseQuoteHash();
-    if(next) openQuote(next);
-    else if(root.classList.contains("is-open")) closeQuote();
+    if(chatNext) openQuoteChat(chatNext);
+    else if(next) openQuote(next);
+    else{
+      if(chatRoot && chatRoot.classList.contains("is-open")) closeQuoteChat();
+      if(root.classList.contains("is-open")) closeQuote();
+    }
   });
 })();
 </script>
