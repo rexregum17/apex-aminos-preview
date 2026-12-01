@@ -99,6 +99,41 @@ nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
 .ref-banner strong{font-weight:500}
 .field-hint{font-size:13px;color:var(--mut)}
 
+/* Preview mockup only. Email code check. Nothing is sent or stored. */
+:root{--ok:#1f9a56;--ok-soft:#e8f6ee}
+#panel-join.is-verifying .join-intro,
+#panel-join.is-verifying #join-chat,
+#panel-join.is-verifying .chat-foot,
+#panel-join.is-verifying .card-switch,
+#panel-join.is-verifying #ref-banner{display:none !important}
+.verify-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 0 16px;color:var(--ink)}
+.verify-icon svg{width:22px;height:22px;display:block}
+.otp-stage{position:relative;margin:4px 0 18px;min-height:76px;display:flex;align-items:center;justify-content:center}
+.otp-row{display:flex;gap:10px;justify-content:center;transition:gap .45s ease, opacity .4s ease, transform .45s ease}
+.otp-input{width:min(64px,18vw);height:72px;text-align:center;font-size:28px;font-weight:500;border:1px solid #d6d7d9;background:rgba(255,255,255,.9);color:var(--ink);caret-color:var(--ink);border-radius:10px}
+.otp-input:focus{border-color:var(--ink);background:#fff}
+.otp-input:disabled{opacity:1;color:var(--ink)}
+.otp-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:scale(.7)}
+.otp-mark svg{width:68px;height:68px;display:block}
+.otp-mark.is-on{opacity:1;transform:scale(1);transition:transform .45s ease, opacity .3s ease}
+.otp-stage.is-merging .otp-row{gap:0;transform:scale(.2);opacity:0}
+.btn-solid.is-wait{pointer-events:none}
+.btn-solid.is-ok,.btn-solid.is-ok:hover{background:var(--ok);border-color:var(--ok);box-shadow:0 8px 20px rgba(31,154,86,.28);color:#fff}
+.btn-spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;margin-right:8px;flex:none;animation:otp-spin .7s linear infinite}
+@keyframes otp-spin{to{transform:rotate(360deg)}}
+.verify-resend{font-size:14px;color:var(--mut);text-align:center;margin-top:14px;line-height:1.45}
+.verify-note{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+.verify-badge{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px 0 16px}
+.verify-badge svg{width:28px;height:28px;display:block}
+.verify-rows{list-style:none;margin:0 0 20px;border:1px solid var(--line);background:rgba(255,255,255,.7)}
+.verify-rows li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);font-size:15px}
+.verify-rows li:first-child{border-top:0}
+.verify-tick{width:22px;height:22px;flex:none;color:var(--ok)}
+@media (prefers-reduced-motion:reduce){
+  .otp-row,.otp-mark,.btn-spin{animation:none;transition:none}
+  .otp-stage.is-merging .otp-row{transform:none}
+}
+
 .access{padding:88px 0 40px;text-align:center}
 .access h2{font-weight:400;font-size:clamp(32px,3.2vw,44px);letter-spacing:-.04em;line-height:1.12}
 .access .sub{color:var(--mut);font-size:17px;margin-top:12px;line-height:1.5}
@@ -210,8 +245,10 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
      </div>
 
      <div id="panel-join" hidden>
+      <div class="join-intro">
       <h2 id="join-heading">Request access</h2>
       <p class="card-lead">A few questions, then you can create an account.</p>
+      </div>
       <div class="ref-banner" id="ref-banner" hidden></div>
       <!-- Preview mockup only. Scripted chat, no AI and no backend. Nothing is sent or stored. -->
       <div class="chat" id="join-chat">
@@ -247,6 +284,60 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
        <button class="link" type="button" id="chat-restart">Start over</button>
       </div>
       <p class="card-switch">Already have an account? <button class="link" type="button" data-panel="signin">Sign in</button></p>
+
+      <!-- Preview mockup only. Email code is not sent or checked. Any 4 digits work. Nothing is stored. -->
+      <div id="verify-panel" hidden>
+        <div id="verify-step-code">
+          <div class="verify-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="M3 7l9 7 9-7"></path>
+            </svg>
+          </div>
+          <h2 id="verify-heading">Check your inbox</h2>
+          <p class="card-lead">Enter the 4-digit code we sent to <strong id="verify-email-mask"></strong></p>
+          <form id="verify-form" action="#" method="post">
+            <div class="otp-stage" id="otp-stage">
+              <div class="otp-row" id="otp-row" role="group" aria-label="4-digit code">
+                <input class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]*" aria-label="Digit 1" data-otp="0">
+                <input class="otp-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 2" data-otp="1">
+                <input class="otp-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 3" data-otp="2">
+                <input class="otp-input" type="text" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]*" aria-label="Digit 4" data-otp="3">
+              </div>
+              <div class="otp-mark" id="otp-mark" aria-hidden="true">
+                <svg viewBox="0 0 68 68" fill="none">
+                  <circle cx="34" cy="34" r="34" fill="var(--ok)"></circle>
+                  <path d="M20 35.5l9 9 19-20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+            </div>
+            <button class="btn btn-solid" id="verify-btn" type="submit">Verify code</button>
+          </form>
+          <p class="verify-resend" id="verify-resend-wait">Didn't get a code? Resend in <span id="verify-count">0:30</span></p>
+          <p class="verify-resend" id="verify-resend-ready" hidden>Didn't get a code? <button type="button" class="link" id="verify-resend-btn">Resend</button></p>
+          <p class="verify-note" id="verify-resent" hidden>Code sent again on this preview. Nothing was emailed.</p>
+        </div>
+        <div id="verify-step-done" hidden>
+          <div class="verify-badge" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M6 15l6 6 11-13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <h2>You're verified</h2>
+          <p class="card-lead">Your email is confirmed and your request is in. Welcome.</p>
+          <ul class="verify-rows">
+            <li>
+              <svg class="verify-tick" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"></circle><path d="M6 11.2l3.2 3.2 6.8-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Email confirmed
+            </li>
+            <li>
+              <svg class="verify-tick" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"></circle><path d="M6 11.2l3.2 3.2 6.8-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Device trusted
+            </li>
+          </ul>
+          <button class="btn btn-solid" type="button" id="verify-continue">Continue</button>
+        </div>
+      </div>
      </div>
     </section>
    </div>
@@ -310,11 +401,12 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     var join = name === "join";
     if(panelSignin) panelSignin.hidden = join;
     if(panelJoin) panelJoin.hidden = !join;
+    if(!join && typeof closeVerify === "function") closeVerify(true);
     var card = document.querySelector(".hero-card");
     if(card && join && window.matchMedia("(max-width: 800px)").matches){
       card.scrollIntoView({behavior:"smooth", block:"nearest"});
     }
-    if(join) startChatIfNeeded();
+    if(join && !(panelJoin && panelJoin.classList.contains("is-verifying"))) startChatIfNeeded();
   }
   document.querySelectorAll("[data-panel]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -511,6 +603,7 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
   }
 
   function resetJoinForm(){
+    if(typeof closeVerify === "function") closeVerify();
     if(joinForm){
       joinForm.hidden = true;
       joinForm.reset();
@@ -559,9 +652,244 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     joinNote.setAttribute("tabindex", "-1");
     joinForm.addEventListener("submit", function(e){
       e.preventDefault();
-      showNote(joinForm, joinNote, "<strong>Request received.</strong> We'll be in touch. This preview does not send or store your request.");
+      var email = (document.getElementById("join-email") || {}).value || "";
+      openVerify({email: email});
     });
   }
+
+  /* Preview mockup only. Any 4 digits work. Nothing is sent, stored, or actually emailed. */
+  var verifyPanel = document.getElementById("verify-panel");
+  var verifyStepCode = document.getElementById("verify-step-code");
+  var verifyStepDone = document.getElementById("verify-step-done");
+  var verifyBtn = document.getElementById("verify-btn");
+  var otpInputs = Array.prototype.slice.call(document.querySelectorAll(".otp-input"));
+  var otpStage = document.getElementById("otp-stage");
+  var otpMark = document.getElementById("otp-mark");
+  var verifyCount = document.getElementById("verify-count");
+  var verifyWait = document.getElementById("verify-resend-wait");
+  var verifyReady = document.getElementById("verify-resend-ready");
+  var verifyResent = document.getElementById("verify-resent");
+  var verifyTimers = [];
+  var verifyBusy = false;
+  var RECEIVED_HTML = "<strong>Request received.</strong> We'll be in touch. This preview does not send or store your request.";
+
+  function maskEmail(email){
+    var v = String(email || "").trim();
+    var at = v.indexOf("@");
+    if(at < 1) return "your email";
+    var local = v.slice(0, at);
+    var domain = v.slice(at);
+    var keep = Math.min(2, local.length);
+    return local.slice(0, keep) + "***" + domain;
+  }
+  function clearVerifyTimers(){
+    verifyTimers.forEach(function(id){ clearTimeout(id); clearInterval(id); });
+    verifyTimers = [];
+  }
+  function laterVerify(ms, fn){
+    if(preferLessMotion()){ fn(); return; }
+    verifyTimers.push(setTimeout(fn, ms));
+  }
+  function setVerifyButton(mode){
+    if(!verifyBtn) return;
+    verifyBtn.classList.remove("is-wait", "is-ok");
+    verifyBtn.disabled = false;
+    if(mode === "wait"){
+      verifyBtn.classList.add("is-wait");
+      verifyBtn.disabled = true;
+      verifyBtn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span>Verifying...';
+    }else if(mode === "ok"){
+      verifyBtn.classList.add("is-ok");
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "Verified";
+    }else{
+      verifyBtn.textContent = "Verify code";
+    }
+  }
+  function otpValue(){
+    return otpInputs.map(function(el){ return (el.value || "").replace(/\D/g, "").charAt(0) || ""; }).join("");
+  }
+  function setOtpDigits(digits){
+    digits = String(digits || "").replace(/\D/g, "").slice(0, 4);
+    otpInputs.forEach(function(el, i){
+      el.value = digits.charAt(i) || "";
+    });
+  }
+  function resetOtpBoxes(){
+    if(otpStage) otpStage.classList.remove("is-merging");
+    if(otpMark) otpMark.classList.remove("is-on");
+    otpInputs.forEach(function(el){
+      el.value = "";
+      el.disabled = false;
+    });
+    setVerifyButton("ready");
+    verifyBusy = false;
+  }
+  function startResendClock(){
+    clearVerifyTimers();
+    if(verifyWait) verifyWait.hidden = false;
+    if(verifyReady) verifyReady.hidden = true;
+    var left = 30;
+    function tick(){
+      var m = Math.floor(left / 60);
+      var s = left % 60;
+      if(verifyCount) verifyCount.textContent = m + ":" + String(s).padStart(2, "0");
+      if(left <= 0){
+        if(verifyWait) verifyWait.hidden = true;
+        if(verifyReady) verifyReady.hidden = false;
+        return;
+      }
+      left -= 1;
+      verifyTimers.push(setTimeout(tick, 1000));
+    }
+    tick();
+  }
+  function showReceived(){
+    if(panelJoin) panelJoin.classList.remove("is-verifying");
+    if(verifyPanel) verifyPanel.hidden = true;
+    if(joinForm && joinNote){
+      showNote(joinForm, joinNote, RECEIVED_HTML);
+    }
+  }
+  function closeVerify(keepChat){
+    clearVerifyTimers();
+    verifyBusy = false;
+    if(panelJoin) panelJoin.classList.remove("is-verifying");
+    if(verifyPanel) verifyPanel.hidden = true;
+    if(verifyStepCode) verifyStepCode.hidden = false;
+    if(verifyStepDone) verifyStepDone.hidden = true;
+    resetOtpBoxes();
+    if(verifyResent) verifyResent.hidden = true;
+    if(!keepChat) return;
+  }
+  function openVerify(opts){
+    opts = opts || {};
+    clearVerifyTimers();
+    var email = opts.email || "jordan@example.com";
+    var mask = document.getElementById("verify-email-mask");
+    if(mask) mask.textContent = maskEmail(email);
+    if(panelJoin){
+      panelJoin.hidden = false;
+      panelJoin.classList.add("is-verifying");
+    }
+    if(panelSignin) panelSignin.hidden = true;
+    if(joinNote){ joinNote.hidden = true; joinNote.innerHTML = ""; }
+    if(joinForm) joinForm.hidden = true;
+    if(verifyPanel) verifyPanel.hidden = false;
+    if(verifyStepCode) verifyStepCode.hidden = false;
+    if(verifyStepDone) verifyStepDone.hidden = true;
+    if(verifyResent) verifyResent.hidden = true;
+    resetOtpBoxes();
+    if(opts.digits) setOtpDigits(opts.digits);
+    if(opts.stage === "check"){
+      setOtpDigits(opts.digits || "2468");
+      otpInputs.forEach(function(el){ el.disabled = true; });
+      if(otpStage) otpStage.classList.add("is-merging");
+      if(otpMark) otpMark.classList.add("is-on");
+      setVerifyButton("ok");
+      if(verifyWait) verifyWait.hidden = true;
+      if(verifyReady) verifyReady.hidden = true;
+    }else if(opts.stage === "done"){
+      if(verifyStepCode) verifyStepCode.hidden = true;
+      if(verifyStepDone) verifyStepDone.hidden = false;
+      if(verifyWait) verifyWait.hidden = true;
+      if(verifyReady) verifyReady.hidden = true;
+    }else if(opts.preview){
+      if(verifyCount) verifyCount.textContent = "0:30";
+      if(verifyWait) verifyWait.hidden = false;
+      if(verifyReady) verifyReady.hidden = true;
+      var focusAt = otpValue().length;
+      if(focusAt > 3) focusAt = 3;
+      var el = otpInputs[focusAt] || otpInputs[0];
+      if(el) el.focus();
+    }else{
+      startResendClock();
+      var focusAt2 = otpValue().length;
+      if(focusAt2 > 3) focusAt2 = 3;
+      laterVerify(30, function(){
+        var box = otpInputs[focusAt2] || otpInputs[0];
+        if(box) box.focus();
+      });
+    }
+  }
+  function finishVerify(){
+    if(verifyStepCode) verifyStepCode.hidden = true;
+    if(verifyStepDone) verifyStepDone.hidden = false;
+    var cont = document.getElementById("verify-continue");
+    if(cont) cont.focus();
+  }
+  function runVerify(){
+    if(verifyBusy) return;
+    if(otpValue().length < 4) return;
+    verifyBusy = true;
+    otpInputs.forEach(function(el){ el.disabled = true; });
+    setVerifyButton("wait");
+    var reduce = preferLessMotion();
+    function merge(){
+      if(otpStage) otpStage.classList.add("is-merging");
+      if(otpMark) otpMark.classList.add("is-on");
+      setVerifyButton("ok");
+      laterVerify(reduce ? 0 : 900, finishVerify);
+    }
+    laterVerify(reduce ? 0 : 700, merge);
+  }
+
+  if(document.getElementById("verify-form")){
+    document.getElementById("verify-form").addEventListener("submit", function(e){
+      e.preventDefault();
+      runVerify();
+    });
+  }
+  otpInputs.forEach(function(input, idx){
+    input.addEventListener("input", function(){
+      var v = (input.value || "").replace(/\D/g, "");
+      if(v.length > 1){
+        setOtpDigits((otpValue().slice(0, idx) + v).slice(0, 4));
+        var next = otpInputs[Math.min(idx + v.length, 3)];
+        if(next) next.focus();
+      }else{
+        input.value = v.charAt(0) || "";
+        if(input.value && otpInputs[idx + 1]) otpInputs[idx + 1].focus();
+      }
+      if(otpValue().length === 4) runVerify();
+    });
+    input.addEventListener("keydown", function(e){
+      if(e.key === "Backspace" && !input.value && idx > 0){
+        otpInputs[idx - 1].focus();
+        otpInputs[idx - 1].value = "";
+        e.preventDefault();
+      }
+      if(e.key === "ArrowLeft" && idx > 0){ otpInputs[idx - 1].focus(); e.preventDefault(); }
+      if(e.key === "ArrowRight" && idx < 3){ otpInputs[idx + 1].focus(); e.preventDefault(); }
+    });
+    input.addEventListener("paste", function(e){
+      var text = (e.clipboardData || window.clipboardData).getData("text") || "";
+      var digits = text.replace(/\D/g, "");
+      if(!digits) return;
+      e.preventDefault();
+      setOtpDigits(digits);
+      var n = Math.min(digits.length, 4);
+      var el = otpInputs[n < 4 ? n : 3];
+      if(el) el.focus();
+      if(digits.length >= 4) runVerify();
+    });
+  });
+  var resendBtn = document.getElementById("verify-resend-btn");
+  if(resendBtn){
+    resendBtn.addEventListener("click", function(){
+      if(verifyResent) verifyResent.hidden = false;
+      startResendClock();
+    });
+  }
+  var continueBtn = document.getElementById("verify-continue");
+  if(continueBtn){
+    continueBtn.addEventListener("click", function(){
+      clearVerifyTimers();
+      showReceived();
+    });
+  }
+
+
 
   /* Preview helper: ?chat=q1 or ?chat=signup skips the typing pause for layout checks. */
   function applyRefToJoin(data){
@@ -607,7 +935,23 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
 
   var chatParam = new URLSearchParams(location.search).get("chat");
   var hasRef = !!(window.APEX_REF && APEX_REF.fromQuery());
-  if(location.hash === "#join" || chatParam === "q1" || chatParam === "signup" || hasRef){
+  var otpParam = new URLSearchParams(location.search).get("otp");
+  var verifyHash = location.hash === "#verify" || location.hash === "#verify-check" || location.hash === "#verify-done";
+  if(otpParam || verifyHash){
+    if(panelJoin) panelJoin.classList.add("is-verifying");
+    showPanel("join");
+    var stage = "entry";
+    if(otpParam === "check" || location.hash === "#verify-check") stage = "check";
+    if(otpParam === "done" || location.hash === "#verify-done") stage = "done";
+    var digits = (otpParam && /^[0-9]{1,4}$/.test(otpParam)) ? otpParam : (stage === "entry" ? "246" : "");
+    if(otpParam === "entry") digits = "246";
+    openVerify({
+      email: (document.getElementById("join-email") && document.getElementById("join-email").value) || "jordan@example.com",
+      stage: stage,
+      digits: digits,
+      preview: true
+    });
+  }else if(location.hash === "#join" || chatParam === "q1" || chatParam === "signup" || hasRef){
     showPanel("join");
     if(chatParam === "q1") startChat({instant: true});
     else if(chatParam === "signup") startChat({instant: true, step: "signup"});
