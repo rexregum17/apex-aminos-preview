@@ -245,6 +245,8 @@
           {stage:"shipped", at:"2026-12-01T09:05:00-05:00", by:"Alex"}
         ],
         messages:[
+          {who:"supplier", text:"Hi Tess. It's a good time to reorder Selank, 10 mg, from your last order. A quote is ready in this chat if you'd like to go ahead. For research use only. Not for human consumption.", at:"2026-11-18T10:04:00-05:00", by:"Alex"},
+          {who:"supplier", kind:"quote", quoteId:"q-r-c8", text:"Quote APX-1035 is in this chat.", at:"2026-11-18T10:04:20-05:00", by:"Alex"},
           {who:"customer", text:"I'd like Selank, 10 mg, 3 vials. Rui referred me.", at:"2026-11-29T14:20:00-05:00"},
           {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-29T15:10:00-05:00", by:"Alex"},
           {who:"customer", text:"Paid, thank you.", at:"2026-11-30T09:16:00-05:00"},
@@ -1215,6 +1217,14 @@
       detailsOn = false;
       var qv = byId("c2");
       if(qv) qv.unread = 0;
+    } else if(hash==="reminders-chat"){
+      mode = "inbox";
+      openIds = ["c8"];
+      focusId = "c8";
+      mobileThread = true;
+      detailsOn = false;
+      var remc = byId("c8");
+      if(remc) remc.unread = 0;
     } else if(hash==="chats-track"){
       mode = "inbox";
       openIds = ["c8"];
@@ -1240,6 +1250,12 @@
     }
     render();
     window.scrollTo(0,0);
+    if(hash==="reminders-chat"){
+      requestAnimationFrame(function(){
+        var thread = document.querySelector(".chat-thread");
+        if(thread) thread.scrollTop = 0;
+      });
+    }
   }
 
   function init(){
@@ -1254,6 +1270,7 @@
     if(demoParam==="connect") hash = "chats-connect";
     if(demoParam==="colors") hash = "chats-colors";
     if(demoParam==="track") hash = "chats-track";
+    if(demoParam==="reminder-chat" || demoParam==="reminders-chat") hash = "reminders-chat";
     if(demoParam==="quote") hash = "chats-quote";
     if(demoParam==="quoted" || demoParam==="quote-card" || demoParam==="quote-web") hash = "chats-quoted";
     if(demoParam==="quote-wa") hash = "chats-quote-wa";

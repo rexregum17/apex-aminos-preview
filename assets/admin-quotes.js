@@ -309,6 +309,16 @@
         notes:"",
         lines:[line("sel-10",1)],
         fulfilled:true
+      }),
+      compute({
+        id:"q-r-c8", chatId:"c8", order:"APX-1035", customer:"Tess", channel:"website",
+        code:"APX-RUI", distributor:"Rui",
+        status:"sent", shipping:"standard", markupType:"percent", markupValue:10,
+        shipType:"flat", shipValue:12, shipPreset:"standard", version:1, family:"q-r-c8",
+        validUntil:"2026-11-25T23:59:00-05:00",
+        createdAt:"2026-11-18T10:04:00-05:00", updatedAt:"2026-11-18T10:04:20-05:00",
+        notes:"Built from the last order for a reorder reminder. Preview only.",
+        lines:[line("sel-10",1)]
       })
     ];
     return list.filter(function(q){ return q && q.lines && q.lines[0]; });
@@ -1196,8 +1206,54 @@
     if(document.body.classList.contains("is-master")) renderMaster();
   }
 
+  function findCatalogItem(opt){
+    if(opt && opt.sku && bySku(opt.sku)) return bySku(opt.sku);
+    var found = null;
+    var name = ((opt && opt.product) || "").toLowerCase().trim();
+    catalog.forEach(function(c){
+      if(found) return;
+      if(name && c.product.toLowerCase()===name){
+        if(!opt.strength || c.strength===opt.strength) found=c;
+      }
+    });
+    return found;
+  }
+  function createReorderQuote(opt){
+    opt = opt || {};
+    if(opt.id && quoteById(opt.id) && opt.persist!==false) return quoteById(opt.id);
+    var chat = chats() && chats().get ? chats().get(opt.chatId) : null;
+    var item = findCatalogItem(opt);
+    if(!item) return null;
+    var code = (chat && chat.code) || opt.code || "";
+    var q = compute({
+      id: opt.id || nextQuoteId(),
+      chatId: opt.chatId || "",
+      order: opt.order || (chat && chat.order) || "APX-REORDER",
+      customer: (chat && chat.firstName) || opt.customer || "",
+      channel: opt.channel || (chat && chats() && chats().channelOf ? chats().channelOf(chat) : "website"),
+      code: code,
+      distributor: (chat && chat.distributor) || opt.distributor || "",
+      status: opt.status || "sent",
+      shipping: "standard",
+      markupType: "percent",
+      markupValue: markupPct(code),
+      shipType: "flat", shipValue: 12, shipPreset: "standard",
+      version: 1, family: opt.id || "",
+      validUntil: defaultValid(),
+      createdAt: isoNow(), updatedAt: isoNow(),
+      notes: "Built from the last order for a reorder reminder. Preview only.",
+      lines: [{id:item.id, sku:item.sku, product:item.product, strength:item.strength, pack:item.pack, qty:opt.qty||1, base:item.base, cost:item.cost, lot:(item.lots&&item.lots[0])||"", markupMode:""}]
+    });
+    if(!q.family) q.family = q.id;
+    if(opt.persist===false) return q;
+    if(!quoteById(q.id)) quotes.unshift(q);
+    persist();
+    return q;
+  }
+
   window.apexQuotes = {
     quoteCardHtml: quoteCardHtml,
+    createReorderQuote: createReorderQuote,
     quoteById: quoteById,
     latestQuote: latestQuote,
     liveStatus: liveStatus,
