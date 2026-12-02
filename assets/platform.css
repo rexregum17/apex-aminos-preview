@@ -747,3 +747,9 @@ body.is-analytics .top-inner{max-width:1600px}
   body.is-analytics .shell{grid-template-columns:1fr}
   .an-split{grid-template-columns:1fr}
 }
+
+body.is-lots .shell{max-width:1600px;grid-template-columns:200px 1fr}
+body.is-lots .top-inner{max-width:1600px}
+@media (max-width:960px){
+  body.is-lots .shell{grid-template-columns:1fr}
+}
