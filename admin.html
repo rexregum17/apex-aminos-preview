@@ -40,6 +40,7 @@
     <button type="button" class="navbtn" data-view="chats">Chats <span id="chats-nav-badge" class="chats-nav-badge" hidden></span></button>
     <button type="button" class="navbtn" data-view="reminders">Reminders</button>
     <button type="button" class="navbtn" data-view="replies">Replies</button>
+    <button type="button" class="navbtn" data-view="customers">Customers</button>
     <button type="button" class="navbtn" data-view="warehouse">Warehouse</button>
     <button type="button" class="navbtn" data-view="master">Master list</button>
     <button type="button" class="navbtn" data-view="distributors">Distributors</button>
@@ -265,6 +266,12 @@
             <button type="button" data-channel="website" role="tab" aria-selected="false">Website</button>
             <button type="button" data-channel="whatsapp" role="tab" aria-selected="false">WhatsApp</button>
           </div>
+          <div class="chats-tagfilters">
+            <label class="visually-hidden" for="chats-tag">Filter by tag</label>
+            <select id="chats-tag">
+              <option value="">All tags</option>
+            </select>
+          </div>
           <div class="chats-legend" aria-label="Channel colors">
             <span><i class="sw-wa"></i> WhatsApp</span>
             <span><i class="sw-web"></i> Website</span>
@@ -372,6 +379,10 @@
 
     <section id="view-replies" class="hidden">
       <div id="replies-root"></div>
+    </section>
+
+    <section id="view-customers" class="hidden">
+      <div id="customers-root"></div>
     </section>
 
     <div id="admin-lab" class="wh-lab hidden" role="dialog" aria-label="Placeholder lab report"></div>
@@ -591,6 +602,7 @@
     document.body.classList.toggle("is-reminders", name === "reminders");
     document.body.classList.toggle("is-toolkit", name === "toolkit");
     document.body.classList.toggle("is-replies", name === "replies");
+    document.body.classList.toggle("is-customers", name === "customers");
     if(name !== "warehouse") document.body.classList.remove("wh-side-open");
     if(name !== "chats") document.body.classList.remove("quote-drawer-open");
     var outHash = hashName || name;
@@ -609,7 +621,7 @@
   renderPayouts();
 
   var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats"};
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
@@ -674,5 +686,6 @@
 <script src="assets/admin-reminders.js"></script>
 <script src="assets/admin-toolkit.js"></script>
 <script src="assets/admin-replies.js"></script>
+<script src="assets/admin-customers.js"></script>
 </body>
 </html>

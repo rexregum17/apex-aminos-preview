@@ -656,3 +656,17 @@ body.is-replies .top-inner{max-width:1600px}
 @media (max-width:960px){
   body.is-replies .shell{grid-template-columns:1fr}
 }
+
+body.is-customers .shell{max-width:1600px;grid-template-columns:200px 1fr}
+body.is-customers .top-inner{max-width:1600px}
+.cust-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:1px 7px;border:1px solid var(--line);background:#fff;color:var(--ink);margin:0 4px 0 0;line-height:18px;vertical-align:middle}
+.cust-tag-x{border:0;background:none;padding:0 0 0 2px;font:inherit;font-size:12px;cursor:pointer;color:var(--mut);line-height:1}
+.cust-tag-edit{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.cust-tag-add{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.chats-tagfilters{margin:8px 0}
+.chats-tagfilters select{width:100%;height:32px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;padding:0 8px}
+.chats-row .tags,.chat-pane-head .id p{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.q-inbox-row .cust-tag{margin-left:4px}
+@media (max-width:960px){
+  body.is-customers .shell{grid-template-columns:1fr}
+}

@@ -486,10 +486,12 @@
   function cardHtml(o){
     var open = selectedId===o.id ? " is-open" : "";
     var lot = o.lot ? '<a href="#" class="wh-lot" data-lab="'+esc(o.lot)+'">'+esc(o.lot)+'</a>' : '<span class="muted">No lot yet</span>';
+    var chat = chats() && chats().get ? chats().get(o.chatId) : null;
+    var tags = (chat && chats().tagChips) ? chats().tagChips(chat.tags) : "";
     return '<button type="button" class="wh-card'+open+'" draggable="true" data-id="'+esc(o.id)+'">'+
       '<div class="wh-card-top"><strong>'+esc(o.order)+'</strong><span class="when">'+esc(relTime(o.stageAt))+'</span></div>'+
       '<div class="who">'+esc(o.firstName)+'</div>'+
-      '<div class="tags">'+channelChip(o.channel)+'<span class="code">'+esc(o.code)+'</span></div>'+
+      '<div class="tags">'+channelChip(o.channel)+'<span class="code">'+esc(o.code)+'</span>'+tags+'</div>'+
       '<div class="prod">'+esc(o.items && o.items.length ? o.items.map(function(l){ return (l.product||o.item||"")+(l.strength?", "+l.strength:"")+", "+l.qty+" × "+(l.pack||o.unit||""); }).join("; ") : (o.item+' · '+String(o.qty)+' '+o.unit))+'</div>'+
       '<div class="lot">'+lot+'</div>'+
       '<div class="meta">'+esc(teamName(o.assignee))+' · '+esc(relTime(o.stageAt))+' in stage</div>'+

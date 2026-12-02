@@ -546,9 +546,11 @@
     var rows = list.map(function(item){
       var st = liveStatus(item);
       var warn = warningsFor(item);
+      var chat = chats() && chats().get && item.chatId ? chats().get(item.chatId) : null;
+      var tags = (chat && chats().tagChips) ? chats().tagChips(chat.tags) : "";
       return '<tr class="q-inbox-row" data-open-quote="'+esc(item.id)+'">'+
         '<td><span class="pill '+(st==="accepted"||st==="paid"?"on":(st==="expired"?"off":""))+'">'+esc(statusLabel(st))+'</span></td>'+
-        '<td>'+esc(item.customer)+'</td>'+
+        '<td>'+esc(item.customer)+tags+'</td>'+
         '<td>'+channelChip(item.channel)+'</td>'+
         '<td>'+esc(item.code||"None")+'</td>'+
         '<td>'+money(item.total)+' <span class="ex">Example data</span></td>'+

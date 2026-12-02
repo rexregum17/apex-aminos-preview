@@ -101,7 +101,7 @@
 
 
   function seedChats(){
-    return [
+    var list = [
       {
         id:"c1", channel:"whatsapp", firstName:"Maya", email:"maya@example.com",
         code:"APX-JOHN", distributor:"John",
@@ -380,6 +380,14 @@
         ]
       }
     ];
+    var tagMap = {
+      c1:["New"], c2:["Follow up"], c3:["Repeat","VIP"], c4:["New"],
+      c5:["Follow up"], c6:["Repeat"], c7:["Wholesale"], c8:["Repeat"],
+      c9:["Repeat"], c10:["New"], c11:["New"], c12:["Follow up"],
+      c13:["Wholesale"], c14:["Follow up"]
+    };
+    list.forEach(function(c){ c.tags = (tagMap[c.id]||[]).slice(); });
+    return list;
   }
 
   var demo = false;
@@ -392,9 +400,11 @@
   var splitMode = false;
   var listTab = "all";
   var channelFilter = "all";
+  var tagFilter = "";
+  var PRESET_TAGS = ["VIP","Wholesale","Follow up","New","Repeat"];
   var waTint = "green";
   var colorsOpen = false;
-  var filters = {q:"", stage:"", code:""};
+  var filters = {q:"", stage:"", code:"", tag:""};
   var chats = [];
   var liveTimer = 0;
   var liveStep = 0;
@@ -481,7 +491,9 @@
         if(typeof s.whStage === "string") c.whStage = s.whStage;
         if(s.history && s.history.length) c.history = s.history;
         if(s.messages && s.messages.length) c.messages = s.messages;
+        if(s.tags && s.tags.length) c.tags = s.tags.slice();
         if(!c.channel) c.channel = "website";
+        if(!c.tags) c.tags = [];
       });
     }catch(e){}
   }
@@ -515,6 +527,37 @@
     }
     return n;
   }
+  function allTags(){
+    var seen = {};
+    var out = PRESET_TAGS.slice();
+    out.forEach(function(t){ seen[t]=true; });
+    chats.forEach(function(c){
+      (c.tags||[]).forEach(function(t){
+        if(t && !seen[t]){ seen[t]=true; out.push(t); }
+      });
+    });
+    return out;
+  }
+  function tagChips(tags, withRemove, chatId){
+    return (tags||[]).map(function(t){
+      var rm = withRemove ? '<button type="button" class="cust-tag-x" data-tag-remove="'+esc(chatId)+'" data-tag="'+esc(t)+'" aria-label="Remove '+esc(t)+'">×</button>' : "";
+      return '<span class="cust-tag">'+esc(t)+rm+'</span>';
+    }).join("");
+  }
+  function addTag(chat, tag){
+    if(!chat || !tag) return;
+    tag = String(tag).trim();
+    if(!tag) return;
+    chat.tags = chat.tags || [];
+    if(chat.tags.indexOf(tag)!==-1) return;
+    chat.tags.push(tag);
+    persist();
+  }
+  function removeTag(chat, tag){
+    if(!chat) return;
+    chat.tags = (chat.tags||[]).filter(function(t){ return t!==tag; });
+    persist();
+  }
   function matches(chat, forBoard){
     if(forBoard){
       if(filters.stage && chat.stage !== filters.stage) return false;
@@ -525,9 +568,10 @@
       if(channelFilter === "whatsapp" && channelOf(chat) !== "whatsapp") return false;
       if(channelFilter === "website" && channelOf(chat) !== "website") return false;
     }
+    if(tagFilter && (chat.tags||[]).indexOf(tagFilter)===-1) return false;
     var q = (filters.q||"").trim().toLowerCase();
     if(!q) return true;
-    var blob = [chat.firstName, chat.code, chat.distributor, chat.product, chat.order, lastText(chat), channelLabel(channelOf(chat))].join(" ").toLowerCase();
+    var blob = [chat.firstName, chat.code, chat.distributor, chat.product, chat.order, lastText(chat), channelLabel(channelOf(chat)), (chat.tags||[]).join(" ")].join(" ").toLowerCase();
     return blob.indexOf(q) !== -1;
   }
   function visible(forBoard){
@@ -603,7 +647,7 @@
       '<div class="code">'+esc(c.code)+'</div>'+
       '<div class="prod">'+esc(c.product)+'</div>'+
       '<div class="meta">'+esc(c.order)+' · '+esc(relTime(c.messages[c.messages.length-1].at))+'</div>'+
-      '<div class="tags">'+channelChip(channelOf(c))+'<span class="chats-tag">'+esc(displayStage(c))+'</span></div>'+
+      '<div class="tags">'+channelChip(channelOf(c))+'<span class="chats-tag">'+esc(displayStage(c))+'</span>'+tagChips(c.tags)+'</div>'+
       '<p class="snip">'+esc(lastText(c))+'</p>'+
       '</button>';
   }
@@ -628,7 +672,7 @@
         '<span class="when">'+esc(relTime(c.messages[c.messages.length-1].at))+'</span>'+
         '<div class="preview">'+esc(lastText(c))+'</div>'+
         '<div class="badge-cell">'+unread+'</div>'+
-        '<div class="tags">'+channelChip(ch)+'<span class="chats-tag">'+esc(displayStage(c))+'</span></div>'+
+        '<div class="tags">'+channelChip(ch)+'<span class="chats-tag">'+esc(displayStage(c))+'</span>'+tagChips(c.tags)+'</div>'+
         '</button>';
     }).join("");
   }
@@ -703,7 +747,7 @@
     return '<article class="chat-pane'+focus+det+waCls+'" data-pane="'+esc(id)+'">'+
       '<header class="chat-pane-head">'+
         '<button type="button" class="chat-iconbtn chat-back" data-back aria-label="Back to list">←</button>'+
-        '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+channelChip(ch)+(c.whStage?'<span class="chats-tag">'+esc(displayStage(c))+'</span>':'')+'<span>'+esc(c.code)+' · '+esc(c.order)+'</span></p></div>'+
+        '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+channelChip(ch)+(c.whStage?'<span class="chats-tag">'+esc(displayStage(c))+'</span>':'')+'<span>'+esc(c.code)+' · '+esc(c.order)+'</span>'+tagChips(c.tags)+'</p></div>'+
         '<label class="visually-hidden" for="stage-'+esc(id)+'">Stage</label>'+
         '<select id="stage-'+esc(id)+'" data-stage-for="'+esc(id)+'">'+opts+'</select>'+
         '<button type="button" class="chat-iconbtn" data-details="'+esc(id)+'" aria-expanded="'+(det?"true":"false")+'" title="Details">i</button>'+
@@ -719,8 +763,22 @@
           '<h3>Assigned</h3><div class="field"><select data-assign="'+esc(id)+'">'+assign+'</select></div>'+
           '<h3>Stage history</h3><ul>'+hist+'</ul>'+
           '<h3>Internal notes</h3>'+
+          '<p class="note" style="margin:0 0 6px">Internal only. Never shown to the customer.</p>'+
           '<textarea data-notes="'+esc(id)+'" placeholder="Notes only your team can see">'+esc(c.notes)+'</textarea>'+
           '<button type="button" class="btn ghost sm" data-save-notes="'+esc(id)+'" style="margin-top:8px">Save note</button>'+
+          '<h3>Tags</h3>'+
+          '<div class="cust-tag-edit">'+tagChips(c.tags, true, c.id)+'</div>'+
+          '<div class="cust-tag-add">'+
+            PRESET_TAGS.map(function(tg){
+              var on = (c.tags||[]).indexOf(tg)!==-1;
+              return '<button type="button" class="chip-btn'+(on?" is-on":"")+'" data-tag-toggle="'+esc(c.id)+'" data-tag="'+esc(tg)+'">'+esc(tg)+'</button>';
+            }).join("")+
+          '</div>'+
+          '<div class="share" style="margin-top:8px">'+
+            '<input data-tag-custom="'+esc(c.id)+'" placeholder="Custom tag" maxlength="24">'+
+            '<button type="button" class="btn ghost sm" data-tag-add="'+esc(c.id)+'">Add tag</button>'+
+          '</div>'+
+          '<p class="note">Tags are internal. They never appear in the customer chat.</p>'+
           '<div class="chat-actions" style="margin-top:12px">'+
             '<button type="button" class="btn blue sm" data-pay="'+esc(id)+'" '+(canLink?"":"disabled")+'>Send payment link</button>'+
             '<button type="button" class="btn ghost sm" data-track="'+esc(id)+'" '+(canTrack?"":"disabled")+'>Add tracking</button>'+
@@ -816,6 +874,13 @@
     if(code && code.value !== filters.code) code.value = filters.code;
     if(search && mode==="inbox" && search.value !== filters.q) search.value = filters.q;
     if(boardSearch && mode==="pipeline" && boardSearch.value !== filters.q) boardSearch.value = filters.q;
+    var tagSel = document.getElementById("chats-tag");
+    if(tagSel){
+      var cur = tagFilter;
+      tagSel.innerHTML = '<option value="">All tags</option>'+allTags().map(function(tg){
+        return '<option value="'+esc(tg)+'"'+(cur===tg?" selected":"")+'>'+esc(tg)+'</option>';
+      }).join("");
+    }
   }
 
   function render(){
@@ -950,6 +1015,8 @@
         render();
       });
     });
+    var tagSel = document.getElementById("chats-tag");
+    if(tagSel) tagSel.addEventListener("change", function(){ tagFilter = tagSel.value; render(); });
     var colorsBtn = document.getElementById("chats-colors-btn");
     var colorsMenu = document.getElementById("chats-colors-menu");
     if(colorsBtn && colorsMenu){
@@ -1100,6 +1167,30 @@
         var c = byId(save.getAttribute("data-save-notes"));
         var area = panes.querySelector('[data-notes="'+save.getAttribute("data-save-notes")+'"]');
         if(c && area){ c.notes = area.value; persist(); render(); }
+        return;
+      }
+      var tog = e.target.closest("[data-tag-toggle]");
+      if(tog){
+        var c = byId(tog.getAttribute("data-tag-toggle"));
+        var tag = tog.getAttribute("data-tag");
+        if(!c) return;
+        if((c.tags||[]).indexOf(tag)!==-1) removeTag(c, tag);
+        else addTag(c, tag);
+        render();
+        return;
+      }
+      var rm = e.target.closest("[data-tag-remove]");
+      if(rm){
+        removeTag(byId(rm.getAttribute("data-tag-remove")), rm.getAttribute("data-tag"));
+        render();
+        return;
+      }
+      var addb = e.target.closest("[data-tag-add]");
+      if(addb){
+        var id = addb.getAttribute("data-tag-add");
+        var inp = panes.querySelector('[data-tag-custom="'+id+'"]');
+        addTag(byId(id), inp && inp.value);
+        render();
       }
     });
     panes.addEventListener("change", function(e){
@@ -1157,6 +1248,7 @@
     detailsOn = false;
     listTab = "all";
     channelFilter = "all";
+    tagFilter = "";
     colorsOpen = false;
     filters.q = "";
     if(hash==="chats-connect"){
@@ -1311,6 +1403,11 @@
   window.apexChats = {
     get: byId,
     all: function(){ return chats; },
+    tagChips: function(tags){ return tagChips(tags); },
+    allTags: allTags,
+    addTag: addTag,
+    removeTag: removeTag,
+    presetTags: function(){ return PRESET_TAGS.slice(); },
     now: now,
     isoNow: isoNow,
     esc: esc,
