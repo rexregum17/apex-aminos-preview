@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/platform.css">
+<script src="assets/brand.js"></script>
 </head>
 <body>
 <!-- Preview mockup only. Example data. No live payments or messages. localStorage may save toggle, table, chat and warehouse edits on this device. -->
@@ -20,6 +21,14 @@
     <a class="logo" href="index.html"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
     <span class="role">Supplier admin · Distributor affiliate program</span>
     <div class="right">
+      <label class="brand-switch">
+        <span class="visually-hidden">Preview brand</span>
+        <select id="brand-switch" aria-label="Preview brand">
+          <option value="apex">Apex Aminos</option>
+          <option value="wagwell">Wagwell Bio (Concept)</option>
+        </select>
+      </label>
+      <span class="brand-switch-note" id="brand-switch-note" hidden></span>
       <span class="ex">Example data</span>
       <a class="link" href="pitch.html">Pitch page</a>
     </div>
@@ -37,6 +46,7 @@
     <button type="button" class="navbtn" data-view="payouts">Payouts</button>
     <button type="button" class="navbtn" data-view="automations">Automations</button>
     <button type="button" class="navbtn" data-view="compliance">Compliance</button>
+    <button type="button" class="navbtn" data-view="brands">Brands</button>
   </nav>
   <main class="main">
 
@@ -340,6 +350,15 @@
       <p class="legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This admin is a design mockup.</p>
     </section>
 
+
+    <section id="view-brands" class="hidden">
+      <div id="brands-list"></div>
+    </section>
+
+    <section id="view-brands-edit" class="hidden">
+      <div id="brands-edit"></div>
+    </section>
+
     <div id="admin-lab" class="wh-lab hidden" role="dialog" aria-label="Placeholder lab report"></div>
 
   </main>
@@ -548,7 +567,8 @@
       sec.classList.toggle("hidden", sec.id !== "view-"+name);
     });
     document.querySelectorAll(".navbtn").forEach(function(btn){
-      btn.classList.toggle("is-on", btn.getAttribute("data-view") === name);
+      var v = btn.getAttribute("data-view");
+      btn.classList.toggle("is-on", v === name || (name==="brands-edit" && v==="brands"));
     });
     document.body.classList.toggle("is-chats", name === "chats");
     document.body.classList.toggle("is-warehouse", name === "warehouse");
@@ -570,8 +590,8 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox"};
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit"};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
@@ -632,5 +652,6 @@
 <script src="assets/admin-chats.js"></script>
 <script src="assets/admin-warehouse.js"></script>
 <script src="assets/admin-quotes.js"></script>
+<script src="assets/admin-brands.js"></script>
 </body>
 </html>
