@@ -914,6 +914,7 @@
   }
 
   function openDrawer(chatId, quoteId){
+    if(window.apexTeam && !window.apexTeam.can("quote.build")) return;
     var api = chats();
     var chat = api && api.get ? api.get(chatId) : null;
     if(!chat) return;
@@ -1005,6 +1006,13 @@
         if(!tr) return;
         var item = bySku(tr.getAttribute("data-sku"));
         if(!item) return;
+        if(window.apexTeam && window.apexTeam.role()!=="owner"){
+          var lockField = e.target.getAttribute("data-edit");
+          if(lockField==="cost" || lockField==="base" || window.apexTeam.role()==="viewer"){
+            renderMaster();
+            return;
+          }
+        }
         var field = e.target.getAttribute("data-edit");
         if(field==="cost" || field==="base") item[field] = parseNum(e.target.value);
         else if(field==="pack" || field==="sku" || field==="status") item[field] = e.target.value;

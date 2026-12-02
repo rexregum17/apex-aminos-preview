@@ -29,6 +29,15 @@
         </select>
       </label>
       <span class="brand-switch-note" id="brand-switch-note" hidden></span>
+      <label class="role-switch">
+        <span>View as</span>
+        <select id="role-switch" aria-label="View as role">
+          <option value="owner">Owner</option>
+          <option value="sales">Sales</option>
+          <option value="warehouse">Warehouse</option>
+          <option value="viewer">Viewer</option>
+        </select>
+      </label>
       <button type="button" class="note-bell" id="note-bell" data-note-bell aria-label="Notifications">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M9 1.6A3.4 3.4 0 0 0 5.6 5v1.7c0 .8-.3 1.6-.8 2.2L3.7 10.3c-.5.6-.2 1.5.6 1.5h9.4c.8 0 1.1-.9.6-1.5l-1.1-1.4c-.5-.6-.8-1.4-.8-2.2V5A3.4 3.4 0 0 0 9 1.6zm-1.6 12.2c0 .9.7 1.6 1.6 1.6s1.6-.7 1.6-1.6z"/></svg>
         <span class="note-bell-n" id="note-bell-n" hidden></span>
@@ -38,6 +47,7 @@
     </div>
   </div>
 </header>
+<div id="role-banner" class="role-banner" hidden></div>
 <div class="shell">
   <nav class="side" aria-label="Admin">
     <button type="button" class="navbtn is-on" data-view="overview">Overview</button>
@@ -55,6 +65,7 @@
     <button type="button" class="navbtn" data-view="automations">Automations</button>
     <button type="button" class="navbtn" data-view="compliance">Compliance</button>
     <button type="button" class="navbtn" data-view="brands">Brands</button>
+    <button type="button" class="navbtn" data-view="team">Team</button>
   </nav>
   <main class="main">
 
@@ -358,6 +369,10 @@
       <div id="compliance-root"></div>
     </section>
 
+    <section id="view-team" class="hidden">
+      <div id="team-root"></div>
+    </section>
+
 
     <section id="view-brands" class="hidden">
       <div id="brands-list"></div>
@@ -518,6 +533,7 @@
     });
     body.querySelectorAll("[data-paid]").forEach(function(btn){
       btn.addEventListener("click", function(){
+        if(window.apexTeam && !window.apexTeam.can("payouts.manage") && window.apexTeam.role()!=="owner") return;
         var id = btn.getAttribute("data-paid");
         state.payouts.forEach(function(p){ if(p.id === id) p.status = "Paid"; });
         persist();
@@ -566,6 +582,7 @@
   document.getElementById("order-filter").addEventListener("change", renderOrders);
 
   document.getElementById("export-csv").addEventListener("click", function(){
+    if(window.apexTeam && window.apexTeam.role()==="viewer") return;
     var lines = ["name,code,period,amount,status"];
     state.payouts.forEach(function(p){
       lines.push([p.name,p.code,p.period,p.amount,p.status].map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(","));
@@ -591,6 +608,10 @@
   });
 
   function showView(name, hashName){
+    if(window.apexTeam && name && !window.apexTeam.canView(name) && name!=="overview"){
+      name = (window.apexTeam.role()==="warehouse") ? "warehouse" : "overview";
+      hashName = name;
+    }
     document.querySelectorAll("main > section").forEach(function(sec){
       sec.classList.toggle("hidden", sec.id !== "view-"+name);
     });
@@ -606,6 +627,7 @@
     document.body.classList.toggle("is-replies", name === "replies");
     document.body.classList.toggle("is-customers", name === "customers");
     document.body.classList.toggle("is-compliance", name === "compliance");
+    document.body.classList.toggle("is-team", name === "team");
     if(name !== "warehouse") document.body.classList.remove("wh-side-open");
     if(name !== "chats") document.body.classList.remove("quote-drawer-open");
     var outHash = hashName || name;
@@ -623,8 +645,8 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview", "compliance-warn":"chats"};
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview", "compliance-warn":"chats", "team-sales":"chats", "team-warehouse":"warehouse", "team-viewer":"team"};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1,team:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
@@ -692,5 +714,6 @@
 <script src="assets/admin-customers.js"></script>
 <script src="assets/admin-notifications.js"></script>
 <script src="assets/admin-compliance.js"></script>
+<script src="assets/admin-team.js"></script>
 </body>
 </html>

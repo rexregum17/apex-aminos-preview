@@ -920,6 +920,7 @@
   function sendReply(chat, text){
     text = (text||"").trim();
     if(!chat || !text) return;
+    if(window.apexTeam && !window.apexTeam.can("chat.send")) return;
     if(window.apexCompliance && window.apexCompliance.confirmSend){
       window.apexCompliance.confirmSend(text, {label:"Chat reply to "+(chat.firstName||"the customer"), kind:"chat", chatId:chat.id}, function(next){
         var out = (next||"").trim();

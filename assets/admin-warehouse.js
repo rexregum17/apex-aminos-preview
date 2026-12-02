@@ -840,6 +840,7 @@
     root.addEventListener("click", function(e){
       var restock = e.target.closest("[data-restock]");
       if(restock){
+        if(window.apexTeam && !window.apexTeam.can("warehouse.fulfill")) return;
         var id = restock.getAttribute("data-restock");
         var item = null;
         inventory.forEach(function(i){ if(i.id===id) item = i; });
@@ -902,6 +903,7 @@
         var col = e.target.closest(".wh-col");
         if(!col) return;
         e.preventDefault();
+        if(window.apexTeam && !window.apexTeam.can("warehouse.fulfill")) return;
         var order = byId(e.dataTransfer.getData("text/plain"));
         var st = col.getAttribute("data-stage");
         col.classList.remove("is-over");
