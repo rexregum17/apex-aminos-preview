@@ -525,3 +525,21 @@ body.quote-drawer-open #chats-stats,body.quote-drawer-open .chats-head .lead{dis
 @media (max-width:720px){
   .chat-msg.out.is-quote,.chat-msg.is-quote{max-width:100%}
 }
+
+/* Distributor dashboard chart and customer name list. Preview mockup only. Example data. */
+.dist-chart{margin:0 0 4px}
+.dist-bars{display:flex;align-items:flex-end;gap:12px;height:180px;padding:0 4px 0}
+.dist-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.dist-bar{width:100%;max-width:48px;background:var(--blue);min-height:6px}
+.dist-bar.is-now{background:var(--ink)}
+.dist-col span{font-size:12px;color:var(--mut)}
+.dist-col span:last-child{color:var(--ink);font-weight:500}
+.dist-names{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.dist-names li{border:1px solid var(--line);background:var(--soft);padding:6px 12px;font-size:14px}
+@media (max-width:960px){
+  .dist-bars{gap:6px;height:160px}
+}
+@media (max-width:720px){
+  body.is-distributor .top .role{display:none}
+  body.is-distributor .top .right{gap:8px;flex-wrap:nowrap;white-space:nowrap;font-size:12px}
+}
