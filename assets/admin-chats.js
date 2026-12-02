@@ -18,6 +18,7 @@
   ];
   var ME = "alex";
   var STORE = "apexAdminChats";
+  var TINT_STORE = "apexChatTint";
   var AVATAR_PALETTES = [
     ["#101112","#ffffff"],
     ["#d7f3fa","#0a5a70"],
@@ -47,10 +48,41 @@
     });
   }
 
+  function channelOf(c){
+    return (c && c.channel === "whatsapp") ? "whatsapp" : "website";
+  }
+  function channelLabel(ch){
+    return ch === "whatsapp" ? "WhatsApp" : "Website";
+  }
+  function channelChip(ch){
+    var isWa = ch === "whatsapp";
+    var icon = isWa ? '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.25" d="M3.2 3.2h9.6v7.4H7L3.2 13V3.2z"/></svg>' : '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="8.6" fill="none" stroke="currentColor" stroke-width="1.25"/><path fill="none" stroke="currentColor" stroke-width="1.25" d="M2.2 5.8h11.6"/></svg>';
+    var cls = isWa ? "ch-chip ch-chip-wa" : "ch-chip ch-chip-web";
+    return '<span class="'+cls+'">'+icon+" "+esc(channelLabel(ch))+"</span>";
+  }
+  function applyTint(){
+    document.body.classList.toggle("wa-tint-green", waTint !== "blue");
+    document.body.classList.toggle("wa-tint-blue", waTint === "blue");
+    document.querySelectorAll('input[name="wa-tint"]').forEach(function(r){
+      r.checked = r.value === waTint;
+    });
+  }
+  function loadTint(){
+    try{
+      var v = localStorage.getItem(TINT_STORE);
+      if(v === "blue" || v === "green") waTint = v;
+    }catch(e){}
+  }
+  function saveTint(){
+    if(demo) return;
+    try{ localStorage.setItem(TINT_STORE, waTint); }catch(e){}
+  }
+
+
   function seedChats(){
     return [
       {
-        id:"c1", firstName:"Maya", email:"maya@example.com",
+        id:"c1", channel:"whatsapp", firstName:"Maya", email:"maya@example.com",
         code:"APX-JOHN", distributor:"John",
         product:"BPC-157, 5 mg, 5 vials", order:"APX-1062",
         stage:"new", assignee:"alex", unread:2,
@@ -63,7 +95,7 @@
         ]
       },
       {
-        id:"c2", firstName:"Luis", email:"luis@example.com",
+        id:"c2", channel:"website", firstName:"Luis", email:"luis@example.com",
         code:"APX-MAYA", distributor:"Maya",
         product:"GHK-Cu, 50 mg, 2 vials", order:"APX-1063",
         stage:"new", assignee:"", unread:1,
@@ -75,7 +107,7 @@
         ]
       },
       {
-        id:"c3", firstName:"Jordan", email:"jordan@example.com",
+        id:"c3", channel:"website", firstName:"Jordan", email:"jordan@example.com",
         code:"APX-JOHN", distributor:"John",
         product:"Retatrutide, 10 mg, 10 kits", order:"APX-1058",
         stage:"quoting", assignee:"alex", unread:0,
@@ -95,7 +127,7 @@
         ]
       },
       {
-        id:"c4", firstName:"Nora", email:"nora@example.com",
+        id:"c4", channel:"whatsapp", firstName:"Nora", email:"nora@example.com",
         code:"APX-RUI", distributor:"Rui",
         product:"Tirzepatide, 20 mg, 5 kits", order:"APX-1059",
         stage:"quoting", assignee:"priya", unread:1,
@@ -112,7 +144,7 @@
         ]
       },
       {
-        id:"c5", firstName:"Elena", email:"elena@example.com",
+        id:"c5", channel:"whatsapp", firstName:"Elena", email:"elena@example.com",
         code:"APX-JOHN", distributor:"John",
         product:"Tesamorelin, 10 mg, 2 vials", order:"APX-1056",
         stage:"link", assignee:"alex", unread:0,
@@ -131,7 +163,7 @@
         ]
       },
       {
-        id:"c6", firstName:"Asha", email:"asha@example.com",
+        id:"c6", channel:"website", firstName:"Asha", email:"asha@example.com",
         code:"APX-MAYA", distributor:"Maya",
         product:"Ipamorelin, 5 mg, 10 vials", order:"APX-1055",
         stage:"link", assignee:"priya", unread:0,
@@ -149,7 +181,7 @@
         ]
       },
       {
-        id:"c7", firstName:"Omar", email:"omar@example.com",
+        id:"c7", channel:"whatsapp", firstName:"Omar", email:"omar@example.com",
         code:"APX-MAYA", distributor:"Maya",
         product:"TB-500, 5 mg, 2 vials", order:"APX-1049",
         stage:"paid", assignee:"sam", unread:0,
@@ -169,7 +201,7 @@
         ]
       },
       {
-        id:"c8", firstName:"Tess", email:"tess@example.com",
+        id:"c8", channel:"website", firstName:"Tess", email:"tess@example.com",
         code:"APX-RUI", distributor:"Rui",
         product:"Selank, 10 mg, 3 vials", order:"APX-1044",
         stage:"shipped", assignee:"alex", unread:0,
@@ -190,7 +222,7 @@
         ]
       },
       {
-        id:"c9", firstName:"Wes", email:"wes@example.com",
+        id:"c9", channel:"whatsapp", firstName:"Wes", email:"wes@example.com",
         code:"APX-JOHN", distributor:"John",
         product:"BPC-157, 10 mg, 5 vials", order:"APX-1038",
         stage:"closed", assignee:"priya", unread:0,
@@ -224,6 +256,9 @@
   var mobileThread = false;
   var splitMode = false;
   var listTab = "all";
+  var channelFilter = "all";
+  var waTint = "green";
+  var colorsOpen = false;
   var filters = {q:"", stage:"", code:""};
   var chats = [];
   var liveTimer = 0;
@@ -308,6 +343,7 @@
         if(typeof s.tracking === "string") c.tracking = s.tracking;
         if(s.history && s.history.length) c.history = s.history;
         if(s.messages && s.messages.length) c.messages = s.messages;
+        if(!c.channel) c.channel = "website";
       });
     }catch(e){}
   }
@@ -348,10 +384,12 @@
     } else {
       if(listTab === "unread" && !chat.unread) return false;
       if(listTab === "mine" && chat.assignee !== ME) return false;
+      if(channelFilter === "whatsapp" && channelOf(chat) !== "whatsapp") return false;
+      if(channelFilter === "website" && channelOf(chat) !== "website") return false;
     }
     var q = (filters.q||"").trim().toLowerCase();
     if(!q) return true;
-    var blob = [chat.firstName, chat.code, chat.distributor, chat.product, chat.order, lastText(chat)].join(" ").toLowerCase();
+    var blob = [chat.firstName, chat.code, chat.distributor, chat.product, chat.order, lastText(chat), channelLabel(channelOf(chat))].join(" ").toLowerCase();
     return blob.indexOf(q) !== -1;
   }
   function visible(forBoard){
@@ -427,6 +465,7 @@
       '<div class="code">'+esc(c.code)+'</div>'+
       '<div class="prod">'+esc(c.product)+'</div>'+
       '<div class="meta">'+esc(c.order)+' · '+esc(relTime(c.messages[c.messages.length-1].at))+'</div>'+
+      '<div class="tags">'+channelChip(channelOf(c))+'</div>'+
       '<p class="snip">'+esc(lastText(c))+'</p>'+
       '</button>';
   }
@@ -443,14 +482,15 @@
     }
     root.innerHTML = list.map(function(c){
       var unread = c.unread ? '<span class="chats-unread" aria-label="'+c.unread+' unread">'+c.unread+'</span>' : "";
-      var cls = "chats-row" + (openIds.indexOf(c.id)!==-1 ? " is-open" : "");
+      var ch = channelOf(c);
+      var cls = "chats-row" + (ch==="whatsapp" ? " is-wa" : " is-web") + (openIds.indexOf(c.id)!==-1 ? " is-open" : "");
       return '<button type="button" class="'+cls+'" data-id="'+esc(c.id)+'">'+
         custAvatar(c.firstName)+
         '<div class="who">'+esc(c.firstName)+'</div>'+
         '<span class="when">'+esc(relTime(c.messages[c.messages.length-1].at))+'</span>'+
         '<div class="preview">'+esc(lastText(c))+'</div>'+
         '<div class="badge-cell">'+unread+'</div>'+
-        '<div class="tags"><span class="chats-tag">'+esc(stageLabel(c.stage))+'</span></div>'+
+        '<div class="tags">'+channelChip(ch)+'<span class="chats-tag">'+esc(stageLabel(c.stage))+'</span></div>'+
         '</button>';
     }).join("");
   }
@@ -480,8 +520,10 @@
   function paneHtml(id){
     var c = byId(id);
     if(!c) return "";
+    var ch = channelOf(c);
     var focus = id===focusId ? " is-focus" : "";
     var det = detailsOn && id===focusId ? " is-details" : "";
+    var waCls = ch==="whatsapp" ? " is-wa" : "";
     var opts = STAGES.map(function(s){
       return '<option value="'+s.id+'"'+(s.id===c.stage?" selected":"")+'>'+esc(s.label)+'</option>';
     }).join("");
@@ -499,10 +541,10 @@
     }).join("");
     var total = c.quoteTotal ? '<p>Quote total '+esc(c.quoteTotal)+' <span class="ex">Example data</span></p>' : "";
     var track = c.tracking ? '<p>Tracking '+esc(c.tracking)+'</p>' : "";
-    return '<article class="chat-pane'+focus+det+'" data-pane="'+esc(id)+'">'+
+    return '<article class="chat-pane'+focus+det+waCls+'" data-pane="'+esc(id)+'">'+
       '<header class="chat-pane-head">'+
         '<button type="button" class="chat-iconbtn chat-back" data-back aria-label="Back to list">←</button>'+
-        '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+esc(c.code)+' · '+esc(c.order)+'</p></div>'+
+        '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+channelChip(ch)+'<span>'+esc(c.code)+' · '+esc(c.order)+'</span></p></div>'+
         '<label class="visually-hidden" for="stage-'+esc(id)+'">Stage</label>'+
         '<select id="stage-'+esc(id)+'" data-stage-for="'+esc(id)+'">'+opts+'</select>'+
         '<button type="button" class="chat-iconbtn" data-details="'+esc(id)+'" aria-expanded="'+(det?"true":"false")+'" title="Details">i</button>'+
@@ -512,6 +554,7 @@
         '<div class="chat-thread" data-thread="'+esc(id)+'">'+threadHtml(c)+'</div>'+
         '<aside class="chat-side">'+
           '<h3>Customer</h3><p>'+esc(c.firstName)+'<br>'+esc(c.email)+'</p>'+
+          '<h3>Channel</h3><p>'+channelChip(ch)+'</p>'+
           '<h3>Distributor</h3><p>'+esc(c.code)+' · '+esc(c.distributor)+'</p>'+
           '<h3>Order</h3><p>'+esc(c.order)+'<br>'+esc(c.product)+'</p>'+total+track+
           '<h3>Assigned</h3><div class="field"><select data-assign="'+esc(id)+'">'+assign+'</select></div>'+
@@ -532,7 +575,7 @@
           '<textarea rows="1" placeholder="Write a reply"></textarea>'+
           '<button class="btn sm" type="submit">Send</button>'+
         '</form>'+
-        '<p class="chat-hint">Preview only. Nothing is sent.</p>'+
+        '<p class="chat-hint">'+(ch==='whatsapp' ? 'Replies go out through WhatsApp Business. Preview only. Nothing is sent.' : 'Preview only. Nothing is sent.')+'</p>'+
       '</div>'+
     '</article>';
   }
@@ -575,14 +618,31 @@
     var board = document.getElementById("chats-board");
     var inbox = document.getElementById("chats-inbox");
     var tools = document.getElementById("chats-pipe-tools");
+    var connect = document.getElementById("chats-connect");
     if(board) board.classList.toggle("hidden", mode!=="pipeline");
     if(tools) tools.classList.toggle("hidden", mode!=="pipeline");
     if(inbox) inbox.classList.toggle("hidden", mode!=="inbox");
+    if(connect) connect.classList.toggle("hidden", mode!=="connect");
+    var stats = document.getElementById("chats-stats");
+    if(stats) stats.classList.toggle("hidden", mode==="connect");
+    if(split) split.hidden = mode !== "inbox";
+    var colorsWrap = document.querySelector(".chats-colors");
+    if(colorsWrap) colorsWrap.hidden = mode === "connect";
+    var colorsBtn = document.getElementById("chats-colors-btn");
+    var colorsMenu = document.getElementById("chats-colors-menu");
+    if(colorsBtn) colorsBtn.setAttribute("aria-expanded", colorsOpen ? "true" : "false");
+    if(colorsMenu) colorsMenu.hidden = !colorsOpen;
     document.querySelectorAll(".chats-ibtabs [data-tab]").forEach(function(btn){
       var on = btn.getAttribute("data-tab") === listTab;
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
+    document.querySelectorAll(".chats-chfilters [data-channel]").forEach(function(btn){
+      var on = btn.getAttribute("data-channel") === channelFilter;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    applyTint();
     var stage = document.getElementById("chats-stage");
     var code = document.getElementById("chats-code");
     var search = document.getElementById("chats-search");
@@ -708,6 +768,55 @@
       btn.addEventListener("click", function(){
         listTab = btn.getAttribute("data-tab");
         render();
+      });
+    });
+    document.querySelectorAll(".chats-chfilters [data-channel]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        channelFilter = btn.getAttribute("data-channel");
+        render();
+      });
+    });
+    var colorsBtn = document.getElementById("chats-colors-btn");
+    var colorsMenu = document.getElementById("chats-colors-menu");
+    if(colorsBtn && colorsMenu){
+      colorsBtn.addEventListener("click", function(e){
+        e.stopPropagation();
+        colorsOpen = !colorsOpen;
+        render();
+      });
+      colorsMenu.addEventListener("click", function(e){ e.stopPropagation(); });
+      colorsMenu.addEventListener("change", function(e){
+        if(e.target && e.target.name === "wa-tint"){
+          waTint = e.target.value === "blue" ? "blue" : "green";
+          saveTint();
+          applyTint();
+        }
+      });
+      document.addEventListener("click", function(){
+        if(!colorsOpen) return;
+        colorsOpen = false;
+        render();
+      });
+    }
+    var connectBtn = document.getElementById("chats-connect-btn");
+    if(connectBtn){
+      connectBtn.addEventListener("click", function(){
+        var note = document.getElementById("chats-connect-note");
+        if(!note) return;
+        note.hidden = false;
+        note.textContent = "Preview only. In the live version this starts a connection through the official WhatsApp Business Platform API. Nothing was sent, and no phone number was used.";
+      });
+    }
+    document.querySelectorAll(".chats-connect-link").forEach(function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        if(history.replaceState){
+          var page = (location.pathname.split("/").pop() || "admin.html");
+          history.replaceState(null, "", page + (location.search || "") + "#chats-connect");
+        } else {
+          location.hash = "chats-connect";
+        }
+        applyHash("chats-connect");
       });
     });
 
@@ -845,8 +954,24 @@
     splitMode = false;
     detailsOn = false;
     listTab = "all";
+    channelFilter = "all";
+    colorsOpen = false;
     filters.q = "";
-    if(hash==="chats-pipeline"){
+    if(hash==="chats-connect"){
+      mode = "connect";
+      openIds = [];
+      focusId = null;
+      mobileThread = false;
+    } else if(hash==="chats-colors"){
+      mode = "inbox";
+      waTint = "blue";
+      colorsOpen = true;
+      openIds = ["c1"];
+      focusId = "c1";
+      mobileThread = true;
+      var col = byId("c1");
+      if(col) col.unread = 0;
+    } else if(hash==="chats-pipeline"){
       mode = "pipeline";
       openIds = [];
       focusId = null;
@@ -858,13 +983,14 @@
       focusId = "c3";
       mobileThread = true;
       openIds.forEach(function(id){ var ch = byId(id); if(ch) ch.unread = 0; });
-    } else if(hash==="chats-open" || hash==="chats-inbox" || hash==="chats-thread"){
+    } else if(hash==="chats-open" || hash==="chats-wa" || hash==="chats-inbox" || hash==="chats-thread"){
       mode = "inbox";
-      openIds = ["c3"];
-      focusId = "c3";
+      var openId = (hash==="chats-inbox") ? "c3" : "c1";
+      openIds = [openId];
+      focusId = openId;
       detailsOn = (hash==="chats-inbox");
       mobileThread = true;
-      var c = byId("c3");
+      var c = byId(openId);
       if(c) c.unread = 0;
     } else {
       mode = "inbox";
@@ -880,15 +1006,19 @@
     var params = new URLSearchParams(location.search);
     var hash = (location.hash||"").replace(/^#/, "");
     var demoParam = params.get("demo") || params.get("chats");
-    if(demoParam==="inbox" || demoParam==="open") hash = "chats-open";
+    if(demoParam==="inbox" || demoParam==="open" || demoParam==="wa") hash = "chats-open";
     if(demoParam==="empty" || demoParam==="list") hash = "chats-empty";
     if(demoParam==="multi") hash = "chats-multi";
     if(demoParam==="pipeline") hash = "chats-pipeline";
     if(demoParam==="thread") hash = "chats-thread";
-    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
+    if(demoParam==="connect") hash = "chats-connect";
+    if(demoParam==="colors") hash = "chats-colors";
+    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list|chats-connect|chats-colors|chats-wa)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
     if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
+    loadTint();
     load();
     bind();
+    applyTint();
     if(document.body.classList.contains("is-chats")) applyHash(hash || "chats");
     else { renderBadge(); }
     if(!demo) startLive();

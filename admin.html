@@ -137,6 +137,16 @@
             <button type="button" class="chats-mode" data-mode="pipeline" role="tab" aria-selected="false">Pipeline</button>
           </div>
           <button type="button" id="chats-split" class="chats-toggle" aria-pressed="false">Open beside</button>
+          <div class="chats-colors">
+            <button type="button" id="chats-colors-btn" class="chats-toggle" aria-expanded="false" aria-controls="chats-colors-menu">Colors</button>
+            <div id="chats-colors-menu" class="chats-colors-menu" hidden>
+              <p>WhatsApp row color</p>
+              <label><input type="radio" name="wa-tint" value="green" checked> Light green</label>
+              <label><input type="radio" name="wa-tint" value="blue"> Light gray-blue</label>
+              <p class="note">Saved on this device only.</p>
+            </div>
+          </div>
+          <a class="chats-connect-link" href="admin.html#chats-connect">Connect WhatsApp Business</a>
           <span class="ex">Example data</span>
         </div>
       </div>
@@ -151,6 +161,21 @@
         <select id="chats-code"></select>
       </div>
       <div id="chats-board" class="chats-board hidden"></div>
+      <div id="chats-connect" class="chats-connect hidden">
+        <div class="chats-connect-card">
+          <h2>Connect WhatsApp Business</h2>
+          <p>Website and WhatsApp chats share this inbox. WhatsApp chats are pulled in through the official WhatsApp Business Platform API. This preview does not connect to a live account, and nothing is sent.</p>
+          <p><span class="ex">Example data</span></p>
+          <ol>
+            <li>Connect your business account.</li>
+            <li>Verify your phone number.</li>
+            <li>Sync chats into this inbox.</li>
+          </ol>
+          <p class="chats-connect-status">Status: <strong>Not connected (preview)</strong></p>
+          <button type="button" class="btn" id="chats-connect-btn">Connect</button>
+          <p class="toast" id="chats-connect-note" hidden></p>
+        </div>
+      </div>
       <div id="chats-inbox" class="chats-inbox">
         <div class="chats-left">
           <label class="chats-search"><span class="visually-hidden">Search chats</span>
@@ -160,6 +185,15 @@
             <button type="button" data-tab="all" class="is-on" role="tab" aria-selected="true">All</button>
             <button type="button" data-tab="unread" role="tab" aria-selected="false">Unread <span id="chats-unread-n" class="chats-tab-n">0</span></button>
             <button type="button" data-tab="mine" role="tab" aria-selected="false">Mine</button>
+          </div>
+          <div class="chats-chfilters" role="tablist" aria-label="Channel">
+            <button type="button" data-channel="all" class="is-on" role="tab" aria-selected="true">All channels</button>
+            <button type="button" data-channel="website" role="tab" aria-selected="false">Website</button>
+            <button type="button" data-channel="whatsapp" role="tab" aria-selected="false">WhatsApp</button>
+          </div>
+          <div class="chats-legend" aria-label="Channel colors">
+            <span><i class="sw-wa"></i> WhatsApp</span>
+            <span><i class="sw-web"></i> Website</span>
           </div>
           <div id="chats-list" class="chats-list" role="list"></div>
         </div>
@@ -436,7 +470,7 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats"};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats"};
   var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");

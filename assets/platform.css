@@ -259,3 +259,46 @@ body.is-chats .main{padding:16px 16px 16px;display:flex;flex-direction:column;he
   body.chats-thread .side{display:none}
 }
 
+
+/* Channel tints, chips, connect screen. Preview mockup only. */
+.chats-connect-link{font-size:13px;border-bottom:1px solid currentColor;padding-bottom:1px;white-space:nowrap}
+.chats-colors{position:relative}
+.chats-colors-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);padding:12px 14px;min-width:220px;box-shadow:0 8px 24px rgba(16,17,18,.08)}
+.chats-colors-menu p{font-size:13px;margin:0 0 8px;font-weight:500}
+.chats-colors-menu label{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 8px;cursor:pointer}
+.chats-colors-menu .note{font-weight:400;color:var(--mut);margin:4px 0 0}
+.chats-chfilters{display:flex;gap:0;margin:0 12px 8px;border:1px solid var(--line)}
+.chats-chfilters button{flex:1;height:30px;border:0;background:#fff;font-size:12px;cursor:pointer;color:var(--ink)}
+.chats-chfilters button + button{border-left:1px solid var(--line)}
+.chats-chfilters button.is-on{background:var(--ink);color:#fff}
+.chats-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:11px;color:var(--mut);padding:0 12px 8px}
+.chats-legend i{display:inline-block;width:10px;height:10px;border:1px solid var(--line);margin-right:5px;vertical-align:middle}
+.chats-legend .sw-web{background:#fff}
+body.wa-tint-green .chats-legend .sw-wa, .chats-legend .sw-wa{background:#f4faf5;border-color:#cfe6d4}
+body.wa-tint-blue .chats-legend .sw-wa{background:#f3f6fa;border-color:#d3dce6}
+.ch-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:1px 6px;border:1px solid var(--line);background:#fff;color:#3a3c3f;letter-spacing:.01em;vertical-align:middle;line-height:1.4}
+.ch-chip svg{flex:none;display:block}
+.ch-chip-wa{border-color:#cfe6d4;background:#eef8f1;color:#1f6b3a}
+body.wa-tint-blue .ch-chip-wa{border-color:#d3dce6;background:#eef2f7;color:#3a4a5c}
+.ch-chip-web{border-color:var(--line);background:#fff;color:#3a3c3f}
+.chats-row.is-wa{background:#f4faf5}
+.chats-row.is-wa:hover{background:#eaf6ed}
+.chats-row.is-wa.is-open{background:#e7f5eb;box-shadow:inset 3px 0 0 var(--blue)}
+body.wa-tint-blue .chats-row.is-wa{background:#f3f6fa}
+body.wa-tint-blue .chats-row.is-wa:hover{background:#eaeef4}
+body.wa-tint-blue .chats-row.is-wa.is-open{background:#e6ecf3;box-shadow:inset 3px 0 0 var(--blue)}
+.chat-pane.is-wa .chat-thread{background:#f7fbf8}
+body.wa-tint-blue .chat-pane.is-wa .chat-thread{background:#f6f8fb}
+.chat-pane-head .id p{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chats-card .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chats-connect{flex:1;min-height:0;overflow:auto}
+.chats-connect-card{background:#fff;border:1px solid var(--line);padding:28px 28px 32px;max-width:640px}
+.chats-connect-card h2{font-weight:400;font-size:26px;letter-spacing:-.03em;margin:0 0 12px}
+.chats-connect-card p{margin:0 0 12px;color:#3a3c3f;max-width:40em}
+.chats-connect-card ol{margin:0 0 18px;padding-left:20px}
+.chats-connect-card li{margin:0 0 6px}
+.chats-connect-status{margin:0 0 16px}
+@media (max-width:960px){
+  .chats-connect-link{width:auto}
+  .chats-colors-menu{right:auto;left:0}
+}
