@@ -688,7 +688,7 @@
     }).join("");
     var quick = QUICK.map(function(q){
       return '<button type="button" data-quick="'+q.id+'">'+esc(q.label)+'</button>';
-    }).join("");
+    }).join("") + '<button type="button" class="is-replies" data-replies="'+esc(id)+'">Saved replies</button>';
     var canLink = c.stage==="new" || c.stage==="quoting";
     var canTrack = c.stage==="paid";
     var hist = c.history.map(function(h){
@@ -1217,6 +1217,14 @@
       detailsOn = false;
       var qv = byId("c2");
       if(qv) qv.unread = 0;
+    } else if(hash==="chats-replies"){
+      mode = "inbox";
+      openIds = ["c3"];
+      focusId = "c3";
+      mobileThread = true;
+      detailsOn = false;
+      var src = byId("c3");
+      if(src) src.unread = 0;
     } else if(hash==="reminders-chat"){
       mode = "inbox";
       openIds = ["c8"];
@@ -1271,6 +1279,7 @@
     if(demoParam==="colors") hash = "chats-colors";
     if(demoParam==="track") hash = "chats-track";
     if(demoParam==="reminder-chat" || demoParam==="reminders-chat") hash = "reminders-chat";
+    if(demoParam==="replies-picker" || demoParam==="replies-chat") hash = "chats-replies";
     if(demoParam==="quote") hash = "chats-quote";
     if(demoParam==="quoted" || demoParam==="quote-card" || demoParam==="quote-web") hash = "chats-quoted";
     if(demoParam==="quote-wa") hash = "chats-quote-wa";
