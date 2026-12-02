@@ -31,6 +31,7 @@
     <a href="#overview" data-nav="overview" class="is-on">Overview</a>
     <a href="#link" data-nav="link">Share link</a>
     <a href="#earnings" data-nav="earnings">Earnings</a>
+    <a href="#toolkit" data-nav="toolkit">Toolkit</a>
     <a href="#payouts" data-nav="payouts">Payouts</a>
   </nav>
   <main class="main">
@@ -98,32 +99,8 @@
       </div>
     </section>
 
-    <section id="promo" class="card">
-      <h2>Promo kit</h2>
-      <p class="lead">Approved captions you can share. Keep the research-use reminder. Do not add health, treatment or dosage claims.</p>
-      <div class="promo">
-        <h3>Caption 1</h3>
-        <pre>I refer research peptides through Apex Aminos. Join by request with my code APX-JOHN:
-
-https://rexregum17.github.io/apex-aminos-preview/signin.html?ref=APX-JOHN
-
-For research use only. Not for human consumption.</pre>
-        <button class="btn ghost sm" type="button" data-copy>Copy caption</button>
-      </div>
-      <div class="promo">
-        <h3>Caption 2</h3>
-        <pre>Need a research quote? Start on the Apex Aminos site and use code APX-JOHN so your request is linked to me. Quotes, payment, shipping and support are handled by the supplier.
-
-For research use only. Not for human consumption.</pre>
-        <button class="btn ghost sm" type="button" data-copy>Copy caption</button>
-      </div>
-      <div class="promo">
-        <h3>Caption 3</h3>
-        <pre>Published lab reports, U.S. warehouse shipping with tracking, and join by request. Use my distributor code APX-JOHN when you create your account.
-
-For research use only. Not for human consumption.</pre>
-        <button class="btn ghost sm" type="button" data-copy>Copy caption</button>
-      </div>
+    <section id="toolkit">
+      <div id="toolkit-dist"></div>
     </section>
 
     <section id="earnings" class="card">
@@ -182,7 +159,7 @@ For research use only. Not for human consumption.</pre>
 </div>
 <script>
 (function(){
-  var aliases = {share:"link", orders:"earnings", promo:"link", notes:"payouts"};
+  var aliases = {share:"link", orders:"earnings", promo:"toolkit", notes:"payouts"};
   function currentHash(){
     var h = (location.hash||"").replace(/^#/, "");
     var demoParam = new URLSearchParams(location.search).get("demo");
@@ -190,6 +167,7 @@ For research use only. Not for human consumption.</pre>
     if(demoParam==="earnings") h = "earnings";
     if(demoParam==="payouts") h = "payouts";
     if(demoParam==="overview") h = "overview";
+    if(demoParam==="toolkit" || demoParam==="promo") h = "toolkit";
     return aliases[h] || h || "overview";
   }
   function applyHash(){
@@ -234,5 +212,6 @@ For research use only. Not for human consumption.</pre>
   if(location.hash || new URLSearchParams(location.search).get("demo")) applyHash();
 })();
 </script>
+<script src="assets/admin-toolkit.js"></script>
 </body>
 </html>
