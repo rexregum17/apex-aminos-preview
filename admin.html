@@ -68,6 +68,7 @@
     <button type="button" class="navbtn" data-view="compliance">Compliance</button>
     <button type="button" class="navbtn" data-view="brands">Brands</button>
     <button type="button" class="navbtn" data-view="team">Team</button>
+    <button type="button" class="navbtn" data-view="activity">Activity</button>
   </nav>
   <main class="main">
 
@@ -372,6 +373,10 @@
       <div id="lots-root"></div>
     </section>
 
+    <section id="view-activity" class="hidden">
+      <div id="activity-root"></div>
+    </section>
+
 
     <section id="view-brands" class="hidden">
       <div id="brands-list"></div>
@@ -633,6 +638,7 @@
     document.body.classList.toggle("is-analytics", name === "analytics");
     document.body.classList.toggle("is-lots", name === "lots");
     document.body.classList.toggle("is-payouts", name === "payouts");
+    document.body.classList.toggle("is-activity", name === "activity");
     if(name !== "warehouse") document.body.classList.remove("wh-side-open");
     if(name !== "chats") document.body.classList.remove("quote-drawer-open");
     var outHash = hashName || name;
@@ -651,7 +657,7 @@
   renderPayouts();
 
   var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview", "compliance-warn":"chats", "team-sales":"chats", "team-warehouse":"warehouse", "team-viewer":"team", "analytics-90":"analytics", "analytics-week":"analytics", "analytics-month":"analytics", "lots-recall":"lots", "payouts-statement":"payouts"};
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1,team:1,analytics:1,lots:1};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1,team:1,analytics:1,lots:1,activity:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
@@ -723,5 +729,6 @@
 <script src="assets/admin-analytics.js"></script>
 <script src="assets/admin-lots.js"></script>
 <script src="assets/admin-payouts.js"></script>
+<script src="assets/admin-activity.js"></script>
 </body>
 </html>

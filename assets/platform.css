@@ -759,3 +759,19 @@ body.is-payouts .top-inner{max-width:1600px}
 @media (max-width:960px){
   body.is-payouts .shell{grid-template-columns:1fr}
 }
+
+body.is-activity .shell{max-width:1600px;grid-template-columns:200px 1fr}
+body.is-activity .top-inner{max-width:1600px}
+@media (max-width:960px){
+  body.is-activity .shell{grid-template-columns:1fr}
+}
+
+@media (max-width:720px){
+  .top-inner{gap:8px;padding:0 10px}
+  .top .right{flex-wrap:nowrap;gap:6px;align-items:center}
+  .top .right > .ex,
+  .top .right > a.link{display:none}
+  .brand-switch select{max-width:108px;font-size:11px;padding:0 4px}
+  .role-switch select{max-width:88px;font-size:11px}
+  .note-bell{flex:none}
+}
