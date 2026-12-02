@@ -29,6 +29,10 @@
         </select>
       </label>
       <span class="brand-switch-note" id="brand-switch-note" hidden></span>
+      <button type="button" class="note-bell" id="note-bell" data-note-bell aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M9 1.6A3.4 3.4 0 0 0 5.6 5v1.7c0 .8-.3 1.6-.8 2.2L3.7 10.3c-.5.6-.2 1.5.6 1.5h9.4c.8 0 1.1-.9.6-1.5l-1.1-1.4c-.5-.6-.8-1.4-.8-2.2V5A3.4 3.4 0 0 0 9 1.6zm-1.6 12.2c0 .9.7 1.6 1.6 1.6s1.6-.7 1.6-1.6z"/></svg>
+        <span class="note-bell-n" id="note-bell-n" hidden></span>
+      </button>
       <span class="ex">Example data</span>
       <a class="link" href="pitch.html">Pitch page</a>
     </div>
@@ -385,6 +389,10 @@
       <div id="customers-root"></div>
     </section>
 
+    <section id="view-notifications" class="hidden">
+      <div id="notifications-root"></div>
+    </section>
+
     <div id="admin-lab" class="wh-lab hidden" role="dialog" aria-label="Placeholder lab report"></div>
 
   </main>
@@ -620,8 +628,8 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats"};
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview"};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
@@ -687,5 +695,6 @@
 <script src="assets/admin-toolkit.js"></script>
 <script src="assets/admin-replies.js"></script>
 <script src="assets/admin-customers.js"></script>
+<script src="assets/admin-notifications.js"></script>
 </body>
 </html>
