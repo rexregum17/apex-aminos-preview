@@ -328,18 +328,7 @@
     </section>
 
     <section id="view-payouts" class="hidden">
-      <h1>Payout queue</h1>
-      <p class="lead">Scheduled payouts to distributors. Mark paid when you have sent the transfer. <span class="ex">Example data</span></p>
-      <div class="row-actions" style="margin-bottom:14px">
-        <button class="btn ghost" type="button" id="export-csv">Export CSV</button>
-      </div>
-      <div class="card" style="overflow-x:auto">
-        <table>
-          <thead><tr><th>Distributor</th><th>Code</th><th>Period</th><th>Amount</th><th>Status</th><th></th></tr></thead>
-          <tbody id="payout-body"></tbody>
-        </table>
-      </div>
-      <p class="toast" id="payout-note" hidden></p>
+      <div id="payouts-root"></div>
     </section>
 
     <section id="view-automations" class="hidden">
@@ -533,7 +522,9 @@
   }
 
   function renderPayouts(){
+    if(window.apexPayouts && window.apexPayouts.render){ window.apexPayouts.render(); return; }
     var body = document.getElementById("payout-body");
+    if(!body) return;
     body.innerHTML = "";
     state.payouts.forEach(function(p){
       var tr = document.createElement("tr");
@@ -591,7 +582,8 @@
 
   document.getElementById("order-filter").addEventListener("change", renderOrders);
 
-  document.getElementById("export-csv").addEventListener("click", function(){
+  var exportCsv = document.getElementById("export-csv");
+  if(exportCsv) exportCsv.addEventListener("click", function(){
     if(window.apexTeam && window.apexTeam.role()==="viewer") return;
     var lines = ["name,code,period,amount,status"];
     state.payouts.forEach(function(p){
@@ -640,6 +632,7 @@
     document.body.classList.toggle("is-team", name === "team");
     document.body.classList.toggle("is-analytics", name === "analytics");
     document.body.classList.toggle("is-lots", name === "lots");
+    document.body.classList.toggle("is-payouts", name === "payouts");
     if(name !== "warehouse") document.body.classList.remove("wh-side-open");
     if(name !== "chats") document.body.classList.remove("quote-drawer-open");
     var outHash = hashName || name;
@@ -657,7 +650,7 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview", "compliance-warn":"chats", "team-sales":"chats", "team-warehouse":"warehouse", "team-viewer":"team", "analytics-90":"analytics", "analytics-week":"analytics", "analytics-month":"analytics", "lots-recall":"lots"};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview", "compliance-warn":"chats", "team-sales":"chats", "team-warehouse":"warehouse", "team-viewer":"team", "analytics-90":"analytics", "analytics-week":"analytics", "analytics-month":"analytics", "lots-recall":"lots", "payouts-statement":"payouts"};
   var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1,team:1,analytics:1,lots:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
@@ -729,5 +722,6 @@
 <script src="assets/admin-team.js"></script>
 <script src="assets/admin-analytics.js"></script>
 <script src="assets/admin-lots.js"></script>
+<script src="assets/admin-payouts.js"></script>
 </body>
 </html>
