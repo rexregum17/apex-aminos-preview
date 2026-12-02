@@ -355,13 +355,7 @@
     </section>
 
     <section id="view-compliance" class="hidden">
-      <h1>Compliance flags</h1>
-      <p class="lead">This distributor affiliate program is built for research-use language only. Flags here are examples of what the admin can review.</p>
-      <div class="flag">Promo kit captions include the research-use reminder and do not make health, treatment or dosage claims. <span class="ex">Example</span></div>
-      <div class="flag">One draft caption was held for review because it was missing the research-use reminder. It was not published. <span class="ex">Example data</span></div>
-      <div class="flag">Public customer pages do not show prices. Amounts in this admin are marked as example data. <span class="ex">Example</span></div>
-      <div class="flag">Single-tier only. Distributors earn only on their own customers' orders. There is no downline, no recruiting commissions, and no payouts on other distributors. It is not an MLM. <span class="ex">Example</span></div>
-      <p class="legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This admin is a design mockup.</p>
+      <div id="compliance-root"></div>
     </section>
 
 
@@ -611,6 +605,7 @@
     document.body.classList.toggle("is-toolkit", name === "toolkit");
     document.body.classList.toggle("is-replies", name === "replies");
     document.body.classList.toggle("is-customers", name === "customers");
+    document.body.classList.toggle("is-compliance", name === "compliance");
     if(name !== "warehouse") document.body.classList.remove("wh-side-open");
     if(name !== "chats") document.body.classList.remove("quote-drawer-open");
     var outHash = hashName || name;
@@ -628,7 +623,7 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview"};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview", "compliance-warn":"chats"};
   var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
@@ -696,5 +691,6 @@
 <script src="assets/admin-replies.js"></script>
 <script src="assets/admin-customers.js"></script>
 <script src="assets/admin-notifications.js"></script>
+<script src="assets/admin-compliance.js"></script>
 </body>
 </html>

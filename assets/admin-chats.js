@@ -911,13 +911,24 @@
     if(window.apexQuotes && window.apexQuotes.onStageChange) window.apexQuotes.onStageChange(chat, stage);
     render();
   }
-  function sendReply(chat, text){
-    text = (text||"").trim();
-    if(!chat || !text) return;
+  function deliverReply(chat, text){
     chat.messages.push({who:"supplier", text:text, at:isoNow(), by:"Alex"});
     chat.unread = 0;
     persist();
     render();
+  }
+  function sendReply(chat, text){
+    text = (text||"").trim();
+    if(!chat || !text) return;
+    if(window.apexCompliance && window.apexCompliance.confirmSend){
+      window.apexCompliance.confirmSend(text, {label:"Chat reply to "+(chat.firstName||"the customer"), kind:"chat", chatId:chat.id}, function(next){
+        var out = (next||"").trim();
+        if(!out) return;
+        deliverReply(chat, out);
+      });
+      return;
+    }
+    deliverReply(chat, text);
   }
   function sendPayment(chat){
     if(chat.stage!=="new" && chat.stage!=="quoting") return;
@@ -1309,6 +1320,14 @@
       detailsOn = false;
       var qv = byId("c2");
       if(qv) qv.unread = 0;
+    } else if(hash==="compliance-warn"){
+      mode = "inbox";
+      openIds = ["c1"];
+      focusId = "c1";
+      mobileThread = true;
+      detailsOn = false;
+      var cwarn = byId("c1");
+      if(cwarn) cwarn.unread = 0;
     } else if(hash==="chats-replies"){
       mode = "inbox";
       openIds = ["c3"];
@@ -1372,6 +1391,7 @@
     if(demoParam==="track") hash = "chats-track";
     if(demoParam==="reminder-chat" || demoParam==="reminders-chat") hash = "reminders-chat";
     if(demoParam==="replies-picker" || demoParam==="replies-chat") hash = "chats-replies";
+    if(demoParam==="compliance-warn" || demoParam==="compliance-flag") hash = "compliance-warn";
     if(demoParam==="quote") hash = "chats-quote";
     if(demoParam==="quoted" || demoParam==="quote-card" || demoParam==="quote-web") hash = "chats-quoted";
     if(demoParam==="quote-wa") hash = "chats-quote-wa";

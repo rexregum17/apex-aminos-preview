@@ -217,8 +217,7 @@
     toast = "";
   }
 
-  function approve(r){
-    if(!r || (r.status!=="draft" && r.status!=="queued")) return;
+  function deliverApprove(r){
     if(r.kind==="quote") ensureQuote(r);
     r.status = "sent";
     r.sentAt = isoNow();
@@ -232,6 +231,19 @@
       }
     }
     toast = "Reminder added to the chat. Preview only. Nothing was sent.";
+  }
+  function approve(r){
+    if(!r || (r.status!=="draft" && r.status!=="queued")) return;
+    var text = introText(r);
+    if(window.apexCompliance && window.apexCompliance.confirmSend){
+      window.apexCompliance.confirmSend(text, {label:"Reorder reminder for "+(r.customer||"the customer"), kind:"reminder", id:r.id}, function(next){
+        if(next && next!==text) r.text = next;
+        deliverApprove(r);
+        renderList();
+      });
+      return;
+    }
+    deliverApprove(r);
   }
   function queue(r){
     if(!r || r.status!=="draft") return;
@@ -302,6 +314,7 @@
     if(e.detail.view==="reminders") applyHash(e.detail.hash || "reminders");
   });
 
+  window.apexReminders = { list: function(){ return reminders.slice(); } };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

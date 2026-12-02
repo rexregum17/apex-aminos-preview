@@ -242,7 +242,15 @@
     var copyCap = e.target.closest("[data-tk-copy]");
     if(copyCap){
       var a = byId(copyCap.getAttribute("data-tk-copy"));
-      if(a) copyText(fillCaption(a.caption), copyCap, "Copy caption + link");
+      if(!a) return;
+      var filled = fillCaption(a.caption);
+      if(window.apexCompliance && window.apexCompliance.confirmSend){
+        window.apexCompliance.confirmSend(filled, {label:"Toolkit caption, "+a.title, kind:"toolkit", id:a.id}, function(next){
+          copyText(next, copyCap, "Copy caption + link");
+        });
+        return;
+      }
+      copyText(filled, copyCap, "Copy caption + link");
       return;
     }
     var neu = e.target.closest("[data-tk-new]");
@@ -298,6 +306,7 @@
     if(e.detail && e.detail.view==="toolkit"){ isAdmin=true; applyHash(); }
   });
 
+  window.apexToolkit = { list: function(){ return assets.slice(); } };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

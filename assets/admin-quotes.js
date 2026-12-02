@@ -1255,6 +1255,7 @@
 
   window.apexQuotes = {
     quoteCardHtml: quoteCardHtml,
+    all: function(){ return quotes.slice(); },
     createReorderQuote: createReorderQuote,
     quoteById: quoteById,
     latestQuote: latestQuote,
