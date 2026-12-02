@@ -11,9 +11,9 @@
   var LABELS = {owner:"Owner", sales:"Sales", warehouse:"Warehouse", viewer:"Viewer"};
   var ALLOW = {
     owner: null,
-    sales: {overview:1,chats:1,reminders:1,replies:1,customers:1,warehouse:1,master:1,orders:1,inbox:1,distributors:1,compliance:1,notifications:1,toolkit:1},
+    sales: {overview:1,chats:1,reminders:1,replies:1,customers:1,warehouse:1,master:1,orders:1,inbox:1,distributors:1,compliance:1,notifications:1,toolkit:1,analytics:1},
     warehouse: {overview:1,chats:1,warehouse:1,customers:1,notifications:1},
-    viewer: {overview:1,chats:1,reminders:1,replies:1,customers:1,warehouse:1,master:1,orders:1,inbox:1,distributors:1,payouts:1,compliance:1,notifications:1,toolkit:1,brands:1,"brands-edit":1,automations:1,team:1}
+    viewer: {overview:1,chats:1,reminders:1,replies:1,customers:1,warehouse:1,master:1,orders:1,inbox:1,distributors:1,payouts:1,compliance:1,notifications:1,toolkit:1,brands:1,"brands-edit":1,automations:1,team:1,analytics:1}
   };
   var ACTIONS = {
     owner: null,

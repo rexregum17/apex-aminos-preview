@@ -737,3 +737,13 @@ body.role-warehouse input[data-edit="base"]{pointer-events:none;opacity:.45}
   .role-switch span{display:none}
   .role-switch select{max-width:110px;font-size:12px}
 }
+
+body.is-analytics .shell{max-width:1600px;grid-template-columns:200px 1fr}
+body.is-analytics .top-inner{max-width:1600px}
+.an-split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.an-row{cursor:pointer}
+.an-row:hover{background:var(--soft)}
+@media (max-width:960px){
+  body.is-analytics .shell{grid-template-columns:1fr}
+  .an-split{grid-template-columns:1fr}
+}
