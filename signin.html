@@ -258,7 +258,8 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
         <svg viewBox="0 0 28 28" fill="none"><path d="M6 15l6 6 11-13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
        </div>
        <h2>Welcome back</h2>
-       <p class="card-lead">You're signed in. This preview does not send or store anything.</p>
+       <p class="card-lead">You're signed in. Continue to your orders. This preview does not send or store a real account.</p>
+       <p><a class="btn btn-solid" id="signin-to-account" href="account.html">Open your orders</a></p>
       </div>
       <p class="card-switch">New here? <button class="link" type="button" data-panel="join">Request access</button></p>
      </div>
@@ -322,8 +323,11 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
         <svg viewBox="0 0 28 28" fill="none"><path d="M6 15l6 6 11-13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
        </div>
        <h2>You're all set</h2>
-       <p class="card-lead">Your request is in.</p>
-       <button class="btn btn-solid" type="button" id="join-continue">Continue</button>
+       <p class="card-lead">Your request is in. You can open your orders in this preview.</p>
+       <p style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn btn-solid" href="account.html">Open your orders</a>
+        <button class="link" type="button" id="join-continue">Continue</button>
+       </p>
       </div>
      </div>
     </section>
@@ -751,9 +755,31 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
     if(signinEntry) signinEntry.hidden = false;
     if(signinWelcome) signinWelcome.hidden = true;
   }
+  function isPinDemo(){
+    var params = new URLSearchParams(location.search);
+    var hash = location.hash || "";
+    var pinParam = params.get("pin") || params.get("otp");
+    return hash === "#passcode" || hash === "#verify" || hash === "#passcode-check" || hash === "#verify-check" || hash === "#passcode-welcome" || hash === "#verify-done" || !!(pinParam && pinParam !== "join");
+  }
+  function saveCustomerSession(data){
+    data = data || {};
+    var email = data.email || (signinEmail && signinEmail.value) || "jordan@example.com";
+    var name = data.name || "Jordan";
+    if(email && email.indexOf("@")!==-1){
+      var left = email.split("@")[0].replace(/[._-]/g, " ");
+      if(!data.name && left) name = left.charAt(0).toUpperCase()+left.slice(1);
+    }
+    try{
+      localStorage.setItem("apexCustomerSession", JSON.stringify({name:name, email:email, at:new Date().toISOString()}));
+    }catch(e){}
+  }
   function showSigninWelcome(){
     if(signinEntry) signinEntry.hidden = true;
     if(signinWelcome) signinWelcome.hidden = false;
+    saveCustomerSession({email: signinEmail && signinEmail.value, name:"Jordan"});
+    if(!isPinDemo()){
+      laterPin(900, function(){ location.href = "account.html#orders"; });
+    }
   }
   function trySignIn(){
     if(!signinPin || signinPin.value().length < 4) return false;
@@ -795,6 +821,9 @@ footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
       panelJoin.classList.add("is-done");
     }
     if(joinDone) joinDone.hidden = false;
+    var jn = document.getElementById("join-name");
+    var je = document.getElementById("join-email");
+    saveCustomerSession({name: jn && jn.value, email: je && je.value});
     if(joinContinue) joinContinue.focus();
   }
   if(joinForm){

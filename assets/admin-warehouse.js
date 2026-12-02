@@ -253,6 +253,53 @@
           {stage:"picking", at:"2026-11-30T16:00:00-05:00", by:"Ken"},
           {stage:"problem", at:"2026-12-01T08:20:00-05:00", by:"Ken"}
         ]
+      }),
+      makeOrder({
+        id:"w9", chatId:"c3", order:"APX-1028", firstName:"Jordan", channel:"website",
+        code:"APX-JOHN", distributor:"John", product:"BPC-157, 5 mg, 1 × 10 vials",
+        lot:"LOT-BPC-2517", assignee:"morgan", stage:"delivered",
+        createdAt:"2026-11-20T10:12:00-05:00", stageAt:"2026-11-28T16:10:00-05:00",
+        checks:{payment:true, reserved:true, picked:true, packed:true, label:true, tracking:true},
+        photo:true, tracking:"9400 1000 0000 0000 0000 22", carrier:"USPS", trackLinked:true,
+        history:[
+          {stage:"new", at:"2026-11-20T10:12:00-05:00", by:"Alex"},
+          {stage:"reserved", at:"2026-11-20T11:00:00-05:00", by:"Morgan"},
+          {stage:"picking", at:"2026-11-21T09:00:00-05:00", by:"Morgan"},
+          {stage:"packed", at:"2026-11-21T11:20:00-05:00", by:"Morgan"},
+          {stage:"label", at:"2026-11-21T11:40:00-05:00", by:"Morgan"},
+          {stage:"shipped", at:"2026-11-21T13:00:00-05:00", by:"Morgan"},
+          {stage:"delivered", at:"2026-11-28T16:10:00-05:00", by:"Morgan"}
+        ]
+      }),
+      makeOrder({
+        id:"w10", chatId:"c3", order:"APX-1032", firstName:"Jordan", channel:"website",
+        code:"APX-JOHN", distributor:"John", product:"Retatrutide, 10 mg, 1 × 10 vials",
+        lot:"LOT-RET-2501", assignee:"riley", stage:"shipped",
+        createdAt:"2026-11-26T14:20:00-05:00", stageAt:"2026-12-01T09:20:00-05:00",
+        checks:{payment:true, reserved:true, picked:true, packed:true, label:true, tracking:true},
+        photo:true, tracking:"9400 1000 0000 0000 0000 33", carrier:"USPS", trackLinked:true,
+        history:[
+          {stage:"new", at:"2026-11-26T14:20:00-05:00", by:"Alex"},
+          {stage:"reserved", at:"2026-11-26T15:10:00-05:00", by:"Riley"},
+          {stage:"picking", at:"2026-11-30T09:30:00-05:00", by:"Riley"},
+          {stage:"packed", at:"2026-11-30T11:15:00-05:00", by:"Riley"},
+          {stage:"label", at:"2026-11-30T11:40:00-05:00", by:"Riley"},
+          {stage:"shipped", at:"2026-12-01T09:20:00-05:00", by:"Riley"}
+        ]
+      }),
+      makeOrder({
+        id:"w11", chatId:"c3", order:"APX-1041", firstName:"Jordan", channel:"website",
+        code:"APX-JOHN", distributor:"John", product:"NAD+, 500 mg, 1 × 10 vials",
+        lot:"LOT-NAD-2540", assignee:"ken", stage:"packed",
+        createdAt:"2026-11-30T16:40:00-05:00", stageAt:"2026-12-01T12:40:00-05:00",
+        checks:{payment:true, reserved:true, picked:true, packed:true, label:false, tracking:false},
+        photo:true,
+        history:[
+          {stage:"new", at:"2026-11-30T16:40:00-05:00", by:"Alex"},
+          {stage:"reserved", at:"2026-11-30T17:05:00-05:00", by:"Ken"},
+          {stage:"picking", at:"2026-12-01T11:50:00-05:00", by:"Ken"},
+          {stage:"packed", at:"2026-12-01T12:40:00-05:00", by:"Ken"}
+        ]
       })
     ];
   }
