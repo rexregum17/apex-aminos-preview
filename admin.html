@@ -30,6 +30,7 @@
     <button type="button" class="navbtn is-on" data-view="overview">Overview</button>
     <button type="button" class="navbtn" data-view="chats">Chats <span id="chats-nav-badge" class="chats-nav-badge" hidden></span></button>
     <button type="button" class="navbtn" data-view="warehouse">Warehouse</button>
+    <button type="button" class="navbtn" data-view="master">Master list</button>
     <button type="button" class="navbtn" data-view="distributors">Distributors</button>
     <button type="button" class="navbtn" data-view="orders">Orders</button>
     <button type="button" class="navbtn" data-view="inbox">Quote inbox</button>
@@ -51,6 +52,65 @@
       <div class="card">
         <h2>How money moves</h2>
         <p class="muted">The customer pays the supplier. The supplier ships and supports the order. The distributor is paid the markup on a schedule. Distributors never collect payment and never handle customer service. This is a single-tier distributor affiliate program. Distributors earn only on their own customers' orders. There is no downline and no recruiting commission. It is not an MLM.</p>
+      </div>
+    </section>
+
+
+    <section id="view-master" class="hidden">
+      <div class="wh-head">
+        <div>
+          <h1>Master list</h1>
+          <p class="lead">Every product variant in one table. Stock on hand is live from the warehouse. Amounts here are example data for this internal admin only. Public customer pages do not show prices. Nothing is sent or charged in this preview.</p>
+        </div>
+        <div class="wh-head-right"><span class="ex">Example data</span></div>
+      </div>
+      <div class="wh-tools master-tools">
+        <label class="chats-search"><span class="visually-hidden">Search products</span>
+          <input id="master-search" type="search" placeholder="Search name, strength, SKU or lot">
+        </label>
+        <label class="visually-hidden" for="master-status">Status</label>
+        <select id="master-status">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="paused">Paused</option>
+          <option value="low">Low stock</option>
+        </select>
+        <label for="master-viewcode">View as</label>
+        <select id="master-viewcode"></select>
+        <span id="master-count" class="muted"></span>
+      </div>
+      <div class="card master-wrap">
+        <table class="master-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Strength</th>
+              <th>Pack size</th>
+              <th>SKU</th>
+              <th>Supplier cost <span class="ex">Example data</span></th>
+              <th>Base price <span class="ex">Example data</span></th>
+              <th>Markup</th>
+              <th>Distributor price <span class="ex">Example data</span></th>
+              <th>Stock on hand</th>
+              <th>Lot numbers</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="master-table"></tbody>
+        </table>
+      </div>
+      <p class="toast" id="master-toast" hidden></p>
+      <div class="card" style="margin-top:16px">
+        <h2>Add product</h2>
+        <p class="muted" style="margin-bottom:12px">Adds a variant in this preview only. Saved on this device.</p>
+        <form id="master-add" class="master-add">
+          <div class="field"><label for="m-prod-name">Product</label><input id="m-prod-name" required></div>
+          <div class="field"><label for="m-prod-str">Strength</label><input id="m-prod-str" placeholder="10 mg" required></div>
+          <div class="field"><label for="m-prod-pack">Pack size</label><input id="m-prod-pack" value="10 vials"></div>
+          <div class="field"><label for="m-prod-cost">Supplier cost</label><input id="m-prod-cost" inputmode="decimal"></div>
+          <div class="field"><label for="m-prod-base">Base price</label><input id="m-prod-base" inputmode="decimal" required></div>
+          <button class="btn" type="submit">Add to this preview</button>
+        </form>
       </div>
     </section>
 
@@ -121,7 +181,7 @@
 
     <section id="view-inbox" class="hidden">
       <h1>Quote inbox</h1>
-      <p class="lead">Incoming quote requests, with an auto-calculated price of base plus the distributor markup. Public customer pages never show these amounts. <span class="ex">Example data</span></p>
+      <p class="lead">Every quote from the chat builder, with status, customer, channel, distributor code, total and age. Open a row to jump to that chat. Public customer pages never show these amounts. <span class="ex">Example data</span></p>
       <div id="inbox-list"></div>
     </section>
 
@@ -199,6 +259,7 @@
           <div id="chats-list" class="chats-list" role="list"></div>
         </div>
         <div id="chats-panes" class="chats-panes"></div>
+        <div id="quote-drawer" class="quote-drawer hidden"></div>
       </div>
     </section>
 
@@ -279,6 +340,8 @@
       <p class="legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This admin is a design mockup.</p>
     </section>
 
+    <div id="admin-lab" class="wh-lab hidden" role="dialog" aria-label="Placeholder lab report"></div>
+
   </main>
 </div>
 <script>
@@ -313,11 +376,12 @@
     var saved = JSON.parse(localStorage.getItem(storeKey) || "null");
     if(saved && saved.distributors) state.distributors = saved.distributors;
     if(saved && saved.payouts) state.payouts = saved.payouts;
+    if(saved && saved.orders) state.orders = saved.orders;
     if(saved && saved.autos) state.autos = saved.autos;
   }catch(e){}
 
   function persist(){
-    try{ localStorage.setItem(storeKey, JSON.stringify({distributors: state.distributors, payouts: state.payouts, autos: state.autos})); }catch(e){}
+    try{ localStorage.setItem(storeKey, JSON.stringify({distributors: state.distributors, payouts: state.payouts, orders: state.orders, autos: state.autos})); }catch(e){}
   }
 
   function pill(status){
@@ -367,6 +431,10 @@
     {id:"APX-1053", who:"No distributor code", details:"Tirzepatide, 20 mg, 10 kits", base:"$140.00", mark:"None", total:"$140.00"}
   ];
   function renderInbox(){
+    if(window.apexQuotes && window.apexQuotes.renderInbox){
+      window.apexQuotes.renderInbox();
+      return;
+    }
     var root = document.getElementById("inbox-list");
     root.innerHTML = "";
     quotes.forEach(function(q){
@@ -484,7 +552,9 @@
     });
     document.body.classList.toggle("is-chats", name === "chats");
     document.body.classList.toggle("is-warehouse", name === "warehouse");
+    document.body.classList.toggle("is-master", name === "master");
     if(name !== "warehouse") document.body.classList.remove("wh-side-open");
+    if(name !== "chats") document.body.classList.remove("quote-drawer-open");
     var outHash = hashName || name;
     if(history.replaceState){
       var page = (location.pathname.split("/").pop() || "admin.html");
@@ -500,8 +570,8 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse"};
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox"};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
@@ -511,10 +581,56 @@
     var v = resolveView(h);
     if(v) showView(v, h);
   });
-  window.apexAdmin = {showView: showView};
+  function recordQuoteOrder(q, chat){
+    if(!q) return;
+    var id = q.order || (chat && chat.order);
+    if(!id) return;
+    var details = (q.lines||[]).map(function(l){
+      return (l.product||"") + (l.strength?", "+l.strength:"") + ", " + l.qty + " × " + (l.pack||"");
+    }).join("; ");
+    var exists = false;
+    state.orders.forEach(function(o){ if(o.id===id) exists=true; });
+    if(!exists){
+      var when = new Date((window.apexChats && window.apexChats.now ? window.apexChats.now() : Date.now()));
+      var date = when.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric", timeZone:"America/New_York"});
+      state.orders.unshift({id:id, code:q.code||"", details:details || (chat && chat.product) || "Quoted items", status:"Paid", date:date});
+    } else {
+      state.orders.forEach(function(o){ if(o.id===id) o.status = o.status==="Shipped"?o.status:"Paid"; });
+    }
+    var earned = Number(q.earnings || q.markupAmount || 0);
+    if(q.code && earned){
+      state.distributors.forEach(function(d){
+        if(d.code===q.code){
+          d.owed = Number(d.owed||0) + earned;
+          d.orders = Number(d.orders||0) + 1;
+        }
+      });
+      var period = "Dec 1 to Dec 31, 2026";
+      var payout = null;
+      state.payouts.forEach(function(p){ if(p.code===q.code && p.period===period && p.status==="Due") payout=p; });
+      var dist = null;
+      state.distributors.forEach(function(d){ if(d.code===q.code) dist=d; });
+      if(payout){
+        var amt = Number(String(payout.amount).replace(/[^0-9.]/g,"")) + earned;
+        payout.amount = "$"+amt.toFixed(2);
+      } else if(dist){
+        state.payouts.unshift({id:"p-q-"+id, name:dist.name, code:q.code, period:period, amount:"$"+earned.toFixed(2), status:"Due"});
+      }
+    }
+    persist();
+    renderDist();
+    renderOrders();
+    renderPayouts();
+  }
+  window.apexAdmin = {
+    showView: showView,
+    getDistributors: function(){ return state.distributors; },
+    recordQuoteOrder: recordQuoteOrder
+  };
 })();
 </script>
 <script src="assets/admin-chats.js"></script>
 <script src="assets/admin-warehouse.js"></script>
+<script src="assets/admin-quotes.js"></script>
 </body>
 </html>

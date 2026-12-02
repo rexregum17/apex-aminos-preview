@@ -443,7 +443,7 @@
       '<div class="wh-card-top"><strong>'+esc(o.order)+'</strong><span class="when">'+esc(relTime(o.stageAt))+'</span></div>'+
       '<div class="who">'+esc(o.firstName)+'</div>'+
       '<div class="tags">'+channelChip(o.channel)+'<span class="code">'+esc(o.code)+'</span></div>'+
-      '<div class="prod">'+esc(o.item)+' · '+esc(String(o.qty))+' '+esc(o.unit)+'</div>'+
+      '<div class="prod">'+esc(o.items && o.items.length ? o.items.map(function(l){ return (l.product||o.item||"")+(l.strength?", "+l.strength:"")+", "+l.qty+" × "+(l.pack||o.unit||""); }).join("; ") : (o.item+' · '+String(o.qty)+' '+o.unit))+'</div>'+
       '<div class="lot">'+lot+'</div>'+
       '<div class="meta">'+esc(teamName(o.assignee))+' · '+esc(relTime(o.stageAt))+' in stage</div>'+
       flagChip(o)+
@@ -984,11 +984,100 @@
     if(document.body.classList.contains("is-warehouse")) applyHash(hash || "warehouse");
   }
 
+  function getStock(ref){
+    if(!ref) return null;
+    var key = String(ref.id || ref || "").toLowerCase();
+    var name = String(ref.name || ref || "").toLowerCase();
+    for(var i=0;i<inventory.length;i++){
+      var it = inventory[i];
+      if(it.id===ref || it.id===ref.id) return it;
+      if(it.id.toLowerCase()===key) return it;
+      if(it.name.toLowerCase()===name) return it;
+    }
+    return null;
+  }
+  function ensureInventory(items){
+    (items||[]).forEach(function(it){
+      if(!it || !it.id) return;
+      if(getStock(it.id)) return;
+      inventory.push({id:it.id, name:it.name || (it.product+", "+it.strength), onHand: typeof it.onHand==="number" ? it.onHand : 16});
+    });
+  }
+  function setOnHand(id, n){
+    var it = getStock(id);
+    if(!it) return;
+    it.onHand = Math.max(0, Number(n)||0);
+    persist();
+    if(document.body.classList.contains("is-warehouse")) render();
+  }
+  function reserveLines(lines){
+    (lines||[]).forEach(function(line){
+      var it = getStock(line.id) || getStock({name: line.name || (line.product+", "+line.strength)});
+      if(!it) return;
+      it.onHand = Math.max(0, it.onHand - (Number(line.qty)||0));
+    });
+    persist();
+    if(document.body.classList.contains("is-warehouse")) render();
+  }
+  function createFromQuote(quote, chat){
+    if(!quote) return null;
+    var chatId = (chat && chat.id) || quote.chatId;
+    var existing = chatId ? byChat(chatId) : null;
+    if(existing) return existing;
+    var chatObj = chats() && chats().get ? chats().get(chatId) : chat;
+    var lines = quote.lines || [];
+    var first = lines[0] || {};
+    var product = lines.map(function(l){
+      return (l.product||l.name||"") + (l.strength?", "+l.strength:"") + ", "+l.qty+" × "+(l.pack||"kit");
+    }).join("; ") || (chatObj && chatObj.product) || "Quote items";
+    var qty = lines.length===1 ? (Number(first.qty)||1) : lines.reduce(function(n,l){ return n+(Number(l.qty)||0); },0);
+    var order = makeOrder({
+      id: nextId(),
+      chatId: chatId,
+      order: quote.order || (chatObj && chatObj.order) || ("APX-"+String(1000+orders.length)),
+      firstName: (chatObj && chatObj.firstName) || quote.customer || "Customer",
+      channel: (chatObj && chats() && chats().channelOf ? chats().channelOf(chatObj) : (chatObj && chatObj.channel)) || "website",
+      code: quote.code || (chatObj && chatObj.code) || "",
+      distributor: quote.distributor || (chatObj && chatObj.distributor) || "",
+      product: product,
+      assignee: "riley",
+      stage: "reserved",
+      createdAt: isoNow(),
+      stageAt: isoNow(),
+      by: "Alex",
+      lot: first.lot || "",
+      checks:{payment:true, reserved:true, picked:false, packed:false, label:false, tracking:false}
+    });
+    order.items = lines.map(function(l){
+      return {id:l.id, product:l.product, strength:l.strength, qty:l.qty, pack:l.pack, sku:l.sku, lot:l.lot||""};
+    });
+    if(lines.length===1 && first.qty){ order.qty = Number(first.qty)||order.qty; order.item = (first.product||"") + (first.strength?", "+first.strength:""); order.unit = first.pack || order.unit; }
+    orders.unshift(order);
+    threadFor(order.id).push({
+      who:"sales",
+      by:"Alex",
+      text:"Quote "+(quote.id||"")+" was accepted and paid. Please reserve stock and fulfill "+order.order+".",
+      at:isoNow()
+    });
+    reserveLines(lines);
+    persist();
+    syncChat(order);
+    render();
+    return order;
+  }
+
   window.apexWarehouse = {
     createFromChat: function(chatId){ return createFromChat(chatId); },
+    createFromQuote: createFromQuote,
     openFromChat: openFromChat,
     openOrder: openOrder,
-    applyHash: applyHash
+    applyHash: applyHash,
+    getInventory: function(){ return inventory; },
+    getStock: getStock,
+    ensureInventory: ensureInventory,
+    setOnHand: setOnHand,
+    reserveLines: reserveLines,
+    lowMark: function(){ return LOW; }
   };
 
   document.addEventListener("apex-view", function(e){

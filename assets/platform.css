@@ -93,9 +93,9 @@ th{font-weight:500;font-size:12px;color:var(--mut);letter-spacing:.02em}
 }
 
 /* Supplier chats in the admin. Preview mockup only. */
-body.is-chats .shell,body.is-warehouse .shell{max-width:1600px;grid-template-columns:200px 1fr}
+body.is-chats .shell,body.is-warehouse .shell,body.is-master .shell{max-width:1600px;grid-template-columns:200px 1fr}
 body.is-chats .main,body.is-warehouse .main{padding:16px 16px 16px;display:flex;flex-direction:column;height:calc(100dvh - 60px);max-height:calc(100dvh - 60px);overflow:hidden}
-body.is-warehouse .top-inner,body.is-chats .top-inner{max-width:1600px}
+body.is-warehouse .top-inner,body.is-chats .top-inner,body.is-master .top-inner{max-width:1600px}
 #view-chats{flex:1;display:flex;flex-direction:column;min-height:0;gap:12px}
 .chats-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .chats-head .lead{margin:0;max-width:44em}
@@ -231,7 +231,7 @@ body.is-warehouse .top-inner,body.is-chats .top-inner{max-width:1600px}
   .chats-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:960px){
-  body.is-chats .shell,body.is-warehouse .shell{grid-template-columns:1fr}
+  body.is-chats .shell,body.is-warehouse .shell,body.is-master .shell{grid-template-columns:1fr}
   .top .role{display:none}
   body.is-chats .main,body.is-warehouse .main{padding:12px 12px 16px}
   .chats-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
@@ -415,4 +415,74 @@ body.is-warehouse #view-warehouse{height:100%}
   body.wh-side-open.is-warehouse .main{height:calc(100dvh - 60px);max-height:calc(100dvh - 60px);overflow:hidden}
   .wh-head .lead{font-size:13px}
   .wh-two{grid-template-columns:1fr}
+}
+
+/* Master list and quote builder. Preview mockup only. Example data. */
+body.is-master .main{padding:16px 16px 40px;min-width:0}
+.master-tools{margin-bottom:12px}
+.master-tools label[for="master-viewcode"]{font-size:13px;color:var(--mut)}
+.master-table{font-size:13px}
+.master-table th{white-space:nowrap}
+.master-table td{vertical-align:middle}
+.master-wrap{max-height:calc(100dvh - 300px);overflow:auto;margin-bottom:16px}
+.master-table input,.master-table select{height:32px;border:1px solid var(--line);padding:0 8px;background:#fff;width:100%;min-width:72px}
+.master-table input[data-edit="sku"]{min-width:118px}
+.master-table input[data-edit="stock"]{min-width:56px;max-width:72px}
+.master-table select[data-edit="status"]{min-width:96px}
+.master-table td.is-low{background:#fbf4e3}
+.master-table .lots a{border-bottom:1px solid currentColor;margin-right:4px}
+.master-add{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.master-add .field{margin:0}
+.chats-inbox{position:relative}
+body.quote-drawer-open #chats-stats,body.quote-drawer-open .chats-head .lead{display:none}
+.chats-inbox.is-quote{grid-template-columns:280px minmax(0,1fr) 400px}
+.quote-drawer{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff;border-left:1px solid var(--line);overflow:hidden}
+.quote-drawer.hidden{display:none !important}
+.q-draw-head{display:flex;align-items:flex-start;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.q-draw-head .id{flex:1;min-width:0}
+.q-draw-head h2{font-size:18px;margin:0 0 2px;font-weight:400;letter-spacing:-.03em}
+.q-draw-head p{font-size:12px;color:var(--mut);margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.q-draw-body{flex:1;overflow:auto;padding:12px 14px;min-height:0}
+.q-draw-body h3{font-size:14px;margin:14px 0 8px}
+.q-alert,.q-warn,.q-mini-warn{font-size:12px;background:#fbf4e3;border:1px solid #ead9a8;color:var(--warn);padding:8px 10px;margin:8px 0}
+.q-mini-warn{margin-top:4px;padding:4px 6px}
+.q-picks{border:1px solid var(--line);max-height:180px;overflow:auto;margin:8px 0 4px;background:#fff}
+.q-pick{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:8px 10px;cursor:pointer}
+.q-pick:last-child{border-bottom:0}
+.q-pick:hover{background:var(--soft)}
+.q-pick .name{display:block;font-size:13px;font-weight:500}
+.q-pick .meta{display:block;font-size:12px;color:var(--mut)}
+.q-line{border:1px solid var(--line);padding:8px 10px;margin:0 0 8px;background:var(--soft)}
+.q-line-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q-line-grid{display:grid;grid-template-columns:70px 1fr auto auto;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.q-line-grid input{height:32px;border:1px solid var(--line);padding:0 8px;width:100%}
+.q-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q-totals{border:1px solid var(--line);background:#fff;padding:10px 12px;margin:10px 0;font-size:14px}
+.q-totals div{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px}
+.q-totals .total{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-weight:500}
+.q-draw-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line);background:#fff}
+.chat-msg.is-quote{background:#fff;border:1px solid var(--line);max-width:360px;padding:0}
+.chat-msg.is-quote .by{padding:8px 10px 0}
+.chat-quote{padding:0 10px 10px}
+.q-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 6px}
+.q-card-valid,.q-card-line{font-size:13px;color:var(--mut);margin:0 0 4px}
+.q-card-line{display:flex;justify-content:space-between;gap:8px;color:var(--ink)}
+.q-card-total{display:flex;justify-content:space-between;gap:8px;font-weight:500;margin:8px 0;padding-top:8px;border-top:1px solid var(--line)}
+.q-inbox-tools{margin-bottom:12px}
+.q-inbox-table tr.q-inbox-row{cursor:pointer}
+.q-inbox-table tr.q-inbox-row:hover{background:var(--soft)}
+@media (max-width:1200px){
+  .chats-inbox.is-quote{grid-template-columns:minmax(0,1fr) 360px}
+  .chats-inbox.is-quote .chats-left{display:none}
+}
+@media (max-width:960px){
+  .master-add{grid-template-columns:1fr 1fr}
+  .chats-inbox.is-quote{grid-template-columns:1fr}
+  .chats-inbox.is-quote .chats-left{display:none}
+  .chats-inbox.is-quote .chats-panes{display:none}
+  .quote-drawer{position:fixed;inset:60px 0 0;z-index:25;border:0;border-top:1px solid var(--line);width:100%;max-width:none}
+  body.quote-drawer-open.chats-thread .side,body.quote-drawer-open .side{display:none}
+  body.quote-drawer-open.is-chats .main{height:calc(100dvh - 60px);max-height:calc(100dvh - 60px);overflow:hidden;padding:0}
+  body.quote-drawer-open #view-chats{height:100%}
+  body.quote-drawer-open .chats-head,body.quote-drawer-open #chats-stats{display:none}
 }

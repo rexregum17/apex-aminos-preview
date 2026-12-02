@@ -106,7 +106,7 @@
         id:"c1", channel:"whatsapp", firstName:"Maya", email:"maya@example.com",
         code:"APX-JOHN", distributor:"John",
         product:"BPC-157, 5 mg, 5 vials", order:"APX-1062",
-        stage:"new", assignee:"alex", unread:2,
+        stage:"new", assignee:"alex", unread:2, quoteId:"q-c1",
         quoteTotal:"$84.00", notes:"Asked about kit count. Waiting on a stock check.",
         tracking:"",
         history:[{stage:"new", at:"2026-12-01T13:58:00-05:00", by:"System"}],
@@ -131,7 +131,7 @@
         id:"c3", channel:"website", firstName:"Jordan", email:"jordan@example.com",
         code:"APX-JOHN", distributor:"John",
         product:"Retatrutide, 10 mg, 10 kits", order:"APX-1058",
-        stage:"quoting", assignee:"alex", unread:0,
+        stage:"quoting", assignee:"alex", unread:0, quoteId:"q-c3",
         quoteTotal:"$138.00", notes:"Stock confirmed. Quote is ready to send as a payment link.",
         tracking:"",
         history:[
@@ -144,7 +144,8 @@
           {who:"customer", text:"Great. I'm using APX-JOHN.", at:"2026-12-01T11:20:00-05:00"},
           {who:"supplier", text:"Checking stock now.", at:"2026-12-01T11:22:00-05:00", by:"Alex"},
           {who:"supplier", text:"We have that size in stock. I'll send the next step in this chat.", at:"2026-12-01T12:40:00-05:00", by:"Alex"},
-          {who:"customer", text:"Sounds good, I'll wait here.", at:"2026-12-01T13:00:00-05:00"}
+          {who:"customer", text:"Sounds good, I'll wait here.", at:"2026-12-01T13:00:00-05:00"},
+          {who:"supplier", kind:"quote", quoteId:"q-c3", text:"Quote APX-1058 is ready in this chat.", at:"2026-12-01T13:05:00-05:00", by:"Alex"}
         ]
       },
       {
@@ -642,6 +643,19 @@
         parts.push('<div class="chat-msg internal"><div class="by">Internal · '+esc(m.by||"Team")+' · '+esc(clock(m.at))+'</div>'+esc(m.text)+'<div class="chat-hint">Not sent to the customer.</div></div>');
         return;
       }
+      if(m.who==="system"){
+        parts.push('<div class="chat-msg internal"><div class="by">System · '+esc(clock(m.at))+'</div>'+esc(m.text)+'</div>');
+        return;
+      }
+      if(m.kind==="quote"){
+        var qhtml = (window.apexQuotes && window.apexQuotes.quoteCardHtml && window.apexQuotes.quoteById)
+          ? window.apexQuotes.quoteCardHtml(window.apexQuotes.quoteById(m.quoteId))
+          : "";
+        if(qhtml){
+          parts.push('<div class="chat-msg out is-quote"><div class="by">'+esc(m.by||"Alex")+' · '+esc(clock(m.at))+'</div>'+qhtml+'</div>');
+          return;
+        }
+      }
       var who = m.who==="supplier" ? (m.by || "Apex") : c.firstName;
       var cls = "chat-msg" + (m.who==="supplier" ? " out" : "") + (m.fresh ? " is-new" : "") + (m.kind==="tracking" ? " is-track" : "");
       var body = esc(m.text);
@@ -707,9 +721,10 @@
       '</div>'+
       '<div class="chat-compose">'+
         '<div class="chat-wh-bar">'+
+          '<button type="button" class="btn sm" data-build-quote="'+esc(id)+'">Build quote</button>'+
           '<button type="button" class="btn sm" data-wh-send="'+esc(id)+'" '+(isPaidEnough(c)?"":"disabled")+'>'+(c.whId?"View warehouse order":"Send to warehouse")+'</button>'+
           '<button type="button" class="btn ghost sm" data-wh-stock="'+esc(id)+'" '+(isPaidEnough(c)?"":"disabled")+' >Check stock with warehouse</button>'+
-          (isPaidEnough(c)?"":'<span class="chat-hint">Available after the order is marked Paid.</span>')+
+          (isPaidEnough(c)?"":'<span class="chat-hint">Warehouse buttons are available after the order is marked Paid.</span>')+
         '</div>'+
         '<div class="chat-quick">'+quick+'</div>'+
         '<form class="chat-form" data-reply="'+esc(id)+'">'+
@@ -801,6 +816,7 @@
     renderList();
     renderPanes();
     renderBadge();
+    if(window.apexQuotes && window.apexQuotes.onChatsRender) window.apexQuotes.onChatsRender();
   }
 
   function isoNow(){
@@ -818,6 +834,7 @@
       chat.messages.push({who:"supplier", text:opts.message, at:isoNow(), by:"Alex"});
     }
     persist();
+    if(window.apexQuotes && window.apexQuotes.onStageChange) window.apexQuotes.onStageChange(chat, stage);
     render();
   }
   function sendReply(chat, text){
@@ -1045,6 +1062,17 @@
         sendToWarehouse(byId(whStock.getAttribute("data-wh-stock")), "chat");
         return;
       }
+      var buildQ = e.target.closest("[data-build-quote]");
+      if(buildQ){
+        var bid = buildQ.getAttribute("data-build-quote");
+        if(window.apexQuotes && window.apexQuotes.openDrawer) window.apexQuotes.openDrawer(bid);
+        return;
+      }
+      var accQ = e.target.closest("[data-accept-quote]");
+      if(accQ){
+        if(window.apexQuotes && window.apexQuotes.acceptQuote) window.apexQuotes.acceptQuote(accQ.getAttribute("data-accept-quote"));
+        return;
+      }
       var pay = e.target.closest("[data-pay]");
       if(pay && !pay.disabled){ sendPayment(byId(pay.getAttribute("data-pay"))); return; }
       var track = e.target.closest("[data-track]");
@@ -1148,6 +1176,22 @@
       focusId = "c3";
       mobileThread = true;
       openIds.forEach(function(id){ var ch = byId(id); if(ch) ch.unread = 0; });
+    } else if(hash==="chats-quote"){
+      mode = "inbox";
+      openIds = ["c1"];
+      focusId = "c1";
+      mobileThread = true;
+      detailsOn = false;
+      var qch = byId("c1");
+      if(qch) qch.unread = 0;
+    } else if(hash==="chats-quoted"){
+      mode = "inbox";
+      openIds = ["c3"];
+      focusId = "c3";
+      mobileThread = true;
+      detailsOn = false;
+      var qc = byId("c3");
+      if(qc) qc.unread = 0;
     } else if(hash==="chats-track"){
       mode = "inbox";
       openIds = ["c8"];
@@ -1187,10 +1231,14 @@
     if(demoParam==="connect") hash = "chats-connect";
     if(demoParam==="colors") hash = "chats-colors";
     if(demoParam==="track") hash = "chats-track";
+    if(demoParam==="quote") hash = "chats-quote";
+    if(demoParam==="quoted" || demoParam==="quote-card") hash = "chats-quoted";
+    if(demoParam==="master") hash = hash || "master";
+    if(demoParam==="quotes") hash = "quotes";
     if(demoParam==="warehouse" || demoParam==="wh-board" || demoParam==="wh-list") hash = hash || "warehouse";
     if(demoParam==="wh-order") hash = "warehouse-order";
     if(demoParam==="wh-chat") hash = "warehouse-chat";
-    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list|chats-connect|chats-colors|chats-wa|chats-track|warehouse|warehouse-chat|warehouse-order|warehouse-list)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
+    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list|chats-connect|chats-colors|chats-wa|chats-track|chats-quote|chats-quoted|warehouse|warehouse-chat|warehouse-order|warehouse-list|master|quotes)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
     if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
     loadTint();
     load();
