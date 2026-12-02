@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/platform.css">
 </head>
 <body>
-<!-- Preview mockup only. Example data. No live payments or messages. localStorage may save toggle, table and chat edits on this device. -->
+<!-- Preview mockup only. Example data. No live payments or messages. localStorage may save toggle, table, chat and warehouse edits on this device. -->
 <header class="top">
   <div class="top-inner">
     <a class="logo" href="index.html"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
@@ -29,6 +29,7 @@
   <nav class="side" aria-label="Admin">
     <button type="button" class="navbtn is-on" data-view="overview">Overview</button>
     <button type="button" class="navbtn" data-view="chats">Chats <span id="chats-nav-badge" class="chats-nav-badge" hidden></span></button>
+    <button type="button" class="navbtn" data-view="warehouse">Warehouse</button>
     <button type="button" class="navbtn" data-view="distributors">Distributors</button>
     <button type="button" class="navbtn" data-view="orders">Orders</button>
     <button type="button" class="navbtn" data-view="inbox">Quote inbox</button>
@@ -199,6 +200,33 @@
         </div>
         <div id="chats-panes" class="chats-panes"></div>
       </div>
+    </section>
+
+
+    <section id="view-warehouse" class="hidden">
+      <div class="wh-head">
+        <div>
+          <h1>Warehouse</h1>
+          <p class="lead">Paid chats become fulfillment orders. The warehouse checks stock, reserves, picks, packs, creates a label and ships. When tracking is saved, it is linked to the customer and a message is added to their Website or WhatsApp chat. Names, stock counts and any figures are example data. Nothing is sent from this preview.</p>
+        </div>
+        <div class="wh-head-right"><span class="ex">Example data</span></div>
+      </div>
+      <div id="wh-inv" class="wh-inv"></div>
+      <div class="wh-tools">
+        <label class="chats-search"><span class="visually-hidden">Search orders</span>
+          <input id="wh-search" type="search" placeholder="Search order, name, code or product">
+        </label>
+        <label class="visually-hidden" for="wh-assignee">Assignee</label>
+        <select id="wh-assignee"><option value="">All assignees</option></select>
+      </div>
+      <div id="wh-main" class="wh-main">
+        <div class="wh-board-wrap">
+          <div id="wh-board" class="wh-board"></div>
+          <div id="wh-except" class="wh-except"></div>
+        </div>
+        <aside id="wh-side" class="wh-side hidden"></aside>
+      </div>
+      <div id="wh-lab" class="wh-lab hidden" role="dialog" aria-label="Placeholder lab report"></div>
     </section>
 
     <section id="view-payouts" class="hidden">
@@ -455,6 +483,8 @@
       btn.classList.toggle("is-on", btn.getAttribute("data-view") === name);
     });
     document.body.classList.toggle("is-chats", name === "chats");
+    document.body.classList.toggle("is-warehouse", name === "warehouse");
+    if(name !== "warehouse") document.body.classList.remove("wh-side-open");
     var outHash = hashName || name;
     if(history.replaceState){
       var page = (location.pathname.split("/").pop() || "admin.html");
@@ -470,8 +500,8 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats"};
-  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse"};
+  var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
@@ -481,8 +511,10 @@
     var v = resolveView(h);
     if(v) showView(v, h);
   });
+  window.apexAdmin = {showView: showView};
 })();
 </script>
 <script src="assets/admin-chats.js"></script>
+<script src="assets/admin-warehouse.js"></script>
 </body>
 </html>

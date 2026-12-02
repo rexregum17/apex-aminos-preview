@@ -42,6 +42,27 @@
     for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===id) return STAGES[i].label;
     return id;
   }
+  var WH_STAGE_LABELS = {
+    new:"New (paid)",
+    reserved:"Stock checked/reserved",
+    picking:"Picking",
+    packed:"Packed",
+    label:"Label created",
+    shipped:"Shipped",
+    delivered:"Delivered",
+    backorder:"Backorder/out of stock",
+    problem:"Problem (lost/damaged)",
+    "return":"Return/reship"
+  };
+  function displayStage(c){
+    if(c && c.whStage && WH_STAGE_LABELS[c.whStage]) return WH_STAGE_LABELS[c.whStage];
+    return stageLabel(c && c.stage);
+  }
+  function isPaidEnough(c){
+    if(!c) return false;
+    if(c.whId) return true;
+    return c.stage==="paid" || c.stage==="shipped" || c.stage==="closed";
+  }
   function esc(s){
     return String(s==null?"":s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
@@ -186,7 +207,7 @@
         product:"TB-500, 5 mg, 2 vials", order:"APX-1049",
         stage:"paid", assignee:"sam", unread:0,
         quoteTotal:"$88.00", notes:"Payment confirmed. Pack this afternoon.",
-        tracking:"",
+        tracking:"", whId:"w1", whStage:"new",
         history:[
           {stage:"new", at:"2026-11-30T12:00:00-05:00", by:"System"},
           {stage:"quoting", at:"2026-11-30T12:30:00-05:00", by:"Sam"},
@@ -207,6 +228,7 @@
         stage:"shipped", assignee:"alex", unread:0,
         quoteTotal:"$76.00", notes:"Shipped this morning.",
         tracking:"9400 1000 0000 0000 0000 00",
+        carrier:"USPS", whId:"w2", whStage:"shipped",
         history:[
           {stage:"new", at:"2026-11-29T14:20:00-05:00", by:"System"},
           {stage:"quoting", at:"2026-11-29T14:45:00-05:00", by:"Alex"},
@@ -218,7 +240,7 @@
           {who:"customer", text:"I'd like Selank, 10 mg, 3 vials. Rui referred me.", at:"2026-11-29T14:20:00-05:00"},
           {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-29T15:10:00-05:00", by:"Alex"},
           {who:"customer", text:"Paid, thank you.", at:"2026-11-30T09:16:00-05:00"},
-          {who:"supplier", text:"Your order shipped. Tracking number 9400 1000 0000 0000 0000 00.", at:"2026-12-01T09:05:00-05:00", by:"Alex"}
+          {who:"supplier", kind:"tracking", text:"Your order is on its way. Tracking number 9400 1000 0000 0000 0000 00.", at:"2026-12-01T09:05:00-05:00", by:"Alex"}
         ]
       },
       {
@@ -228,6 +250,7 @@
         stage:"closed", assignee:"priya", unread:0,
         quoteTotal:"$102.00", notes:"Delivered. Closed after the customer confirmed.",
         tracking:"9400 1000 0000 0000 0000 11",
+        carrier:"USPS", whId:"w3", whStage:"delivered",
         history:[
           {stage:"new", at:"2026-11-26T11:00:00-05:00", by:"System"},
           {stage:"quoting", at:"2026-11-26T11:30:00-05:00", by:"Priya"},
@@ -239,9 +262,111 @@
         messages:[
           {who:"customer", text:"BPC-157, 10 mg, 5 vials, APX-JOHN.", at:"2026-11-26T11:00:00-05:00"},
           {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-26T12:00:00-05:00", by:"Priya"},
-          {who:"supplier", text:"Your order shipped. Tracking number 9400 1000 0000 0000 0000 11.", at:"2026-11-28T10:00:00-05:00", by:"Priya"},
+          {who:"supplier", kind:"tracking", text:"Your order is on its way. Tracking number 9400 1000 0000 0000 0000 11.", at:"2026-11-28T10:00:00-05:00", by:"Priya"},
           {who:"customer", text:"It arrived. Thank you.", at:"2026-11-28T16:20:00-05:00"},
           {who:"supplier", text:"Glad it arrived. I'll close this conversation.", at:"2026-11-28T16:40:00-05:00", by:"Priya"}
+        ]
+      },
+      {
+        id:"c10", channel:"website", firstName:"Kai", email:"kai@example.com",
+        code:"APX-JOHN", distributor:"John",
+        product:"MOTS-c, 10 mg, 2 vials", order:"APX-1050",
+        stage:"paid", assignee:"alex", unread:0,
+        quoteTotal:"$94.00", notes:"Sent to the warehouse to reserve stock.",
+        tracking:"", whId:"w4", whStage:"reserved",
+        history:[
+          {stage:"new", at:"2026-11-30T16:00:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-30T16:20:00-05:00", by:"Alex"},
+          {stage:"link", at:"2026-11-30T16:40:00-05:00", by:"Alex"},
+          {stage:"paid", at:"2026-12-01T09:30:00-05:00", by:"Alex"}
+        ],
+        messages:[
+          {who:"customer", text:"MOTS-c, 10 mg, 2 vials, APX-JOHN.", at:"2026-11-30T16:00:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-30T16:40:00-05:00", by:"Alex"},
+          {who:"customer", text:"Paid just now.", at:"2026-12-01T09:24:00-05:00"},
+          {who:"supplier", text:"Payment is in. I'll check stock with the warehouse and follow up here.", at:"2026-12-01T09:30:00-05:00", by:"Alex"}
+        ]
+      },
+      {
+        id:"c11", channel:"whatsapp", firstName:"Pia", email:"pia@example.com",
+        code:"APX-RUI", distributor:"Rui",
+        product:"Glutathione, 600 mg, 2 vials", order:"APX-1051",
+        stage:"paid", assignee:"priya", unread:0,
+        quoteTotal:"$80.00", notes:"Warehouse is picking this order.",
+        tracking:"", whId:"w5", whStage:"picking",
+        history:[
+          {stage:"new", at:"2026-11-30T14:10:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-30T14:30:00-05:00", by:"Priya"},
+          {stage:"link", at:"2026-11-30T14:50:00-05:00", by:"Priya"},
+          {stage:"paid", at:"2026-12-01T10:05:00-05:00", by:"Priya"}
+        ],
+        messages:[
+          {who:"customer", text:"Glutathione, 600 mg, 2 vials. Rui sent me.", at:"2026-11-30T14:10:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-30T14:50:00-05:00", by:"Priya"},
+          {who:"customer", text:"Paid, thank you.", at:"2026-12-01T10:00:00-05:00"},
+          {who:"supplier", text:"We have the payment. The warehouse is picking this now.", at:"2026-12-01T10:05:00-05:00", by:"Priya"}
+        ]
+      },
+      {
+        id:"c12", channel:"website", firstName:"Drew", email:"drew@example.com",
+        code:"APX-JOHN", distributor:"John",
+        product:"NAD+, 500 mg, 1 vial", order:"APX-1047",
+        stage:"paid", assignee:"alex", unread:0,
+        quoteTotal:"$70.00", notes:"Packed. Waiting on the label.",
+        tracking:"", whId:"w6", whStage:"packed",
+        history:[
+          {stage:"new", at:"2026-11-30T11:00:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-30T11:20:00-05:00", by:"Alex"},
+          {stage:"link", at:"2026-11-30T11:40:00-05:00", by:"Alex"},
+          {stage:"paid", at:"2026-11-30T17:10:00-05:00", by:"Alex"}
+        ],
+        messages:[
+          {who:"customer", text:"NAD+, 500 mg, 1 vial, through John.", at:"2026-11-30T11:00:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-30T11:40:00-05:00", by:"Alex"},
+          {who:"customer", text:"All paid.", at:"2026-11-30T17:06:00-05:00"},
+          {who:"supplier", text:"Payment confirmed. We'll pack this next.", at:"2026-11-30T17:10:00-05:00", by:"Alex"}
+        ]
+      },
+      {
+        id:"c13", channel:"whatsapp", firstName:"Lina", email:"lina@example.com",
+        code:"APX-MAYA", distributor:"Maya",
+        product:"Tirzepatide, 20 mg, 2 kits", order:"APX-1046",
+        stage:"paid", assignee:"sam", unread:0,
+        quoteTotal:"$160.00", notes:"Warehouse flagged a backorder.",
+        tracking:"", whId:"w7", whStage:"backorder",
+        history:[
+          {stage:"new", at:"2026-11-30T13:00:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-30T13:20:00-05:00", by:"Sam"},
+          {stage:"link", at:"2026-11-30T13:40:00-05:00", by:"Sam"},
+          {stage:"paid", at:"2026-12-01T11:10:00-05:00", by:"Sam"}
+        ],
+        messages:[
+          {who:"customer", text:"Tirzepatide, 20 mg, 2 kits, Maya's code.", at:"2026-11-30T13:00:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-30T13:40:00-05:00", by:"Sam"},
+          {who:"customer", text:"Paid. Can this ship today?", at:"2026-12-01T11:04:00-05:00"},
+          {who:"supplier", text:"Payment is in. I'll check stock with the warehouse.", at:"2026-12-01T11:10:00-05:00", by:"Sam"},
+          {who:"internal", text:"Warehouse: this item is on backorder. We will update sales when stock is back.", at:"2026-12-01T11:18:00-05:00", by:"Riley"}
+        ]
+      },
+      {
+        id:"c14", channel:"website", firstName:"Bo", email:"bo@example.com",
+        code:"APX-JOHN", distributor:"John",
+        product:"GHK-Cu, 50 mg, 1 vial", order:"APX-1043",
+        stage:"paid", assignee:"priya", unread:0,
+        quoteTotal:"$54.00", notes:"Warehouse reported damage. Holding the shipment.",
+        tracking:"", whId:"w8", whStage:"problem",
+        history:[
+          {stage:"new", at:"2026-11-29T15:00:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-11-29T15:20:00-05:00", by:"Priya"},
+          {stage:"link", at:"2026-11-29T15:40:00-05:00", by:"Priya"},
+          {stage:"paid", at:"2026-11-30T10:30:00-05:00", by:"Priya"}
+        ],
+        messages:[
+          {who:"customer", text:"GHK-Cu, 50 mg, 1 vial, APX-JOHN.", at:"2026-11-29T15:00:00-05:00"},
+          {who:"supplier", text:"Here's your payment link. You can pay from this conversation.", at:"2026-11-29T15:40:00-05:00", by:"Priya"},
+          {who:"customer", text:"Paid this morning.", at:"2026-11-30T10:22:00-05:00"},
+          {who:"supplier", text:"We have the payment. I'll send this to the warehouse.", at:"2026-11-30T10:30:00-05:00", by:"Priya"},
+          {who:"internal", text:"Warehouse: one vial was damaged in handling. This order is on a problem hold.", at:"2026-12-01T08:20:00-05:00", by:"Ken"}
         ]
       }
     ];
@@ -341,6 +466,9 @@
         if(typeof s.unread === "number") c.unread = s.unread;
         if(typeof s.notes === "string") c.notes = s.notes;
         if(typeof s.tracking === "string") c.tracking = s.tracking;
+        if(typeof s.carrier === "string") c.carrier = s.carrier;
+        if(typeof s.whId === "string") c.whId = s.whId;
+        if(typeof s.whStage === "string") c.whStage = s.whStage;
         if(s.history && s.history.length) c.history = s.history;
         if(s.messages && s.messages.length) c.messages = s.messages;
         if(!c.channel) c.channel = "website";
@@ -465,7 +593,7 @@
       '<div class="code">'+esc(c.code)+'</div>'+
       '<div class="prod">'+esc(c.product)+'</div>'+
       '<div class="meta">'+esc(c.order)+' · '+esc(relTime(c.messages[c.messages.length-1].at))+'</div>'+
-      '<div class="tags">'+channelChip(channelOf(c))+'</div>'+
+      '<div class="tags">'+channelChip(channelOf(c))+'<span class="chats-tag">'+esc(displayStage(c))+'</span></div>'+
       '<p class="snip">'+esc(lastText(c))+'</p>'+
       '</button>';
   }
@@ -490,7 +618,7 @@
         '<span class="when">'+esc(relTime(c.messages[c.messages.length-1].at))+'</span>'+
         '<div class="preview">'+esc(lastText(c))+'</div>'+
         '<div class="badge-cell">'+unread+'</div>'+
-        '<div class="tags">'+channelChip(ch)+'<span class="chats-tag">'+esc(stageLabel(c.stage))+'</span></div>'+
+        '<div class="tags">'+channelChip(ch)+'<span class="chats-tag">'+esc(displayStage(c))+'</span></div>'+
         '</button>';
     }).join("");
   }
@@ -510,9 +638,17 @@
         var label = trail === 1 ? "1 unread message" : trail + " unread messages";
         parts.push('<div class="chat-unread-rule"><span>'+esc(label)+'</span></div>');
       }
+      if(m.who==="internal"){
+        parts.push('<div class="chat-msg internal"><div class="by">Internal · '+esc(m.by||"Team")+' · '+esc(clock(m.at))+'</div>'+esc(m.text)+'<div class="chat-hint">Not sent to the customer.</div></div>');
+        return;
+      }
       var who = m.who==="supplier" ? (m.by || "Apex") : c.firstName;
-      var cls = "chat-msg" + (m.who==="supplier" ? " out" : "") + (m.fresh ? " is-new" : "");
-      parts.push('<div class="'+cls+'"><div class="by">'+esc(who)+' · '+esc(clock(m.at))+'</div>'+esc(m.text)+'</div>');
+      var cls = "chat-msg" + (m.who==="supplier" ? " out" : "") + (m.fresh ? " is-new" : "") + (m.kind==="tracking" ? " is-track" : "");
+      var body = esc(m.text);
+      if(m.kind==="tracking"){
+        body += ' <a href="#" class="chat-track-link" data-mock-track>Track this shipment</a>';
+      }
+      parts.push('<div class="'+cls+'"><div class="by">'+esc(who)+' · '+esc(clock(m.at))+'</div>'+body+'</div>');
     });
     return parts.join("");
   }
@@ -544,7 +680,7 @@
     return '<article class="chat-pane'+focus+det+waCls+'" data-pane="'+esc(id)+'">'+
       '<header class="chat-pane-head">'+
         '<button type="button" class="chat-iconbtn chat-back" data-back aria-label="Back to list">←</button>'+
-        '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+channelChip(ch)+'<span>'+esc(c.code)+' · '+esc(c.order)+'</span></p></div>'+
+        '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+channelChip(ch)+(c.whStage?'<span class="chats-tag">'+esc(displayStage(c))+'</span>':'')+'<span>'+esc(c.code)+' · '+esc(c.order)+'</span></p></div>'+
         '<label class="visually-hidden" for="stage-'+esc(id)+'">Stage</label>'+
         '<select id="stage-'+esc(id)+'" data-stage-for="'+esc(id)+'">'+opts+'</select>'+
         '<button type="button" class="chat-iconbtn" data-details="'+esc(id)+'" aria-expanded="'+(det?"true":"false")+'" title="Details">i</button>'+
@@ -570,6 +706,11 @@
         '</aside>'+
       '</div>'+
       '<div class="chat-compose">'+
+        '<div class="chat-wh-bar">'+
+          '<button type="button" class="btn sm" data-wh-send="'+esc(id)+'" '+(isPaidEnough(c)?"":"disabled")+'>'+(c.whId?"View warehouse order":"Send to warehouse")+'</button>'+
+          '<button type="button" class="btn ghost sm" data-wh-stock="'+esc(id)+'" '+(isPaidEnough(c)?"":"disabled")+' >Check stock with warehouse</button>'+
+          (isPaidEnough(c)?"":'<span class="chat-hint">Available after the order is marked Paid.</span>')+
+        '</div>'+
         '<div class="chat-quick">'+quick+'</div>'+
         '<form class="chat-form" data-reply="'+esc(id)+'">'+
           '<textarea rows="1" placeholder="Write a reply"></textarea>'+
@@ -695,6 +836,13 @@
     if(!chat || chat.stage!=="paid") return;
     if(!chat.tracking) chat.tracking = "9400 1000 0000 0000 0000 22";
     moveStage(chat, "shipped", {message:"Your order shipped. Tracking number "+chat.tracking+"."});
+  }
+  function sendToWarehouse(chat, pane){
+    if(!chat || !isPaidEnough(chat)) return;
+    if(window.apexWarehouse && window.apexWarehouse.openFromChat){
+      window.apexWarehouse.openFromChat(chat.id, pane === "chat" ? "chat" : "order");
+      return;
+    }
   }
 
   function openChat(id, add){
@@ -880,6 +1028,23 @@
         render();
         return;
       }
+      var mockTrack = e.target.closest("[data-mock-track]");
+      if(mockTrack){
+        e.preventDefault();
+        var hint = pane && pane.querySelector(".chat-compose .chat-hint");
+        if(hint) hint.textContent = "Preview only. This tracking link is a placeholder. Nothing was sent.";
+        return;
+      }
+      var whSend = e.target.closest("[data-wh-send]");
+      if(whSend && !whSend.disabled){
+        sendToWarehouse(byId(whSend.getAttribute("data-wh-send")), "order");
+        return;
+      }
+      var whStock = e.target.closest("[data-wh-stock]");
+      if(whStock && !whStock.disabled){
+        sendToWarehouse(byId(whStock.getAttribute("data-wh-stock")), "chat");
+        return;
+      }
       var pay = e.target.closest("[data-pay]");
       if(pay && !pay.disabled){ sendPayment(byId(pay.getAttribute("data-pay"))); return; }
       var track = e.target.closest("[data-track]");
@@ -983,6 +1148,14 @@
       focusId = "c3";
       mobileThread = true;
       openIds.forEach(function(id){ var ch = byId(id); if(ch) ch.unread = 0; });
+    } else if(hash==="chats-track"){
+      mode = "inbox";
+      openIds = ["c8"];
+      focusId = "c8";
+      mobileThread = true;
+      detailsOn = false;
+      var tr = byId("c8");
+      if(tr) tr.unread = 0;
     } else if(hash==="chats-open" || hash==="chats-wa" || hash==="chats-inbox" || hash==="chats-thread"){
       mode = "inbox";
       var openId = (hash==="chats-inbox") ? "c3" : "c1";
@@ -1013,7 +1186,11 @@
     if(demoParam==="thread") hash = "chats-thread";
     if(demoParam==="connect") hash = "chats-connect";
     if(demoParam==="colors") hash = "chats-colors";
-    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list|chats-connect|chats-colors|chats-wa)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
+    if(demoParam==="track") hash = "chats-track";
+    if(demoParam==="warehouse" || demoParam==="wh-board" || demoParam==="wh-list") hash = hash || "warehouse";
+    if(demoParam==="wh-order") hash = "warehouse-order";
+    if(demoParam==="wh-chat") hash = "warehouse-chat";
+    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list|chats-connect|chats-colors|chats-wa|chats-track|warehouse|warehouse-chat|warehouse-order|warehouse-list)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
     if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
     loadTint();
     load();
@@ -1031,6 +1208,51 @@
     applyHash(e.detail.hash || "chats");
     if(!demo) startLive();
   });
+
+  window.apexChats = {
+    get: byId,
+    all: function(){ return chats; },
+    now: now,
+    isoNow: isoNow,
+    esc: esc,
+    channelOf: channelOf,
+    channelChip: channelChip,
+    channelLabel: channelLabel,
+    clock: clock,
+    relTime: relTime,
+    persist: persist,
+    render: render,
+    openChat: function(id){
+      if(window.apexAdmin) window.apexAdmin.showView("chats", "chats");
+      openChat(id);
+    },
+    isDemo: function(){ return demo; },
+    addMessage: function(chatId, msg){
+      var c = byId(chatId);
+      if(!c || !msg) return;
+      var copy = {};
+      Object.keys(msg).forEach(function(k){ copy[k] = msg[k]; });
+      copy.at = copy.at || isoNow();
+      c.messages.push(copy);
+      persist();
+      render();
+    },
+    setWarehouse: function(chatId, info){
+      var c = byId(chatId);
+      if(!c || !info) return;
+      if(info.whId) c.whId = info.whId;
+      if(info.whStage) c.whStage = info.whStage;
+      if(typeof info.tracking === "string") c.tracking = info.tracking;
+      if(typeof info.carrier === "string") c.carrier = info.carrier;
+      if(info.salesStage && c.stage !== info.salesStage){
+        c.stage = info.salesStage;
+        pushHistory(c, info.salesStage);
+      }
+      persist();
+      render();
+    },
+    displayStage: displayStage
+  };
 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
   else init();
