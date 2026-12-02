@@ -131,27 +131,38 @@
           <h1>Chats</h1>
           <p class="lead">Every customer conversation, tracked from request to shipped. Names, orders and any figures on this screen are example data. Nothing is sent from this preview.</p>
         </div>
-        <span class="ex">Example data</span>
-      </div>
-      <div class="chats-toolbar">
-        <div class="chats-modes" role="tablist" aria-label="Chat view">
-          <button type="button" class="chats-mode is-on" data-mode="pipeline" role="tab" aria-selected="true">Pipeline</button>
-          <button type="button" class="chats-mode" data-mode="inbox" role="tab" aria-selected="false">Inbox</button>
+        <div class="chats-head-right">
+          <div class="chats-modes" role="tablist" aria-label="Chat view">
+            <button type="button" class="chats-mode is-on" data-mode="inbox" role="tab" aria-selected="true">Inbox</button>
+            <button type="button" class="chats-mode" data-mode="pipeline" role="tab" aria-selected="false">Pipeline</button>
+          </div>
+          <button type="button" id="chats-split" class="chats-toggle" aria-pressed="false">Open beside</button>
+          <span class="ex">Example data</span>
         </div>
+      </div>
+      <div id="chats-stats" class="chats-stats"></div>
+      <div id="chats-pipe-tools" class="chats-pipe-tools hidden">
         <label class="chats-search"><span class="visually-hidden">Search chats</span>
-          <input id="chats-search" type="search" placeholder="Search name, code, order or product">
+          <input id="chats-search-board" type="search" placeholder="Search name, code, order or product">
         </label>
         <label class="visually-hidden" for="chats-stage">Stage</label>
         <select id="chats-stage"></select>
         <label class="visually-hidden" for="chats-code">Distributor code</label>
         <select id="chats-code"></select>
-        <button type="button" id="chats-unread" class="chats-toggle">Unread</button>
-        <button type="button" id="chats-mine" class="chats-toggle">Assigned to me</button>
       </div>
-      <div id="chats-chips" class="chats-chips"></div>
-      <div id="chats-board" class="chats-board"></div>
-      <div id="chats-inbox" class="chats-inbox hidden">
-        <div id="chats-list" class="chats-list" role="list"></div>
+      <div id="chats-board" class="chats-board hidden"></div>
+      <div id="chats-inbox" class="chats-inbox">
+        <div class="chats-left">
+          <label class="chats-search"><span class="visually-hidden">Search chats</span>
+            <input id="chats-search" type="search" placeholder="Search name, code or product">
+          </label>
+          <div class="chats-ibtabs" role="tablist" aria-label="Inbox filter">
+            <button type="button" data-tab="all" class="is-on" role="tab" aria-selected="true">All</button>
+            <button type="button" data-tab="unread" role="tab" aria-selected="false">Unread <span id="chats-unread-n" class="chats-tab-n">0</span></button>
+            <button type="button" data-tab="mine" role="tab" aria-selected="false">Mine</button>
+          </div>
+          <div id="chats-list" class="chats-list" role="list"></div>
+        </div>
         <div id="chats-panes" class="chats-panes"></div>
       </div>
     </section>
@@ -425,7 +436,7 @@
   renderInbox();
   renderPayouts();
 
-  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats"};
+  var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats"};
   var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1};
   function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
   var hash = (location.hash || "#overview").replace("#","");

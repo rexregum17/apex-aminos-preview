@@ -18,10 +18,19 @@
   ];
   var ME = "alex";
   var STORE = "apexAdminChats";
+  var AVATAR_PALETTES = [
+    ["#101112","#ffffff"],
+    ["#d7f3fa","#0a5a70"],
+    ["#efe7d8","#5a4520"],
+    ["#e4eee8","#21543a"],
+    ["#ece8f3","#43365c"],
+    ["#f3e8e4","#6a3a30"]
+  ];
   var QUICK = [
-    {id:"stock", label:"Checking stock now", text:"Checking stock now."},
-    {id:"pay", label:"Here's your payment link", text:"Here's your payment link. You can pay from this conversation.", action:"link"},
-    {id:"ship", label:"Your order shipped", text:"Your order shipped. Tracking is in the order details.", action:"tracking"}
+    {id:"status", label:"Order status", text:"Your order is in progress. I'll update you here when the status changes."},
+    {id:"shipping", label:"Shipping times", text:"We usually ship within two business days of payment. Tracking is added in this chat once it goes out."},
+    {id:"lab", label:"Lab report", text:"If a report is on file for this lot, I can send it in this chat."},
+    {id:"pay", label:"Payment link", text:"Here's your payment link. You can pay from this conversation.", action:"link"}
   ];
 
   function team(id){
@@ -32,16 +41,11 @@
     for(var i=0;i<STAGES.length;i++) if(STAGES[i].id===id) return STAGES[i].label;
     return id;
   }
-  function nextStage(id){
-    var i = STAGE_IDS.indexOf(id);
-    return i >= 0 && i < STAGE_IDS.length-1 ? STAGE_IDS[i+1] : null;
-  }
   function esc(s){
     return String(s==null?"":s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
-  function clone(v){ return JSON.parse(JSON.stringify(v)); }
 
   function seedChats(){
     return [
@@ -213,12 +217,14 @@
 
   var demo = false;
   var previewNow = null;
-  var mode = "pipeline";
+  var mode = "inbox";
   var openIds = [];
   var focusId = null;
   var detailsOn = false;
   var mobileThread = false;
-  var filters = {q:"", stage:"", code:"", unread:false, mine:false};
+  var splitMode = false;
+  var listTab = "all";
+  var filters = {q:"", stage:"", code:""};
   var chats = [];
   var liveTimer = 0;
   var liveStep = 0;
@@ -253,11 +259,33 @@
     if(!t) return "";
     return new Date(t).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/New_York"});
   }
+  function dayLabel(iso){
+    var t = Date.parse(iso);
+    if(!t) return "";
+    var key = new Date(t).toLocaleDateString("en-US", {timeZone:"America/New_York"});
+    var today = new Date(now()).toLocaleDateString("en-US", {timeZone:"America/New_York"});
+    var yest = new Date(now() - 86400000).toLocaleDateString("en-US", {timeZone:"America/New_York"});
+    if(key === today) return "Today";
+    if(key === yest) return "Yesterday";
+    return new Date(t).toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"America/New_York"});
+  }
   function avatar(id){
     var t = team(id);
     if(!t) return '<span class="chats-av t-none" title="Unassigned">?</span>';
     var title = t.you ? t.name + " (you)" : t.name;
     return '<span class="chats-av t-'+esc(t.id)+'" title="'+esc(title)+'">'+esc(t.initials)+'</span>';
+  }
+  function custInitials(name){
+    var p = String(name||"").trim().split(/\s+/);
+    if(p.length >= 2) return (p[0].charAt(0)+p[1].charAt(0)).toUpperCase();
+    return String(name||"?").replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase() || "?";
+  }
+  function custAvatar(name){
+    var n = 0;
+    var s = String(name||"");
+    for(var i=0;i<s.length;i++) n += s.charCodeAt(i);
+    var pal = AVATAR_PALETTES[n % AVATAR_PALETTES.length];
+    return '<span class="chats-cavat" style="background:'+pal[0]+';color:'+pal[1]+'">'+esc(custInitials(s))+'</span>';
   }
 
   function load(){
@@ -268,10 +296,10 @@
       if(!raw) return;
       var saved = JSON.parse(raw);
       if(!saved || !saved.chats) return;
-      var byId = {};
-      saved.chats.forEach(function(c){ byId[c.id] = c; });
+      var bySaved = {};
+      saved.chats.forEach(function(c){ bySaved[c.id] = c; });
       chats.forEach(function(c){
-        var s = byId[c.id];
+        var s = bySaved[c.id];
         if(!s) return;
         if(s.stage) c.stage = s.stage;
         if(typeof s.assignee === "string") c.assignee = s.assignee;
@@ -298,23 +326,62 @@
     var m = chat.messages[chat.messages.length-1];
     return m ? m.text : "";
   }
-  function matches(chat){
-    if(filters.stage && chat.stage !== filters.stage) return false;
-    if(filters.code && chat.code !== filters.code) return false;
-    if(filters.unread && !chat.unread) return false;
-    if(filters.mine && chat.assignee !== ME) return false;
+  function lastMsg(chat){
+    return chat.messages[chat.messages.length-1];
+  }
+  function waitingOnUs(chat){
+    var m = lastMsg(chat);
+    return !!(m && m.who === "customer");
+  }
+  function trailingIncoming(chat){
+    var n = 0;
+    for(var i=chat.messages.length-1;i>=0;i--){
+      if(chat.messages[i].who === "customer") n++;
+      else break;
+    }
+    return n;
+  }
+  function matches(chat, forBoard){
+    if(forBoard){
+      if(filters.stage && chat.stage !== filters.stage) return false;
+      if(filters.code && chat.code !== filters.code) return false;
+    } else {
+      if(listTab === "unread" && !chat.unread) return false;
+      if(listTab === "mine" && chat.assignee !== ME) return false;
+    }
     var q = (filters.q||"").trim().toLowerCase();
     if(!q) return true;
     var blob = [chat.firstName, chat.code, chat.distributor, chat.product, chat.order, lastText(chat)].join(" ").toLowerCase();
     return blob.indexOf(q) !== -1;
   }
-  function visible(){
-    return chats.filter(matches).sort(function(a,b){ return lastAt(b) - lastAt(a); });
+  function visible(forBoard){
+    return chats.filter(function(c){ return matches(c, forBoard); }).sort(function(a,b){ return lastAt(b) - lastAt(a); });
   }
   function unreadCount(){
     var n = 0;
     chats.forEach(function(c){ if(c.unread) n += 1; });
     return n;
+  }
+  function waitingCount(){
+    var n = 0;
+    chats.forEach(function(c){ if(waitingOnUs(c)) n += 1; });
+    return n;
+  }
+  function avgFirstReply(){
+    var times = [];
+    chats.forEach(function(c){
+      var firstIn = null, firstOut = null;
+      c.messages.forEach(function(m){
+        if(!firstIn && m.who === "customer") firstIn = Date.parse(m.at);
+        if(firstIn && !firstOut && m.who === "supplier") firstOut = Date.parse(m.at);
+      });
+      if(firstIn && firstOut && firstOut >= firstIn) times.push(firstOut - firstIn);
+    });
+    if(!times.length) return "-";
+    var avg = times.reduce(function(a,b){ return a+b; }, 0) / times.length;
+    var mins = Math.round(avg / 60000);
+    if(mins < 1) return "<1 min";
+    return mins + " min";
   }
 
   function renderBadge(){
@@ -325,25 +392,23 @@
     el.textContent = String(n);
   }
 
-  function renderChips(){
-    var root = document.getElementById("chats-chips");
+  function renderStats(){
+    var root = document.getElementById("chats-stats");
     if(!root) return;
-    var bits = [];
-    if(filters.q) bits.push(["q", 'Search: "'+filters.q+'"']);
-    if(filters.stage) bits.push(["stage", stageLabel(filters.stage)]);
-    if(filters.code) bits.push(["code", filters.code]);
-    if(filters.unread) bits.push(["unread", "Unread"]);
-    if(filters.mine) bits.push(["mine", "Assigned to me"]);
-    if(!bits.length){ root.innerHTML = ""; return; }
-    root.innerHTML = bits.map(function(b){
-      return '<span class="chats-chip">'+esc(b[1])+' <button type="button" data-clear="'+esc(b[0])+'" aria-label="Clear '+esc(b[1])+'">x</button></span>';
+    var items = [
+      {l:"Unread", v:String(unreadCount())},
+      {l:"Waiting on us", v:String(waitingCount())},
+      {l:"Avg first reply", v:"8 min"}
+    ];
+    root.innerHTML = items.map(function(it){
+      return '<div class="chats-stat"><div class="l">'+esc(it.l)+'</div><div class="v">'+esc(it.v)+'</div><div class="s"><span class="ex">Example data</span></div></div>';
     }).join("");
   }
 
   function renderBoard(){
     var root = document.getElementById("chats-board");
     if(!root) return;
-    var list = visible();
+    var list = visible(true);
     root.innerHTML = STAGES.map(function(st){
       var items = list.filter(function(c){ return c.stage===st.id; });
       var cards = items.map(cardHtml).join("") || '<p class="chats-empty">No chats in this stage.</p>';
@@ -369,20 +434,47 @@
   function renderList(){
     var root = document.getElementById("chats-list");
     if(!root) return;
-    var list = visible();
+    var nEl = document.getElementById("chats-unread-n");
+    if(nEl) nEl.textContent = String(unreadCount());
+    var list = visible(false);
     if(!list.length){
       root.innerHTML = '<p class="chats-empty">No conversations match these filters.</p>';
       return;
     }
     root.innerHTML = list.map(function(c){
       var unread = c.unread ? '<span class="chats-unread" aria-label="'+c.unread+' unread">'+c.unread+'</span>' : "";
-      var cls = "chats-row" + (openIds.indexOf(c.id)!==-1 ? " is-open" : "") + (c.unread ? " is-unread" : "");
+      var cls = "chats-row" + (openIds.indexOf(c.id)!==-1 ? " is-open" : "");
       return '<button type="button" class="'+cls+'" data-id="'+esc(c.id)+'">'+
-        '<div class="who"><strong>'+esc(c.firstName)+'</strong>'+unread+avatar(c.assignee)+'</div>'+
+        custAvatar(c.firstName)+
+        '<div class="who">'+esc(c.firstName)+'</div>'+
         '<span class="when">'+esc(relTime(c.messages[c.messages.length-1].at))+'</span>'+
-        '<div class="sub">'+esc(c.code)+' · '+esc(c.product)+'</div>'+
+        '<div class="preview">'+esc(lastText(c))+'</div>'+
+        '<div class="badge-cell">'+unread+'</div>'+
+        '<div class="tags"><span class="chats-tag">'+esc(stageLabel(c.stage))+'</span></div>'+
         '</button>';
     }).join("");
+  }
+
+  function threadHtml(c){
+    var parts = [];
+    var lastDay = "";
+    var trail = trailingIncoming(c);
+    var unreadStart = trail > 0 ? c.messages.length - trail : -1;
+    c.messages.forEach(function(m, i){
+      var day = dayLabel(m.at);
+      if(day !== lastDay){
+        parts.push('<div class="chat-day"><span>'+esc(day)+'</span></div>');
+        lastDay = day;
+      }
+      if(i === unreadStart){
+        var label = trail === 1 ? "1 unread message" : trail + " unread messages";
+        parts.push('<div class="chat-unread-rule"><span>'+esc(label)+'</span></div>');
+      }
+      var who = m.who==="supplier" ? (m.by || "Apex") : c.firstName;
+      var cls = "chat-msg" + (m.who==="supplier" ? " out" : "") + (m.fresh ? " is-new" : "");
+      parts.push('<div class="'+cls+'"><div class="by">'+esc(who)+' · '+esc(clock(m.at))+'</div>'+esc(m.text)+'</div>');
+    });
+    return parts.join("");
   }
 
   function paneHtml(id){
@@ -392,11 +484,6 @@
     var det = detailsOn && id===focusId ? " is-details" : "";
     var opts = STAGES.map(function(s){
       return '<option value="'+s.id+'"'+(s.id===c.stage?" selected":"")+'>'+esc(s.label)+'</option>';
-    }).join("");
-    var msgs = c.messages.map(function(m){
-      var who = m.who==="supplier" ? (m.by || "Apex") : c.firstName;
-      var cls = "chat-msg" + (m.who==="supplier" ? " out" : "") + (m.fresh ? " is-new" : "");
-      return '<div class="'+cls+'"><div class="by">'+esc(who)+' · '+esc(clock(m.at))+'</div>'+esc(m.text)+'</div>';
     }).join("");
     var quick = QUICK.map(function(q){
       return '<button type="button" data-quick="'+q.id+'">'+esc(q.label)+'</button>';
@@ -414,15 +501,15 @@
     var track = c.tracking ? '<p>Tracking '+esc(c.tracking)+'</p>' : "";
     return '<article class="chat-pane'+focus+det+'" data-pane="'+esc(id)+'">'+
       '<header class="chat-pane-head">'+
-        '<button type="button" class="chat-iconbtn chat-back" data-back>Back</button>'+
+        '<button type="button" class="chat-iconbtn chat-back" data-back aria-label="Back to list">←</button>'+
         '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+esc(c.code)+' · '+esc(c.order)+'</p></div>'+
         '<label class="visually-hidden" for="stage-'+esc(id)+'">Stage</label>'+
         '<select id="stage-'+esc(id)+'" data-stage-for="'+esc(id)+'">'+opts+'</select>'+
         '<button type="button" class="chat-iconbtn" data-details="'+esc(id)+'" aria-expanded="'+(det?"true":"false")+'" title="Details">i</button>'+
-        '<button type="button" class="chat-iconbtn" data-close="'+esc(id)+'" title="Close">x</button>'+
+        '<button type="button" class="chat-iconbtn" data-close="'+esc(id)+'" title="Close">×</button>'+
       '</header>'+
       '<div class="chat-body">'+
-        '<div class="chat-thread" data-thread="'+esc(id)+'">'+msgs+'</div>'+
+        '<div class="chat-thread" data-thread="'+esc(id)+'">'+threadHtml(c)+'</div>'+
         '<aside class="chat-side">'+
           '<h3>Customer</h3><p>'+esc(c.firstName)+'<br>'+esc(c.email)+'</p>'+
           '<h3>Distributor</h3><p>'+esc(c.code)+' · '+esc(c.distributor)+'</p>'+
@@ -432,15 +519,15 @@
           '<h3>Internal notes</h3>'+
           '<textarea data-notes="'+esc(id)+'" placeholder="Notes only your team can see">'+esc(c.notes)+'</textarea>'+
           '<button type="button" class="btn ghost sm" data-save-notes="'+esc(id)+'" style="margin-top:8px">Save note</button>'+
-          '<p class="chat-hint">Saved on this device only.</p>'+
+          '<div class="chat-actions" style="margin-top:12px">'+
+            '<button type="button" class="btn blue sm" data-pay="'+esc(id)+'" '+(canLink?"":"disabled")+'>Send payment link</button>'+
+            '<button type="button" class="btn ghost sm" data-track="'+esc(id)+'" '+(canTrack?"":"disabled")+'>Add tracking</button>'+
+          '</div>'+
+          '<p class="chat-hint">Saved on this device only. Nothing is sent.</p>'+
         '</aside>'+
       '</div>'+
       '<div class="chat-compose">'+
         '<div class="chat-quick">'+quick+'</div>'+
-        '<div class="chat-actions">'+
-          '<button type="button" class="btn blue sm" data-pay="'+esc(id)+'" '+(canLink?"":"disabled")+'>Send payment link</button>'+
-          '<button type="button" class="btn ghost sm" data-track="'+esc(id)+'" '+(canTrack?"":"disabled")+'>Add tracking</button>'+
-        '</div>'+
         '<form class="chat-form" data-reply="'+esc(id)+'">'+
           '<textarea rows="1" placeholder="Write a reply"></textarea>'+
           '<button class="btn sm" type="submit">Send</button>'+
@@ -456,13 +543,13 @@
     if(!root || !inbox) return;
     var ids = openIds.filter(byId);
     openIds = ids;
-    inbox.classList.toggle("is-multi", ids.length >= 3);
     inbox.classList.toggle("is-thread", mobileThread && ids.length > 0);
     var view = document.getElementById("view-chats");
     if(view) view.classList.toggle("is-thread", mode==="inbox" && mobileThread && ids.length > 0);
+    document.body.classList.toggle("chats-thread", mode==="inbox" && mobileThread && ids.length > 0);
     if(!ids.length){
       root.className = "chats-panes count-1";
-      root.innerHTML = '<div class="chat-blank">Select a conversation to open it here. You can open up to three at once.</div>';
+      root.innerHTML = '<div class="chat-blank"><h2>Pick a conversation</h2><p>Select a chat from the list to read and reply. Nothing is sent from this preview.</p></div>';
       return;
     }
     root.className = "chats-panes count-"+Math.min(3, ids.length);
@@ -474,29 +561,41 @@
   }
 
   function renderToolbar(){
-    var pipeBtn = document.querySelector('.chats-mode[data-mode="pipeline"]');
-    var inBtn = document.querySelector('.chats-mode[data-mode="inbox"]');
-    if(pipeBtn) pipeBtn.classList.toggle("is-on", mode==="pipeline");
-    if(inBtn) inBtn.classList.toggle("is-on", mode==="inbox");
+    document.querySelectorAll(".chats-mode").forEach(function(btn){
+      var on = btn.getAttribute("data-mode") === mode;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var split = document.getElementById("chats-split");
+    if(split){
+      split.classList.toggle("is-on", splitMode);
+      split.setAttribute("aria-pressed", splitMode ? "true" : "false");
+      split.hidden = mode !== "inbox";
+    }
     var board = document.getElementById("chats-board");
     var inbox = document.getElementById("chats-inbox");
+    var tools = document.getElementById("chats-pipe-tools");
     if(board) board.classList.toggle("hidden", mode!=="pipeline");
+    if(tools) tools.classList.toggle("hidden", mode!=="pipeline");
     if(inbox) inbox.classList.toggle("hidden", mode!=="inbox");
+    document.querySelectorAll(".chats-ibtabs [data-tab]").forEach(function(btn){
+      var on = btn.getAttribute("data-tab") === listTab;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
     var stage = document.getElementById("chats-stage");
     var code = document.getElementById("chats-code");
     var search = document.getElementById("chats-search");
+    var boardSearch = document.getElementById("chats-search-board");
     if(stage && stage.value !== filters.stage) stage.value = filters.stage;
     if(code && code.value !== filters.code) code.value = filters.code;
-    if(search && search.value !== filters.q) search.value = filters.q;
-    var unread = document.getElementById("chats-unread");
-    var mine = document.getElementById("chats-mine");
-    if(unread) unread.classList.toggle("is-on", filters.unread);
-    if(mine) mine.classList.toggle("is-on", filters.mine);
+    if(search && mode==="inbox" && search.value !== filters.q) search.value = filters.q;
+    if(boardSearch && mode==="pipeline" && boardSearch.value !== filters.q) boardSearch.value = filters.q;
   }
 
   function render(){
     renderToolbar();
-    renderChips();
+    renderStats();
     renderBoard();
     renderList();
     renderPanes();
@@ -541,16 +640,14 @@
   function openChat(id, add){
     var chat = byId(id);
     if(!chat) return;
-    if(!add){
+    var shouldAdd = add || splitMode;
+    if(shouldAdd){
       if(openIds.indexOf(id)===-1){
         if(openIds.length >= 3) openIds.shift();
         openIds.push(id);
       }
     } else {
-      if(openIds.indexOf(id)===-1){
-        if(openIds.length >= 3) openIds.shift();
-        openIds.push(id);
-      }
+      openIds = [id];
     }
     focusId = id;
     mobileThread = true;
@@ -577,10 +674,20 @@
         render();
       });
     });
-    var search = document.getElementById("chats-search");
-    if(search){
-      search.addEventListener("input", function(){ filters.q = search.value; render(); });
+    var split = document.getElementById("chats-split");
+    if(split){
+      split.addEventListener("click", function(){
+        splitMode = !splitMode;
+        render();
+      });
     }
+    function onSearch(el){
+      if(!el) return;
+      el.addEventListener("input", function(){ filters.q = el.value; render(); });
+    }
+    onSearch(document.getElementById("chats-search"));
+    onSearch(document.getElementById("chats-search-board"));
+
     var stage = document.getElementById("chats-stage");
     if(stage){
       stage.innerHTML = '<option value="">All stages</option>' + STAGES.map(function(s){
@@ -597,28 +704,18 @@
       }).join("");
       code.addEventListener("change", function(){ filters.code = code.value; render(); });
     }
-    document.getElementById("chats-unread").addEventListener("click", function(){
-      filters.unread = !filters.unread; render();
-    });
-    document.getElementById("chats-mine").addEventListener("click", function(){
-      filters.mine = !filters.mine; render();
-    });
-    document.getElementById("chats-chips").addEventListener("click", function(e){
-      var btn = e.target.closest("[data-clear]");
-      if(!btn) return;
-      var k = btn.getAttribute("data-clear");
-      if(k==="q") filters.q = "";
-      if(k==="stage") filters.stage = "";
-      if(k==="code") filters.code = "";
-      if(k==="unread") filters.unread = false;
-      if(k==="mine") filters.mine = false;
-      render();
+    document.querySelectorAll(".chats-ibtabs [data-tab]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        listTab = btn.getAttribute("data-tab");
+        render();
+      });
     });
 
     var board = document.getElementById("chats-board");
     board.addEventListener("click", function(e){
       var card = e.target.closest(".chats-card");
       if(!card) return;
+      splitMode = e.shiftKey || e.metaKey || splitMode;
       openChat(card.getAttribute("data-id"), e.shiftKey || e.metaKey);
     });
     board.addEventListener("dragstart", function(e){
@@ -647,15 +744,15 @@
       e.preventDefault();
       var id = e.dataTransfer.getData("text/plain");
       var chat = byId(id);
-      var stage = col.getAttribute("data-stage");
+      var st = col.getAttribute("data-stage");
       col.classList.remove("is-over");
-      if(chat && stage) moveStage(chat, stage);
+      if(chat && st) moveStage(chat, st);
     });
 
     document.getElementById("chats-list").addEventListener("click", function(e){
       var row = e.target.closest(".chats-row");
       if(!row) return;
-      openChat(row.getAttribute("data-id"), e.shiftKey || e.metaKey || openIds.length>0);
+      openChat(row.getAttribute("data-id"), e.shiftKey || e.metaKey);
     });
 
     var panes = document.getElementById("chats-panes");
@@ -663,7 +760,7 @@
       var pane = e.target.closest(".chat-pane");
       if(pane) focusId = pane.getAttribute("data-pane");
       var back = e.target.closest("[data-back]");
-      if(back){ mobileThread = false; render(); return; }
+      if(back){ mobileThread = false; openIds = []; focusId = null; render(); return; }
       var close = e.target.closest("[data-close]");
       if(close){ closeChat(close.getAttribute("data-close")); return; }
       var details = e.target.closest("[data-details]");
@@ -684,7 +781,6 @@
         var q = QUICK.filter(function(x){ return x.id===quick.getAttribute("data-quick"); })[0];
         if(!chat || !q) return;
         if(q.action==="link") sendPayment(chat);
-        else if(q.action==="tracking") addTracking(chat);
         else sendReply(chat, q.text);
         return;
       }
@@ -746,26 +842,34 @@
 
   function applyHash(hash){
     hash = (hash||"").replace(/^#/, "");
-    if(hash==="chats-inbox"){
-      mode = "inbox";
-      openIds = ["c3"];
-      focusId = "c3";
-      detailsOn = true;
-      mobileThread = true;
-      var c = byId("c3");
-      if(c) c.unread = 0;
-    } else if(hash==="chats-multi"){
-      mode = "inbox";
-      openIds = ["c1","c3","c5"];
-      focusId = "c3";
-      detailsOn = false;
-      mobileThread = true;
-      openIds.forEach(function(id){ var ch = byId(id); if(ch) ch.unread = 0; });
-    } else {
+    splitMode = false;
+    detailsOn = false;
+    listTab = "all";
+    filters.q = "";
+    if(hash==="chats-pipeline"){
       mode = "pipeline";
       openIds = [];
       focusId = null;
-      detailsOn = false;
+      mobileThread = false;
+    } else if(hash==="chats-multi"){
+      mode = "inbox";
+      splitMode = true;
+      openIds = ["c1","c3","c5"];
+      focusId = "c3";
+      mobileThread = true;
+      openIds.forEach(function(id){ var ch = byId(id); if(ch) ch.unread = 0; });
+    } else if(hash==="chats-open" || hash==="chats-inbox" || hash==="chats-thread"){
+      mode = "inbox";
+      openIds = ["c3"];
+      focusId = "c3";
+      detailsOn = (hash==="chats-inbox");
+      mobileThread = true;
+      var c = byId("c3");
+      if(c) c.unread = 0;
+    } else {
+      mode = "inbox";
+      openIds = [];
+      focusId = null;
       mobileThread = false;
     }
     render();
@@ -776,10 +880,12 @@
     var params = new URLSearchParams(location.search);
     var hash = (location.hash||"").replace(/^#/, "");
     var demoParam = params.get("demo") || params.get("chats");
-    if(demoParam==="inbox") hash = "chats-inbox";
+    if(demoParam==="inbox" || demoParam==="open") hash = "chats-open";
+    if(demoParam==="empty" || demoParam==="list") hash = "chats-empty";
     if(demoParam==="multi") hash = "chats-multi";
     if(demoParam==="pipeline") hash = "chats-pipeline";
-    demo = /^(chats-inbox|chats-multi|chats-pipeline)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
+    if(demoParam==="thread") hash = "chats-thread";
+    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
     if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
     load();
     bind();
