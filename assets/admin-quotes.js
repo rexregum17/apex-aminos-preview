@@ -4,10 +4,10 @@
 
   var STORE_CAT = "apexAdminCatalog";
   var STORE_QUOTES = "apexAdminQuotes";
-  var SHIP = [
-    {id:"none", label:"No shipping charge", fee:0},
-    {id:"standard", label:"Standard", fee:12},
-    {id:"express", label:"Express", fee:28}
+  var SHIP_PRESETS = [
+    {id:"standard", label:"Standard", type:"flat", value:12},
+    {id:"expedited", label:"Expedited", type:"flat", value:28},
+    {id:"free", label:"Free", type:"flat", value:0}
   ];
 
   var seedCatalog = [{"id":"reta-10","sku":"APX-RETA-10","product":"Retatrutide","strength":"10 mg","pack":"10 vials","cost":82,"base":120,"lots":["LOT-RET-2501"],"status":"active","category":"Metabolic"},{"id":"reta-15mg","sku":"APX-RETA-15MG","product":"Retatrutide","strength":"15 mg","pack":"10 vials","cost":90,"base":132,"lots":["LOT-RET-2502"],"status":"active","category":"Metabolic"},{"id":"reta-20mg","sku":"APX-RETA-20MG","product":"Retatrutide","strength":"20 mg","pack":"10 vials","cost":98,"base":144,"lots":["LOT-RET-2503"],"status":"active","category":"Metabolic"},{"id":"reta-30mg","sku":"APX-RETA-30MG","product":"Retatrutide","strength":"30 mg","pack":"10 vials","cost":109,"base":160,"lots":["LOT-RET-2504"],"status":"active","category":"Metabolic"},{"id":"reta-40mg","sku":"APX-RETA-40MG","product":"Retatrutide","strength":"40 mg","pack":"10 vials","cost":120,"base":176,"lots":["LOT-RET-2505"],"status":"active","category":"Metabolic"},{"id":"reta-50mg","sku":"APX-RETA-50MG","product":"Retatrutide","strength":"50 mg","pack":"10 vials","cost":131,"base":192,"lots":["LOT-RET-2506"],"status":"active","category":"Metabolic"},{"id":"reta-60mg","sku":"APX-RETA-60MG","product":"Retatrutide","strength":"60 mg","pack":"10 vials","cost":141,"base":208,"lots":["LOT-RET-2507"],"status":"active","category":"Metabolic"},{"id":"tirz-10mg","sku":"APX-TIRZ-10MG","product":"Tirzepatide","strength":"10 mg","pack":"10 vials","cost":79,"base":116,"lots":["LOT-TIR-2508"],"status":"active","category":"Metabolic"},{"id":"tirz-15mg","sku":"APX-TIRZ-15MG","product":"Tirzepatide","strength":"15 mg","pack":"10 vials","cost":87,"base":128,"lots":["LOT-TIR-2509"],"status":"active","category":"Metabolic"},{"id":"tirz-20","sku":"APX-TIRZ-20","product":"Tirzepatide","strength":"20 mg","pack":"10 vials","cost":95,"base":140,"lots":["LOT-TIR-2510"],"status":"active","category":"Metabolic"},{"id":"tirz-30mg","sku":"APX-TIRZ-30MG","product":"Tirzepatide","strength":"30 mg","pack":"10 vials","cost":106,"base":156,"lots":["LOT-TIR-2511"],"status":"active","category":"Metabolic"},{"id":"tirz-40mg","sku":"APX-TIRZ-40MG","product":"Tirzepatide","strength":"40 mg","pack":"10 vials","cost":117,"base":172,"lots":["LOT-TIR-2512"],"status":"active","category":"Metabolic"},{"id":"tirz-50mg","sku":"APX-TIRZ-50MG","product":"Tirzepatide","strength":"50 mg","pack":"10 vials","cost":128,"base":188,"lots":["LOT-TIR-2513"],"status":"active","category":"Metabolic"},{"id":"tirz-60mg","sku":"APX-TIRZ-60MG","product":"Tirzepatide","strength":"60 mg","pack":"10 vials","cost":139,"base":204,"lots":["LOT-TIR-2514"],"status":"active","category":"Metabolic"},{"id":"ghk-50","sku":"APX-GHK-50","product":"GHK-Cu","strength":"50 mg","pack":"10 vials","cost":57,"base":84,"lots":["LOT-GHK-2515"],"status":"active","category":"Peptide"},{"id":"ghk-100mg","sku":"APX-GHK-100MG","product":"GHK-Cu","strength":"100 mg","pack":"10 vials","cost":75,"base":110,"lots":["LOT-GHK-2516"],"status":"active","category":"Peptide"},{"id":"bpc-5","sku":"APX-BPC-5","product":"BPC-157","strength":"5 mg","pack":"10 vials","cost":50,"base":73,"lots":["LOT-BPC-2517"],"status":"active","category":"Peptide"},{"id":"bpc-10","sku":"APX-BPC-10","product":"BPC-157","strength":"10 mg","pack":"10 vials","cost":61,"base":90,"lots":["LOT-BPC-2518"],"status":"active","category":"Peptide"},{"id":"tb-5","sku":"APX-TB-5","product":"TB-500","strength":"5 mg","pack":"10 vials","cost":48,"base":70,"lots":["LOT-TB-2519"],"status":"active","category":"Peptide"},{"id":"tb-10mg","sku":"APX-TB-10MG","product":"TB-500","strength":"10 mg","pack":"10 vials","cost":60,"base":88,"lots":["LOT-TB-2520"],"status":"active","category":"Peptide"},{"id":"mots-10","sku":"APX-MOTS-10","product":"MOTS-c","strength":"10 mg","pack":"10 vials","cost":54,"base":80,"lots":["LOT-MOT-2521"],"status":"active","category":"Peptide"},{"id":"mots-20mg","sku":"APX-MOTS-20MG","product":"MOTS-c","strength":"20 mg","pack":"10 vials","cost":65,"base":96,"lots":["LOT-MOT-2522"],"status":"active","category":"Peptide"},{"id":"mots-40mg","sku":"APX-MOTS-40MG","product":"MOTS-c","strength":"40 mg","pack":"10 vials","cost":80,"base":118,"lots":["LOT-MOT-2523"],"status":"active","category":"Peptide"},{"id":"tesa-10","sku":"APX-TESA-10","product":"Tesamorelin","strength":"10 mg","pack":"10 vials","cost":63,"base":92,"lots":["LOT-TES-2524"],"status":"active","category":"Peptide"},{"id":"tesa-20mg","sku":"APX-TESA-20MG","product":"Tesamorelin","strength":"20 mg","pack":"10 vials","cost":78,"base":114,"lots":["LOT-TES-2525"],"status":"active","category":"Peptide"},{"id":"sel-5mg","sku":"APX-SEL-5MG","product":"Selank","strength":"5 mg","pack":"10 vials","cost":46,"base":68,"lots":["LOT-SEL-2526"],"status":"active","category":"Peptide"},{"id":"sel-10","sku":"APX-SEL-10","product":"Selank","strength":"10 mg","pack":"10 vials","cost":56,"base":82,"lots":["LOT-SEL-2527"],"status":"active","category":"Peptide"},{"id":"mt1-10mg","sku":"APX-MT1-10MG","product":"Melanotan I","strength":"10 mg","pack":"10 vials","cost":50,"base":74,"lots":["LOT-MT1-2528"],"status":"paused","category":"Peptide"},{"id":"mt2-10mg","sku":"APX-MT2-10MG","product":"Melanotan II","strength":"10 mg","pack":"10 vials","cost":52,"base":76,"lots":["LOT-MT2-2529"],"status":"active","category":"Peptide"},{"id":"semax-5mg","sku":"APX-SEMAX-5MG","product":"Semax","strength":"5 mg","pack":"10 vials","cost":45,"base":66,"lots":["LOT-SEM-2530"],"status":"active","category":"Peptide"},{"id":"semax-10mg","sku":"APX-SEMAX-10MG","product":"Semax","strength":"10 mg","pack":"10 vials","cost":54,"base":80,"lots":["LOT-SEM-2531"],"status":"active","category":"Peptide"},{"id":"ipa-5","sku":"APX-IPA-5","product":"Ipamorelin","strength":"5 mg","pack":"10 vials","cost":49,"base":72,"lots":["LOT-IPA-2532"],"status":"active","category":"Peptide"},{"id":"ss31-10mg","sku":"APX-SS31-10MG","product":"SS-31","strength":"10 mg","pack":"10 vials","cost":67,"base":98,"lots":["LOT-SS3-2533"],"status":"active","category":"Peptide"},{"id":"cjc-dac-5mg","sku":"APX-CJCDAC-5MG","product":"CJC-1295 with DAC","strength":"5 mg","pack":"10 vials","cost":64,"base":94,"lots":["LOT-CJC-2534"],"status":"active","category":"Peptide"},{"id":"cjc-nodac-10mg","sku":"APX-CJCNO-10MG","product":"CJC-1295 no DAC","strength":"10 mg","pack":"10 vials","cost":61,"base":90,"lots":["LOT-CJC-2535"],"status":"active","category":"Peptide"},{"id":"pt141-10mg","sku":"APX-PT141-10MG","product":"PT-141","strength":"10 mg","pack":"10 vials","cost":53,"base":78,"lots":["LOT-PT1-2536"],"status":"active","category":"Peptide"},{"id":"kpv-5mg","sku":"APX-KPV-5MG","product":"KPV","strength":"5 mg","pack":"10 vials","cost":44,"base":64,"lots":["LOT-KPV-2537"],"status":"active","category":"Peptide"},{"id":"glu-600","sku":"APX-GLU-600","product":"Glutathione","strength":"600 mg","pack":"10 vials","cost":52,"base":76,"lots":["LOT-GLU-2538"],"status":"active","category":"Compound"},{"id":"glu-1500mg","sku":"APX-GLU-1500MG","product":"Glutathione","strength":"1500 mg","pack":"10 vials","cost":69,"base":102,"lots":["LOT-GLU-2539"],"status":"active","category":"Compound"},{"id":"nad-500","sku":"APX-NAD-500","product":"NAD+","strength":"500 mg","pack":"10 vials","cost":58,"base":86,"lots":["LOT-NAD-2540"],"status":"active","category":"Compound"},{"id":"nad-1000mg","sku":"APX-NAD-1000MG","product":"NAD+","strength":"1000 mg","pack":"10 vials","cost":76,"base":112,"lots":["LOT-NAD-2541"],"status":"active","category":"Compound"},{"id":"a1mq-50mg","sku":"APX-A1MQ-50MG","product":"5-Amino-1MQ","strength":"50 mg","pack":"10 vials","cost":60,"base":88,"lots":["LOT-A1M-2542"],"status":"active","category":"Compound"},{"id":"blend-gtbk","sku":"APX-BL-GTBK","product":"GHK-Cu 50 mg + TB-500 10 mg + BPC-157 10 mg + KPV 10 mg","strength":"80 mg/vial","pack":"10 vials","cost":114,"base":168,"lots":["LOT-BLN-2501"],"status":"active","category":"Blend"},{"id":"blend-bpcghk","sku":"APX-BL-BPCGHK","product":"BPC-157 10 mg + GHK-Cu 50 mg","strength":"70 mg/vial","pack":"10 vials","cost":97,"base":142,"lots":["LOT-BLN-2502"],"status":"active","category":"Blend"},{"id":"blend-bpctb5","sku":"APX-BL-BPCTB5","product":"BPC-157 5 mg + TB-500 5 mg","strength":"10 mg/vial","pack":"10 vials","cost":80,"base":118,"lots":["LOT-BLN-2503"],"status":"active","category":"Blend"},{"id":"blend-bpctb10","sku":"APX-BL-BPCTB10","product":"BPC-157 10 mg + TB-500 10 mg","strength":"10 mg + 10 mg","pack":"10 vials","cost":86,"base":126,"lots":["LOT-BLN-2504"],"status":"active","category":"Blend"},{"id":"blend-cjcipa","sku":"APX-BL-CJCIPA","product":"CJC + Ipamorelin","strength":"10 mg/vial","pack":"10 vials","cost":91,"base":134,"lots":["LOT-BLN-2505"],"status":"active","category":"Blend"}];
@@ -105,48 +105,93 @@
       return Date.parse(b.updatedAt||b.createdAt||0) - Date.parse(a.updatedAt||a.createdAt||0);
     });
   }
-  function latestQuote(chatId){ return quotesForChat(chatId)[0] || null; }
-
-  function shipFee(id){
-    for(var i=0;i<SHIP.length;i++) if(SHIP[i].id===id) return SHIP[i].fee;
-    return 0;
-  }
-  function shipLabel(id){
-    for(var i=0;i<SHIP.length;i++) if(SHIP[i].id===id) return SHIP[i].label;
-    return "Shipping";
+  function latestQuote(chatId){
+    var list = quotesForChat(chatId).filter(function(q){ return q.status!=="replaced"; });
+    return list[0] || quotesForChat(chatId)[0] || null;
   }
 
+  function validLabel(iso){
+    var t = Date.parse(iso);
+    if(!t) return "";
+    return new Date(t).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric", timeZone:"America/New_York"});
+  }
+  function catalogCost(id){
+    var p = bySku(id);
+    return p && typeof p.cost==="number" ? p.cost : 0;
+  }
+  function lineMarkupSpec(l, q){
+    if(l && (l.markupMode==="percent" || l.markupMode==="flat")){
+      return {type:l.markupMode, value:parseNum(l.markupValue), custom:true};
+    }
+    return {type:q.markupType==="flat" ? "flat" : "percent", value:parseNum(q.markupValue), custom:false};
+  }
+  function applyShipPreset(q, id){
+    var pre = null;
+    SHIP_PRESETS.forEach(function(s){ if(s.id===id) pre=s; });
+    if(!pre) return;
+    q.shipPreset = pre.id;
+    q.shipType = pre.type;
+    q.shipValue = pre.value;
+  }
+  function migrateShipping(q){
+    if(q.shipType && q.shipValue!=null && q.shipValue!=="") return;
+    var old = q.shipping;
+    if(old==="express" || old==="expedited") applyShipPreset(q, "expedited");
+    else if(old==="none" || old==="free") applyShipPreset(q, "free");
+    else applyShipPreset(q, "standard");
+  }
   function compute(q){
     q.lines = q.lines || [];
-    var baseSub = 0;
+    if(!q.markupType) q.markupType = "percent";
+    if(q.markupValue==null || q.markupValue==="") q.markupValue = markupPct(q.code);
+    if(!q.version) q.version = 1;
+    if(!q.family) q.family = q.id;
+    migrateShipping(q);
+    var itemsTotal = 0;
+    var markupTotal = 0;
+    var costTotal = 0;
+    var baseTotal = 0;
     q.lines.forEach(function(l){
       l.qty = Math.max(1, parseNum(l.qty)||1);
       l.base = parseNum(l.base);
+      if(l.cost==null || l.cost==="") l.cost = catalogCost(l.id);
+      l.cost = parseNum(l.cost);
       l.lineBase = Math.round(l.base * l.qty * 100)/100;
-      baseSub += l.lineBase;
+      l.lineCost = Math.round(l.cost * l.qty * 100)/100;
+      var spec = lineMarkupSpec(l, q);
+      var m = spec.type==="flat" ? parseNum(spec.value) : l.lineBase * (parseNum(spec.value)/100);
+      if(m<0) m = 0;
+      l.markupAmount = Math.round(m*100)/100;
+      l.linePrice = Math.round((l.lineBase + l.markupAmount)*100)/100;
+      l.markupTypeUsed = spec.type;
+      l.markupValueUsed = parseNum(spec.value);
+      itemsTotal += l.linePrice;
+      markupTotal += l.markupAmount;
+      costTotal += l.lineCost;
+      baseTotal += l.lineBase;
     });
-    q.baseSubtotal = Math.round(baseSub*100)/100;
-    var disc = 0;
-    if(q.discountType==="percent") disc = q.baseSubtotal * (parseNum(q.discountValue)/100);
-    else disc = parseNum(q.discountValue);
-    if(disc < 0) disc = 0;
-    if(disc > q.baseSubtotal) disc = q.baseSubtotal;
-    q.discountAmount = Math.round(disc*100)/100;
-    q.markupPct = markupPct(q.code);
-    q.markupAmount = Math.round((q.baseSubtotal - q.discountAmount) * (q.markupPct/100) * 100)/100;
-    q.shippingFee = shipFee(q.shipping);
-    q.total = Math.round((q.baseSubtotal - q.discountAmount + q.markupAmount + q.shippingFee)*100)/100;
+    q.baseSubtotal = Math.round(baseTotal*100)/100;
+    q.costTotal = Math.round(costTotal*100)/100;
+    q.itemsTotal = Math.round(itemsTotal*100)/100;
+    q.markupAmount = Math.round(markupTotal*100)/100;
     q.earnings = q.markupAmount;
+    var ship = 0;
+    if(q.shipType==="percent") ship = q.itemsTotal * (parseNum(q.shipValue)/100);
+    else ship = parseNum(q.shipValue);
+    if(ship<0) ship = 0;
+    q.shippingFee = Math.round(ship*100)/100;
+    q.total = Math.round((q.itemsTotal + q.shippingFee)*100)/100;
     return q;
   }
 
   function liveStatus(q){
     if(!q) return "";
+    if(q.status==="replaced") return "replaced";
     if(q.status==="sent" && q.validUntil && Date.parse(q.validUntil) < now()) return "expired";
     return q.status;
   }
   function statusLabel(s){
-    return ({draft:"Draft", sent:"Sent", accepted:"Accepted", expired:"Expired", paid:"Paid"})[s] || s;
+    return ({draft:"Draft", sent:"Sent", accepted:"Accepted", expired:"Expired", paid:"Paid", replaced:"Replaced"})[s] || s;
   }
 
   function isDemoInit(){
@@ -155,9 +200,11 @@
     var demoParam = params.get("demo");
     if(demoParam==="master") hash = "master";
     if(demoParam==="quote") hash = "chats-quote";
-    if(demoParam==="quoted" || demoParam==="quote-card") hash = "chats-quoted";
+    if(demoParam==="quoted" || demoParam==="quote-card" || demoParam==="quote-web") hash = "chats-quoted";
+    if(demoParam==="quote-wa") hash = "chats-quote-wa";
+    if(demoParam==="quote-v2") hash = "chats-quote-v2";
     if(demoParam==="quotes" || demoParam==="inbox-quotes") hash = "quotes";
-    demo = /^(master|chats-quote|chats-quoted|quotes)$/.test(hash) || !!demoParam || params.get("freeze")==="1" || (chats() && chats().isDemo && chats().isDemo());
+    demo = /^(master|chats-quote|chats-quoted|chats-quote-wa|chats-quote-v2|quotes)$/.test(hash) || !!demoParam || params.get("freeze")==="1" || (chats() && chats().isDemo && chats().isDemo());
     return hash;
   }
 
@@ -174,13 +221,14 @@
       var p = null;
       seedCatalog.forEach(function(c){ if(c.id===id) p=c; });
       if(!p) return null;
-      return {id:p.id, sku:p.sku, product:p.product, strength:p.strength, pack:p.pack, qty:qty, base:p.base, lot:(p.lots&&p.lots[0])||""};
+      return {id:p.id, sku:p.sku, product:p.product, strength:p.strength, pack:p.pack, qty:qty, base:p.base, cost:p.cost, lot:(p.lots&&p.lots[0])||"", markupMode:""};
     }
     var list = [
       compute({
         id:"q-c1", chatId:"c1", order:"APX-1062", customer:"Maya", channel:"whatsapp",
         code:"APX-JOHN", distributor:"John",
-        status:"draft", shipping:"standard", discountType:"amount", discountValue:0,
+        status:"draft", shipping:"standard", markupType:"percent", markupValue:15,
+        shipType:"flat", shipValue:12, shipPreset:"standard", version:1, family:"q-c1",
         validUntil:"2026-12-08T23:59:00-05:00",
         createdAt:"2026-12-01T14:00:00-05:00", updatedAt:"2026-12-01T14:00:00-05:00",
         notes:"Requested in chat: BPC-157, 5 mg, 5 vials.",
@@ -189,25 +237,40 @@
       compute({
         id:"q-c3", chatId:"c3", order:"APX-1058", customer:"Jordan", channel:"website",
         code:"APX-JOHN", distributor:"John",
-        status:"sent", shipping:"standard", discountType:"amount", discountValue:0,
+        status:"sent", shipping:"standard", markupType:"percent", markupValue:15,
+        shipType:"flat", shipValue:12, shipPreset:"standard", version:1, family:"q-c3",
         validUntil:"2026-12-08T23:59:00-05:00",
         createdAt:"2026-12-01T12:45:00-05:00", updatedAt:"2026-12-01T12:46:00-05:00",
         notes:"",
         lines:[line("reta-10",1)]
       }),
       compute({
-        id:"q-c2", chatId:"c2", order:"APX-1063", customer:"Luis", channel:"website",
+        id:"q-c2v1", chatId:"c2", order:"APX-1063", customer:"Luis", channel:"website",
         code:"APX-MAYA", distributor:"Maya",
-        status:"draft", shipping:"none", discountType:"amount", discountValue:0,
-        validUntil:"",
-        createdAt:"2026-12-01T13:44:00-05:00", updatedAt:"2026-12-01T13:44:00-05:00",
+        status:"replaced", shipping:"standard", markupType:"percent", markupValue:12,
+        shipType:"flat", shipValue:12, shipPreset:"standard", version:1, family:"q-c2v1",
+        replacedBy:"q-c2v2",
+        validUntil:"2026-12-08T23:59:00-05:00",
+        createdAt:"2026-12-01T13:48:00-05:00", updatedAt:"2026-12-01T13:56:00-05:00",
         notes:"Requested in chat: GHK-Cu, 50 mg, 2 vials.",
         lines:[line("ghk-50",1)]
       }),
       compute({
-        id:"q-c4", chatId:"c4", order:"APX-1059", customer:"Nora", channel:"whatsapp",
+        id:"q-c2v2", chatId:"c2", order:"APX-1063", customer:"Luis", channel:"website",
         code:"APX-MAYA", distributor:"Maya",
-        status:"sent", shipping:"express", discountType:"percent", discountValue:0,
+        status:"sent", shipping:"free", markupType:"percent", markupValue:12,
+        shipType:"flat", shipValue:0, shipPreset:"free", version:2, family:"q-c2v1",
+        replaces:"q-c2v1",
+        validUntil:"2026-12-08T23:59:00-05:00",
+        createdAt:"2026-12-01T13:56:00-05:00", updatedAt:"2026-12-01T13:56:00-05:00",
+        notes:"Revised shipping at the customer's request.",
+        lines:[line("ghk-50",1)]
+      }),
+      compute({
+        id:"q-c4", chatId:"c4", order:"APX-1059", customer:"Nora", channel:"whatsapp",
+        code:"APX-RUI", distributor:"Rui",
+        status:"sent", shipping:"expedited", markupType:"percent", markupValue:10,
+        shipType:"flat", shipValue:28, shipPreset:"expedited", version:1, family:"q-c4",
         validUntil:"2026-12-08T23:59:00-05:00",
         createdAt:"2026-12-01T10:30:00-05:00", updatedAt:"2026-12-01T10:32:00-05:00",
         notes:"",
@@ -216,7 +279,8 @@
       compute({
         id:"q-c6", chatId:"c6", order:"APX-1055", customer:"Asha", channel:"website",
         code:"APX-RUI", distributor:"Rui",
-        status:"sent", shipping:"standard", discountType:"amount", discountValue:0,
+        status:"sent", shipping:"standard", markupType:"percent", markupValue:10,
+        shipType:"flat", shipValue:12, shipPreset:"standard", version:1, family:"q-c6",
         validUntil:"2026-11-27T23:59:00-05:00",
         createdAt:"2026-11-20T15:00:00-05:00", updatedAt:"2026-11-20T15:10:00-05:00",
         notes:"",
@@ -225,7 +289,8 @@
       compute({
         id:"q-c7", chatId:"c7", order:"APX-1049", customer:"Omar", channel:"whatsapp",
         code:"APX-MAYA", distributor:"Maya",
-        status:"paid", shipping:"standard", discountType:"amount", discountValue:0,
+        status:"paid", shipping:"standard", markupType:"percent", markupValue:12,
+        shipType:"flat", shipValue:12, shipPreset:"standard", version:1, family:"q-c7",
         validUntil:"2026-12-08T23:59:00-05:00",
         acceptedAt:"2026-12-01T08:40:00-05:00",
         createdAt:"2026-11-30T13:00:00-05:00", updatedAt:"2026-12-01T08:50:00-05:00",
@@ -236,7 +301,8 @@
       compute({
         id:"q-c8", chatId:"c8", order:"APX-1044", customer:"Tess", channel:"website",
         code:"APX-RUI", distributor:"Rui",
-        status:"paid", shipping:"standard", discountType:"amount", discountValue:0,
+        status:"paid", shipping:"standard", markupType:"percent", markupValue:10,
+        shipType:"flat", shipValue:12, shipPreset:"standard", version:1, family:"q-c8",
         validUntil:"2026-12-07T23:59:00-05:00",
         acceptedAt:"2026-11-30T09:10:00-05:00",
         createdAt:"2026-11-29T15:00:00-05:00", updatedAt:"2026-11-30T09:20:00-05:00",
@@ -306,7 +372,7 @@
 
   function blankQuote(chat){
     var ch = chats() && chats().channelOf ? chats().channelOf(chat) : (chat.channel||"website");
-    return compute({
+    var q = compute({
       id: nextQuoteId(),
       chatId: chat.id,
       order: chat.order,
@@ -316,14 +382,21 @@
       distributor: chat.distributor||"",
       status: "draft",
       shipping: "standard",
-      discountType: "amount",
-      discountValue: 0,
+      markupType: "percent",
+      markupValue: markupPct(chat.code||""),
+      shipType: "flat",
+      shipValue: 12,
+      shipPreset: "standard",
+      version: 1,
+      family: "",
       validUntil: "",
       createdAt: isoNow(),
       updatedAt: isoNow(),
       notes: "",
       lines: []
     });
+    if(!q.family) q.family = q.id;
+    return q;
   }
 
   function attachToChat(q){
@@ -455,7 +528,7 @@
       '<label class="visually-hidden" for="quotes-status">Status</label>'+
       '<select id="quotes-status">'+
         '<option value="">All statuses</option>'+
-        ["draft","sent","accepted","expired","paid"].map(function(s){
+        ["draft","sent","accepted","replaced","expired","paid"].map(function(s){
           return '<option value="'+s+'"'+(inboxFilter.status===s?" selected":"")+'>'+statusLabel(s)+'</option>';
         }).join("")+
       '</select>'+
@@ -482,27 +555,57 @@
       '</div>';
   }
 
-  function quoteCardHtml(q){
+  function lockIcon(){
+    return '<svg class="q-lock-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3.2" y="7.2" width="9.6" height="6.4" fill="none" stroke="currentColor" stroke-width="1.25"/><path fill="none" stroke="currentColor" stroke-width="1.25" d="M5.2 7.2V5.2a2.8 2.8 0 0 1 5.6 0v2"/></svg>';
+  }
+  function quoteTitle(q){
+    var ver = q.version && q.version>1 ? " · v"+q.version : (q.status==="replaced" ? " · v"+(q.version||1) : "");
+    return "Quote "+(q.order||"") + ver;
+  }
+  function quoteCardHtml(q, opts){
+    opts = opts || {};
     if(!q) return "";
     var st = liveStatus(q);
     compute(q);
     var lines = (q.lines||[]).map(function(l){
-      return '<div class="q-card-line"><span>'+esc(l.product)+", "+esc(l.strength)+", "+esc(String(l.qty))+" × "+esc(l.pack)+'</span><span>'+money(l.lineBase)+'</span></div>';
+      return '<div class="q-card-line"><span>'+esc(l.product)+", "+esc(l.strength)+' · '+esc(String(l.qty))+" × "+esc(l.pack)+'</span><span>'+money(l.linePrice)+'</span></div>';
     }).join("");
-    var canAccept = st==="sent";
-    return '<div class="chat-quote" data-quote-card="'+esc(q.id)+'">'+
-      '<div class="q-card-head"><strong>Quote '+esc(q.order)+'</strong><span class="pill">'+esc(statusLabel(st))+'</span></div>'+
-      (q.validUntil?'<p class="q-card-valid">Valid through '+esc(clock(q.validUntil).split(",")[0] || clock(q.validUntil))+'</p>':'')+
-      lines+
-      (q.discountAmount?'<div class="q-card-line"><span>Discount</span><span>−'+money(q.discountAmount)+'</span></div>':'')+
-      '<div class="q-card-line"><span>Markup '+(q.markupPct||0)+'% '+(q.code?("(" + q.code + ")"):"")+'</span><span>'+money(q.markupAmount)+'</span></div>'+
-      '<div class="q-card-line"><span>'+esc(shipLabel(q.shipping))+'</span><span>'+money(q.shippingFee)+'</span></div>'+
-      '<div class="q-card-total"><span>Total</span><span>'+money(q.total)+' <span class="ex">Example data</span></span></div>'+
-      (canAccept?'<button type="button" class="btn sm" data-accept-quote="'+esc(q.id)+'">Accept quote</button>':'')+
-      (st==="accepted"||st==="paid"?'<p class="chat-hint">Accepted in this preview.</p>':'')+
-      (st==="expired"?'<p class="chat-hint">This quote has expired.</p>':'')+
-      '<p class="chat-hint">Preview only. Nothing is charged or sent.</p>'+
+    var canAccept = st==="sent" && !opts.preview;
+    var cls = "chat-quote" + (opts.preview?" is-preview":"") + (st==="replaced"?" is-replaced":"");
+    return '<div class="'+cls+'" data-quote-card="'+esc(q.id)+'">'+
+      '<div class="q-brand"><img src="assets/logo-dark.png" alt="Apex Aminos"></div>'+
+      '<div class="q-card-body">'+
+        (st==="replaced"?'<div class="q-replaced-banner">Replaced'+(q.version?' · Quote v'+q.version:'')+'</div>':'')+
+        '<div class="q-card-kicker">'+esc(quoteTitle(q))+'</div>'+
+        (q.validUntil?'<p class="q-card-valid">Valid until '+esc(validLabel(q.validUntil))+'</p>':'')+
+        lines+
+        '<div class="q-card-line"><span>Shipping</span><span>'+money(q.shippingFee)+'</span></div>'+
+        '<div class="q-card-total"><span>Total</span><span>'+money(q.total)+'</span></div>'+
+        '<p class="q-lock">'+lockIcon()+' Quote locked</p>'+
+        '<p class="q-ruo">For research use only. Not for human consumption.</p>'+
+        (canAccept?'<button type="button" class="btn sm" data-accept-quote="'+esc(q.id)+'">Accept</button>':'')+
+        (opts.preview && st!=="replaced"?'<button type="button" class="btn sm" disabled>Accept</button>':'')+
+        (st==="accepted"||st==="paid"?'<p class="q-card-note">Accepted in this preview.</p>':'')+
+        (st==="expired"?'<p class="q-card-note">This quote has expired.</p>':'')+
+        '<p class="q-card-foot">Preview only. Nothing is charged or sent.</p>'+
+      '</div>'+
+    '</div>';
+  }
+  function lineInternalHtml(l){
+    return '<div class="q-internal" data-line-internal="x">'+
+      '<div class="q-internal-tag">Internal · <span class="ex">Example data</span></div>'+
+      '<div><span>Cost</span><span>'+money(l.lineCost)+'</span></div>'+
+      '<div><span>Markup amount</span><span>'+money(l.markupAmount)+'</span></div>'+
+      '<div><span>Line price</span><span>'+money(l.linePrice)+'</span></div>'+
       '</div>';
+  }
+  function internalTotalsHtml(q){
+    return '<div class="q-internal-tag">Internal · <span class="ex">Example data</span></div>'+
+      '<div><span>Cost</span><span>'+money(q.costTotal)+'</span></div>'+
+      '<div><span>Markup amount</span><span>'+money(q.markupAmount)+'</span></div>'+
+      '<div><span>Items</span><span>'+money(q.itemsTotal)+'</span></div>'+
+      '<div><span>Shipping</span><span>'+money(q.shippingFee)+'</span></div>'+
+      '<div class="total"><span>Total</span><span>'+money(q.total)+'</span></div>';
   }
 
   function renderDrawer(){
@@ -547,6 +650,8 @@
       var hand = onHand(l.id);
       var warn = l.qty>hand ? "Only "+hand+" on hand." : (hand<=lowMark()?"Low stock: "+hand+" on hand.":"");
       if(hasBackorder(l.product,l.strength)) warn = (warn?warn+" ":"")+"Warehouse has a backorder on this item.";
+      var mode = l.markupMode==="percent"||l.markupMode==="flat" ? l.markupMode : "quote";
+      var mval = mode==="quote" ? "" : esc(String(l.markupValue==null?"":l.markupValue));
       return '<div class="q-line" data-line="'+i+'">'+
         '<div class="q-line-top"><strong>'+esc(l.product)+', '+esc(l.strength)+'</strong>'+
         '<button type="button" class="chat-iconbtn" data-del-line="'+i+'" title="Remove">×</button></div>'+
@@ -554,15 +659,22 @@
           '<label>Qty <input data-line-qty="'+i+'" type="number" min="1" value="'+esc(String(l.qty))+'"></label>'+
           '<div class="muted">'+esc(l.pack)+'</div>'+
           '<div>'+money(l.base)+' each</div>'+
-          '<div>'+money(l.lineBase)+'</div>'+
+          '<div>'+money(l.linePrice)+'</div>'+
+        '</div>'+
+        '<div class="q-line-mark">'+
+          '<span>Line markup</span>'+
+          '<div class="q-seg" role="group" aria-label="Line markup">'+
+            '<button type="button" class="'+(mode==="quote"?"is-on":"")+'" data-line-mode="'+i+'" data-mode="quote">Quote default</button>'+
+            '<button type="button" class="'+(mode==="percent"?"is-on":"")+'" data-line-mode="'+i+'" data-mode="percent">%</button>'+
+            '<button type="button" class="'+(mode==="flat"?"is-on":"")+'" data-line-mode="'+i+'" data-mode="flat">$</button>'+
+          '</div>'+
+          (mode==="quote"?'<span class="muted">Uses the quote markup</span>':'<input data-line-markup="'+i+'" inputmode="decimal" value="'+mval+'" aria-label="Line markup value">')+
         '</div>'+
         '<div class="muted">'+hand+' on hand · live from the warehouse</div>'+
+        lineInternalHtml(l).replace('data-line-internal="x"', 'data-line-internal="'+i+'"')+
         (warn?'<div class="q-warn">'+esc(warn)+'</div>':'')+
         '</div>';
     }).join("") || '<p class="muted">Add a product from the master list to start this quote.</p>';
-    var shipOpts = SHIP.map(function(s){
-      return '<option value="'+s.id+'"'+(q.shipping===s.id?" selected":"")+'>'+esc(s.label)+(s.fee?(" · "+money(s.fee)):"")+'</option>';
-    }).join("");
     var validVal = "";
     if(q.validUntil){
       var dte = new Date(Date.parse(q.validUntil));
@@ -572,42 +684,65 @@
         validVal = dte.getFullYear()+"-"+mm+"-"+dd;
       }
     }
+    var mType = q.markupType==="flat" ? "flat" : "percent";
+    var sType = q.shipType==="percent" ? "percent" : "flat";
+    var presets = SHIP_PRESETS.map(function(s){
+      return '<button type="button" class="q-preset'+(q.shipPreset===s.id?" is-on":"")+'" data-ship-preset="'+s.id+'">'+esc(s.label)+'</button>';
+    }).join("");
+    var canRevise = st==="sent" || st==="accepted";
+    var addLabel = (q.status==="sent" || q.status==="accepted") && !q._revising ? "Add to chat" : "Add to chat";
     el.innerHTML = '<div class="q-draw-head">'+
         '<button type="button" class="chat-iconbtn chat-back" data-close-quote aria-label="Close quote">←</button>'+
-        '<div class="id"><h2>Build quote</h2><p>'+esc(q.customer)+' · '+esc(q.order)+' · <span class="pill">'+esc(statusLabel(st))+'</span></p></div>'+
+        '<div class="id"><h2>Build quote</h2><p>'+esc(q.customer)+' · '+esc(quoteTitle(q))+' · <span class="pill">'+esc(statusLabel(st))+'</span></p></div>'+
         '<button type="button" class="chat-iconbtn" data-close-quote title="Close">×</button>'+
       '</div>'+
       '<div class="q-draw-body">'+
-        '<p class="muted">Distributor code '+esc(q.code||"None")+(d?" · "+esc(d.name):"")+' · markup '+pct+'%. Public pages never show these amounts. <span class="ex">Example data</span></p>'+
+        '<p class="muted">Distributor code '+esc(q.code||"None")+(d?" · "+esc(d.name):"")+". Internal amounts in this drawer are example data and are not shown to the customer. Public customer pages do not show prices. <span class=\"ex\">Example data</span></p>"+
         (q.notes?'<p class="note">'+esc(q.notes)+'</p>':'')+
         (alerts.length?'<div class="q-alert">Warehouse stock alerts: '+esc(alerts.slice(0,3).join("; "))+(alerts.length>3?"…":"")+'</div>':'')+
         '<label class="chats-search"><span class="visually-hidden">Search master list</span>'+
         '<input id="q-item-search" type="search" placeholder="Search by name or strength" value="'+esc(itemQuery)+'"></label>'+
         (showPicks?'<div class="q-picks">'+searchList+'</div>':'<p class="note">Type a name or strength to add another item from the master list.</p>')+
         '<h3>Line items</h3>'+lines+
-        '<div class="q-totals">'+
-          '<div><span>Base subtotal</span><span>'+money(q.baseSubtotal)+'</span></div>'+
-          (q.discountAmount?'<div><span>Discount</span><span>−'+money(q.discountAmount)+'</span></div>':'')+
-          '<div><span>Markup '+pct+'%</span><span>'+money(q.markupAmount)+'</span></div>'+
-          '<div><span>'+esc(shipLabel(q.shipping))+'</span><span>'+money(q.shippingFee)+'</span></div>'+
-          '<div class="total"><span>Total</span><span>'+money(q.total)+' <span class="ex">Example data</span></span></div>'+
+        '<div class="q-box">'+
+          '<h3>Markup</h3>'+
+          '<p class="note">Applies to every line unless a line has its own markup. This stays internal.</p>'+
+          '<div class="q-box-row">'+
+            '<div class="q-seg" role="group" aria-label="Markup type">'+
+              '<button type="button" class="'+(mType==="percent"?"is-on":"")+'" data-markup-type="percent">%</button>'+
+              '<button type="button" class="'+(mType==="flat"?"is-on":"")+'" data-markup-type="flat">$</button>'+
+            '</div>'+
+            '<input id="q-markup-val" inputmode="decimal" value="'+esc(String(q.markupValue==null?"":q.markupValue))+'" aria-label="Markup value">'+
+          '</div>'+
+          (d?'<p class="note">Default for this code is '+esc(String(d.markup))+'%.</p>':'')+
         '</div>'+
-        '<div class="q-two">'+
-          '<div class="field"><label for="q-discount-type">Discount</label>'+
-            '<select id="q-discount-type"><option value="amount"'+(q.discountType==="amount"?" selected":"")+'>Amount</option>'+
-            '<option value="percent"'+(q.discountType==="percent"?" selected":"")+'>Percent</option></select></div>'+
-          '<div class="field"><label for="q-discount-val">Discount value</label>'+
-            '<input id="q-discount-val" inputmode="decimal" value="'+esc(String(q.discountValue||0))+'"></div>'+
+        '<div class="q-box">'+
+          '<h3>Shipping</h3>'+
+          '<p class="note">Presets fill the amount. You can edit it. The customer only sees a Shipping amount.</p>'+
+          '<div class="q-presets">'+presets+'</div>'+
+          '<div class="q-box-row">'+
+            '<div class="q-seg" role="group" aria-label="Shipping type">'+
+              '<button type="button" class="'+(sType==="flat"?"is-on":"")+'" data-ship-type="flat">Flat $</button>'+
+              '<button type="button" class="'+(sType==="percent"?"is-on":"")+'" data-ship-type="percent">%</button>'+
+            '</div>'+
+            '<input id="q-ship-val" inputmode="decimal" value="'+esc(String(q.shipValue==null?"":q.shipValue))+'" aria-label="Shipping value">'+
+          '</div>'+
         '</div>'+
-        '<div class="field"><label for="q-ship">Shipping</label><select id="q-ship">'+shipOpts+'</select></div>'+
-        '<div class="field"><label for="q-valid">Valid through</label><input id="q-valid" type="date" value="'+esc(validVal)+'"></div>'+
+        '<div class="q-box q-internal-box" id="q-internal-totals">'+internalTotalsHtml(q)+'</div>'+
+        '<div class="field"><label for="q-valid">Valid until</label><input id="q-valid" type="date" value="'+esc(validVal)+'"></div>'+
+        '<div class="q-preview-wrap">'+
+          '<h3>Customer preview</h3>'+
+          '<p class="note">What is added to the chat. Markup, cost and shipping method stay off this card.</p>'+
+          '<div id="q-preview-slot">'+quoteCardHtml(q, {preview:true})+'</div>'+
+        '</div>'+
         (warns.length?'<div class="q-warn">'+warns.map(function(w){ return esc(w); }).join("<br>")+'</div>':'')+
         (toastQuote?'<p class="toast">'+esc(toastQuote)+'</p>':'')+
         '<p class="chat-hint">Preview only. Nothing is sent or charged. Saved on this device only.</p>'+
       '</div>'+
       '<div class="q-draw-actions">'+
         '<button type="button" class="btn ghost sm" data-save-draft>Save draft</button>'+
-        '<button type="button" class="btn sm" data-send-quote '+(q.lines.length?"":"disabled")+'>Send quote to chat</button>'+
+        (canRevise?'<button type="button" class="btn ghost sm" data-revise-quote>Revise quote</button>':'')+
+        '<button type="button" class="btn sm" data-send-quote '+(q.lines.length?"":"disabled")+'>Add to chat</button>'+
         '<button type="button" class="btn blue sm" data-quote-pay '+(st==="accepted"||st==="paid"?"":"disabled")+'>Send payment link</button>'+
       '</div>';
   }
@@ -641,12 +776,53 @@
     if(chats() && chats().render) chats().render();
   }
 
+  function reviseQuote(andSend){
+    if(!drawerQuote) return;
+    readDrawerFields();
+    compute(drawerQuote);
+    var src = drawerQuote;
+    var copy = JSON.parse(JSON.stringify(src));
+    copy.id = nextQuoteId();
+    copy.version = (src.version||1)+1;
+    copy.family = src.family || src.id;
+    copy.replaces = src.id;
+    copy.status = "draft";
+    copy._revising = true;
+    copy.createdAt = isoNow();
+    copy.updatedAt = isoNow();
+    delete copy.acceptedAt;
+    delete copy.fulfilled;
+    delete copy.replacedBy;
+    drawerQuote = copy;
+    drawerChatId = copy.chatId;
+    toastQuote = "This is quote v"+copy.version+". Add it to the chat to replace the previous quote.";
+    if(andSend) sendQuote();
+    else renderDrawer();
+  }
   function sendQuote(){
     if(!drawerQuote || !drawerQuote.lines.length) return;
+    readDrawerFields();
     compute(drawerQuote);
+    var existing = quoteById(drawerQuote.id);
+    if(existing && (existing.status==="sent" || existing.status==="accepted" || existing.status==="paid") && !drawerQuote._revising){
+      reviseQuote(true);
+      return;
+    }
     if(!drawerQuote.validUntil) drawerQuote.validUntil = defaultValid();
+    if(!drawerQuote.family) drawerQuote.family = drawerQuote.replaces || drawerQuote.id;
     drawerQuote.status = "sent";
     drawerQuote.updatedAt = isoNow();
+    drawerQuote._revising = false;
+    var fam = drawerQuote.family;
+    quotes.forEach(function(o){
+      if(o.id===drawerQuote.id) return;
+      if((o.family||o.id)!==fam) return;
+      if(o.status==="sent" || o.status==="accepted"){
+        o.status = "replaced";
+        o.replacedBy = drawerQuote.id;
+        o.updatedAt = isoNow();
+      }
+    });
     var found=false;
     quotes.forEach(function(q,i){ if(q.id===drawerQuote.id){ quotes[i]=drawerQuote; found=true; } });
     if(!found) quotes.unshift(drawerQuote);
@@ -656,17 +832,18 @@
     if(chat){
       var has = (chat.messages||[]).some(function(m){ return m.kind==="quote" && m.quoteId===drawerQuote.id; });
       if(!has && api.addMessage){
-        api.addMessage(chat.id, {who:"supplier", kind:"quote", quoteId:drawerQuote.id, text:"Quote "+drawerQuote.order+" · total "+money(drawerQuote.total)+".", by:"Alex"});
+        api.addMessage(chat.id, {who:"supplier", kind:"quote", quoteId:drawerQuote.id, text:"Quote "+drawerQuote.order+(drawerQuote.version>1?" v"+drawerQuote.version:"")+" is in this chat.", by:"Alex"});
       }
-      if(chat.stage==="new" && api.setWarehouse){
-        // move sales stage via a tiny hook
+      if(chat.stage==="new"){
         chat.stage = "quoting";
         if(chat.history) chat.history.push({stage:"quoting", at:isoNow(), by:"Alex"});
         if(api.persist) api.persist();
       }
     }
     persist();
-    toastQuote = "Quote posted in the chat. Preview only. Nothing was sent.";
+    toastQuote = drawerQuote.version>1
+      ? ("Quote v"+drawerQuote.version+" added to the chat. The previous quote is marked Replaced. Preview only. Nothing was sent.")
+      : "Quote added to the chat. Preview only. Nothing was sent.";
     renderAll();
     if(api && api.render) api.render();
   }
@@ -707,6 +884,7 @@
   function fulfillPaid(chat){
     if(!chat) return;
     var q = (chat.quoteId && quoteById(chat.quoteId)) || latestQuote(chat.id);
+    if(q && q.status==="replaced") q = latestQuote(chat.id);
     if(!q) return;
     if(liveStatus(q)!=="accepted" && q.status!=="paid" && liveStatus(q)!=="paid"){
       // If they marked paid without accepting, still treat as accepted+paid for this preview.
@@ -757,17 +935,41 @@
 
   function readDrawerFields(){
     if(!drawerQuote) return;
-    var type = document.getElementById("q-discount-type");
-    var val = document.getElementById("q-discount-val");
-    var ship = document.getElementById("q-ship");
+    var mv = document.getElementById("q-markup-val");
+    var sv = document.getElementById("q-ship-val");
     var valid = document.getElementById("q-valid");
-    if(type) drawerQuote.discountType = type.value==="percent" ? "percent" : "amount";
-    if(val) drawerQuote.discountValue = parseNum(val.value);
-    if(ship) drawerQuote.shipping = ship.value;
-    if(valid && valid.value){
-      drawerQuote.validUntil = valid.value + "T23:59:00-05:00";
+    if(mv) drawerQuote.markupValue = parseNum(mv.value);
+    if(sv){
+      drawerQuote.shipValue = parseNum(sv.value);
+      var match = "";
+      SHIP_PRESETS.forEach(function(s){
+        if(s.type===(drawerQuote.shipType||"flat") && Number(s.value)===Number(drawerQuote.shipValue)) match=s.id;
+      });
+      drawerQuote.shipPreset = match || "custom";
     }
+    if(valid && valid.value) drawerQuote.validUntil = valid.value + "T23:59:00-05:00";
+    (drawerQuote.lines||[]).forEach(function(l,i){
+      var qty = document.querySelector('[data-line-qty="'+i+'"]');
+      if(qty) l.qty = Math.max(1, parseNum(qty.value)||1);
+      var inp = document.querySelector('[data-line-markup="'+i+'"]');
+      if(inp && (l.markupMode==="percent"||l.markupMode==="flat")) l.markupValue = parseNum(inp.value);
+    });
     compute(drawerQuote);
+  }
+  function syncLivePanels(){
+    if(!drawerQuote) return;
+    readDrawerFields();
+    var prev = document.getElementById("q-preview-slot");
+    if(prev) prev.innerHTML = quoteCardHtml(drawerQuote, {preview:true});
+    var tot = document.getElementById("q-internal-totals");
+    if(tot) tot.innerHTML = internalTotalsHtml(drawerQuote);
+    (drawerQuote.lines||[]).forEach(function(l,i){
+      var el = document.querySelector('[data-line-internal="'+i+'"]');
+      if(!el) return;
+      var tmp = document.createElement("div");
+      tmp.innerHTML = lineInternalHtml(l).replace('data-line-internal="x"', 'data-line-internal="'+i+'"');
+      if(tmp.firstChild) el.parentNode.replaceChild(tmp.firstChild, el);
+    });
   }
 
   function bindMaster(){
@@ -860,7 +1062,7 @@
         var exist = null;
         drawerQuote.lines.forEach(function(l){ if(l.id===item.id) exist=l; });
         if(exist) exist.qty = (Number(exist.qty)||1)+1;
-        else drawerQuote.lines.push({id:item.id, sku:item.sku, product:item.product, strength:item.strength, pack:item.pack, qty:1, base:item.base, lot:(item.lots&&item.lots[0])||""});
+        else drawerQuote.lines.push({id:item.id, sku:item.sku, product:item.product, strength:item.strength, pack:item.pack, qty:1, base:item.base, cost:item.cost, lot:(item.lots&&item.lots[0])||"", markupMode:""});
         compute(drawerQuote);
         renderDrawer();
         return;
@@ -872,6 +1074,44 @@
         renderDrawer();
         return;
       }
+      var mtype = e.target.closest("[data-markup-type]");
+      if(mtype && drawerQuote){
+        drawerQuote.markupType = mtype.getAttribute("data-markup-type")==="flat" ? "flat" : "percent";
+        compute(drawerQuote);
+        renderDrawer();
+        return;
+      }
+      var stype = e.target.closest("[data-ship-type]");
+      if(stype && drawerQuote){
+        drawerQuote.shipType = stype.getAttribute("data-ship-type")==="percent" ? "percent" : "flat";
+        drawerQuote.shipPreset = "custom";
+        compute(drawerQuote);
+        renderDrawer();
+        return;
+      }
+      var preset = e.target.closest("[data-ship-preset]");
+      if(preset && drawerQuote){
+        applyShipPreset(drawerQuote, preset.getAttribute("data-ship-preset"));
+        compute(drawerQuote);
+        renderDrawer();
+        return;
+      }
+      var lmode = e.target.closest("[data-line-mode]");
+      if(lmode && drawerQuote){
+        var li = drawerQuote.lines[Number(lmode.getAttribute("data-line-mode"))];
+        var mode = lmode.getAttribute("data-mode");
+        if(li){
+          if(mode==="quote"){ li.markupMode=""; li.markupValue=""; }
+          else {
+            li.markupMode = mode;
+            if(li.markupValue==null || li.markupValue==="") li.markupValue = mode==="percent" ? drawerQuote.markupValue : li.markupAmount||0;
+          }
+        }
+        compute(drawerQuote);
+        renderDrawer();
+        return;
+      }
+      if(e.target.closest("[data-revise-quote]")){ reviseQuote(false); return; }
       if(e.target.closest("[data-save-draft]")){ readDrawerFields(); saveDraft(true); return; }
       if(e.target.closest("[data-send-quote]")){ readDrawerFields(); sendQuote(); return; }
       if(e.target.closest("[data-quote-pay]")){
@@ -889,21 +1129,15 @@
         return;
       }
       var qty = e.target.getAttribute && e.target.getAttribute("data-line-qty");
-      if(qty!=null){
-        var line = drawerQuote.lines[Number(qty)];
-        if(line) line.qty = Math.max(1, parseNum(e.target.value)||1);
-        compute(drawerQuote);
-        return;
-      }
-      if(e.target && (e.target.id==="q-discount-val" || e.target.id==="q-discount-type" || e.target.id==="q-ship" || e.target.id==="q-valid")){
-        readDrawerFields();
+      if(qty!=null){ syncLivePanels(); return; }
+      if(e.target && (e.target.id==="q-markup-val" || e.target.id==="q-ship-val" || e.target.id==="q-valid" || (e.target.getAttribute && e.target.getAttribute("data-line-markup")!=null))){
+        syncLivePanels();
       }
     });
     el.addEventListener("change", function(e){
       if(!drawerQuote) return;
-      if(e.target && (e.target.id==="q-discount-type" || e.target.id==="q-ship" || e.target.id==="q-valid" || (e.target.getAttribute && e.target.getAttribute("data-line-qty")!=null))){
-        readDrawerFields();
-        renderDrawer();
+      if(e.target && (e.target.id==="q-markup-val" || e.target.id==="q-ship-val" || e.target.id==="q-valid" || (e.target.getAttribute && (e.target.getAttribute("data-line-qty")!=null || e.target.getAttribute("data-line-markup")!=null)))){
+        syncLivePanels();
       }
     });
   }
@@ -937,6 +1171,12 @@
     } else if(hash==="chats-quoted"){
       closeDrawer();
       if(chats() && chats().openChat) chats().openChat("c3");
+    } else if(hash==="chats-quote-wa"){
+      closeDrawer();
+      if(chats() && chats().openChat) chats().openChat("c4");
+    } else if(hash==="chats-quote-v2"){
+      closeDrawer();
+      if(chats() && chats().openChat) chats().openChat("c2");
     }
     if(hash==="master") renderMaster();
     if(hash==="quotes" || hash==="inbox") renderInbox();
@@ -952,7 +1192,7 @@
     bindDrawer();
     bindLab();
     renderAll();
-    if(hash==="chats-quote" || hash==="chats-quoted") applyHash(hash);
+    if(hash==="chats-quote" || hash==="chats-quoted" || hash==="chats-quote-wa" || hash==="chats-quote-v2") applyHash(hash);
     if(document.body.classList.contains("is-master")) renderMaster();
   }
 

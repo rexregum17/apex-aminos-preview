@@ -119,12 +119,18 @@
         id:"c2", channel:"website", firstName:"Luis", email:"luis@example.com",
         code:"APX-MAYA", distributor:"Maya",
         product:"GHK-Cu, 50 mg, 2 vials", order:"APX-1063",
-        stage:"new", assignee:"", unread:1,
-        quoteTotal:"$96.00", notes:"",
+        stage:"quoting", assignee:"alex", unread:0, quoteId:"q-c2v2",
+        quoteTotal:"$94.08", notes:"Revised shipping at the customer's request.",
         tracking:"",
-        history:[{stage:"new", at:"2026-12-01T13:42:00-05:00", by:"System"}],
+        history:[
+          {stage:"new", at:"2026-12-01T13:42:00-05:00", by:"System"},
+          {stage:"quoting", at:"2026-12-01T13:50:00-05:00", by:"Alex"}
+        ],
         messages:[
-          {who:"customer", text:"Can you quote GHK-Cu, 50 mg, 2 vials? I was referred by Maya.", at:"2026-12-01T13:42:00-05:00"}
+          {who:"customer", text:"Can you quote GHK-Cu, 50 mg, 2 vials? I was referred by Maya.", at:"2026-12-01T13:42:00-05:00"},
+          {who:"supplier", kind:"quote", quoteId:"q-c2v1", text:"Quote APX-1063 is in this chat.", at:"2026-12-01T13:50:00-05:00", by:"Alex"},
+          {who:"customer", text:"Could you revise this with no shipping charge?", at:"2026-12-01T13:54:00-05:00"},
+          {who:"supplier", kind:"quote", quoteId:"q-c2v2", text:"Quote APX-1063 v2 is in this chat.", at:"2026-12-01T13:56:00-05:00", by:"Alex"}
         ]
       },
       {
@@ -132,7 +138,7 @@
         code:"APX-JOHN", distributor:"John",
         product:"Retatrutide, 10 mg, 10 kits", order:"APX-1058",
         stage:"quoting", assignee:"alex", unread:0, quoteId:"q-c3",
-        quoteTotal:"$138.00", notes:"Stock confirmed. Quote is ready to send as a payment link.",
+        quoteTotal:"$150.00", notes:"Stock confirmed. Quote is ready in this chat.",
         tracking:"",
         history:[
           {stage:"new", at:"2026-12-01T11:10:00-05:00", by:"System"},
@@ -152,8 +158,8 @@
         id:"c4", channel:"whatsapp", firstName:"Nora", email:"nora@example.com",
         code:"APX-RUI", distributor:"Rui",
         product:"Tirzepatide, 20 mg, 5 kits", order:"APX-1059",
-        stage:"quoting", assignee:"priya", unread:1,
-        quoteTotal:"$155.00", notes:"Rui referred. Waiting on one size confirmation.",
+        stage:"quoting", assignee:"priya", unread:0, quoteId:"q-c4",
+        quoteTotal:"$182.00", notes:"Rui referred. Quote is in this chat.",
         tracking:"",
         history:[
           {stage:"new", at:"2026-12-01T10:05:00-05:00", by:"System"},
@@ -162,7 +168,8 @@
         messages:[
           {who:"customer", text:"Looking for Tirzepatide, 20 mg, 5 kits. Rui sent me.", at:"2026-12-01T10:05:00-05:00"},
           {who:"supplier", text:"Thanks, Nora. I'm putting the quote together now.", at:"2026-12-01T10:20:00-05:00", by:"Priya"},
-          {who:"customer", text:"Any update on timing?", at:"2026-12-01T11:02:00-05:00"}
+          {who:"customer", text:"Any update on timing?", at:"2026-12-01T11:02:00-05:00"},
+          {who:"supplier", kind:"quote", quoteId:"q-c4", text:"Quote APX-1059 is in this chat.", at:"2026-12-01T11:08:00-05:00", by:"Priya"}
         ]
       },
       {
@@ -1192,6 +1199,22 @@
       detailsOn = false;
       var qc = byId("c3");
       if(qc) qc.unread = 0;
+    } else if(hash==="chats-quote-wa"){
+      mode = "inbox";
+      openIds = ["c4"];
+      focusId = "c4";
+      mobileThread = true;
+      detailsOn = false;
+      var qwa = byId("c4");
+      if(qwa) qwa.unread = 0;
+    } else if(hash==="chats-quote-v2"){
+      mode = "inbox";
+      openIds = ["c2"];
+      focusId = "c2";
+      mobileThread = true;
+      detailsOn = false;
+      var qv = byId("c2");
+      if(qv) qv.unread = 0;
     } else if(hash==="chats-track"){
       mode = "inbox";
       openIds = ["c8"];
@@ -1232,13 +1255,15 @@
     if(demoParam==="colors") hash = "chats-colors";
     if(demoParam==="track") hash = "chats-track";
     if(demoParam==="quote") hash = "chats-quote";
-    if(demoParam==="quoted" || demoParam==="quote-card") hash = "chats-quoted";
+    if(demoParam==="quoted" || demoParam==="quote-card" || demoParam==="quote-web") hash = "chats-quoted";
+    if(demoParam==="quote-wa") hash = "chats-quote-wa";
+    if(demoParam==="quote-v2") hash = "chats-quote-v2";
     if(demoParam==="master") hash = hash || "master";
     if(demoParam==="quotes") hash = "quotes";
     if(demoParam==="warehouse" || demoParam==="wh-board" || demoParam==="wh-list") hash = hash || "warehouse";
     if(demoParam==="wh-order") hash = "warehouse-order";
     if(demoParam==="wh-chat") hash = "warehouse-chat";
-    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list|chats-connect|chats-colors|chats-wa|chats-track|chats-quote|chats-quoted|warehouse|warehouse-chat|warehouse-order|warehouse-list|master|quotes)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
+    demo = /^(chats-inbox|chats-multi|chats-pipeline|chats-empty|chats-open|chats-thread|chats-list|chats-connect|chats-colors|chats-wa|chats-track|chats-quote|chats-quoted|chats-quote-wa|chats-quote-v2|warehouse|warehouse-chat|warehouse-order|warehouse-list|master|quotes)$/.test(hash) || !!demoParam || params.get("freeze")==="1";
     if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
     loadTint();
     load();
