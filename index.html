@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apex Aminos | Research peptides, lab tested</title>
-<meta name="description" content="Apex Aminos: research peptides with published lab reports, U.S. stock and real support. For research use only.">
+<title>Join by request | Apex Aminos</title>
+<meta name="description" content="Apex Aminos. Sign in or join by request. For research use only.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -12,1380 +12,365 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="assets/ref.js"></script>
+<script src="assets/gate-core.js"></script>
+<script>
+/* Preview mockup only. If this browser already passed the gate, go straight to the homepage. */
+(function(){
+  try{
+    var s = JSON.parse(localStorage.getItem("apexGateSession") || "null");
+    if(s && s.signedIn){
+      var n = new URLSearchParams(location.search).get("next") || "";
+      if(!/^[a-z0-9_-]+\.html(\?[A-Za-z0-9_\-?=&.%]*)?(#[A-Za-z0-9_\-?=&.%]*)?$/i.test(n) || /^index\.html/i.test(n)) n = "home.html";
+      location.replace(n);
+    }
+  }catch(e){}
+})();
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}html,body{overflow-x:clip}
-:root{--ink:#101112;--mut:#6b6e72;--line:#e3e4e5;--soft:#f3f3f2;--blue:#00A7D3;--pad:clamp(20px,4vw,56px)}
-body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:var(--ink);background:#fff;font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+:root{--ink:#101112;--mut:#6b6e72;--line:#e3e4e5;--soft:#f3f3f2;--blue:#00A7D3;--ok:#1f9a56;--bad:#b3261e}
+body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:#fff;background:#0b0c0d url(assets/signin-hero.webp) center 45% / cover no-repeat fixed;font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,12,13,.62) 0%,rgba(11,12,13,.78) 60%,rgba(11,12,13,.9) 100%);pointer-events:none}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
-/* promo strip */
-.strip{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:10px var(--pad)}
-.strip a{text-decoration:underline;text-underline-offset:3px;margin-left:8px;color:#fff}
-/* nav */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;height:64px;gap:40px}
+button,input{font:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,4vw,56px)}
 .logo img{height:32px;width:auto}
-nav.main{display:flex;gap:28px;font-size:14px}
-nav.main a{color:var(--ink);opacity:.85}nav.main a:hover{opacity:1}
-.right{margin-left:auto;display:flex;gap:24px;font-size:14px;align-items:center}
-.menu{display:none;background:none;border:0;font:inherit;font-size:14px;cursor:pointer}
-.right a.signin{opacity:.85}.right a.signin:hover{opacity:1}
-.mnav{display:none;background:#fff;border-bottom:1px solid var(--line)}
-.mnav.is-open{display:block}
-.mnav a{display:block;padding:14px var(--pad);border-top:1px solid var(--line);font-size:15px}
-/* buttons: small, square, quiet */
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;font-size:14px;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:.2s}
-.btn:hover{background:#2b2d30}
-.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
-.on-dark .btn{background:#fff;color:var(--ink);border-color:#fff}
-.on-dark .btn.ghost{background:transparent;color:#fff}.on-dark .btn.ghost:hover{background:#fff;color:var(--ink)}
-.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-/* full-bleed heroes */
-.hero{position:relative;height:calc(100vh - 100px);min-height:560px;max-height:860px;background-size:cover;background-position:center;display:flex}
-.hero .wrap{width:100%;display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(48px,9vh,110px)}
-.hero h1,.hero h2{font-weight:400;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.045em;margin-bottom:14px}
-.hero p{font-size:17px;max-width:440px;color:inherit;opacity:.8;margin-bottom:26px}
-.hero .tag{font-size:13px;margin-bottom:14px;opacity:.7;display:flex;align-items:center;gap:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
-.h1{background-image:url(assets/hero-1.jpg);background-position:30% center}
-.h2{background-image:url(assets/hero-2.jpg);color:#fff;background-position:35% center}
-.hero .foot{position:absolute;left:0;right:0;bottom:28px;font-size:12px;opacity:.6}
-/* sections */
-section.s{padding:clamp(72px,9vw,128px) 0}
-.eyebrow{font-size:13px;color:var(--mut);margin-bottom:14px}
-h2.t{font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-spacing:-.04em;max-width:780px}
-.lead{color:var(--mut);font-size:17px;max-width:560px;margin-top:16px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
-.link{font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px}
-/* model-style product tiles */
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*16px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.tile{scroll-snap-align:start;display:flex;flex-direction:column}
-.shot{background:#e8e6e3;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.shot.dk{background:linear-gradient(180deg,#26282b,#0f1011)}
-.shot svg{width:34%;margin-bottom:16%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}
-.shot .badge{position:absolute;top:14px;left:14px;font-size:12px;background:#fff;padding:4px 9px}
-.shot.dk .badge{background:rgba(255,255,255,.12);color:#fff}
-.tile .cat{font-size:12px;color:var(--mut);margin-top:16px}
-.tile h3{font-weight:400;font-size:22px;letter-spacing:-.025em;margin:2px 0 4px}
-.tile .meta{font-size:13px;color:var(--mut);flex:1}
-.tile .row{display:flex;gap:16px;margin-top:14px;font-size:14px}
-.tile .row a:first-child{border-bottom:1px solid var(--ink)}
-.tile .row a+a{color:var(--mut)}
-/* categories */
-.cats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
-.cats a{padding:22px 0 0;font-size:20px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;border-right:1px solid var(--line);padding-right:20px;margin-right:20px}
-.cats a:last-child{border:0}
-.cats span{font-size:13px;color:var(--mut)}
-
-/* catalog */
-.cat-block{padding-top:72px}
-.cat-block:first-of-type{padding-top:8px}
-.cat-block>h3{font-weight:400;font-size:13px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
-.pcard{display:flex;flex-direction:column;min-height:100%}
-.pcard .cat{font-size:12px;color:var(--mut)}
-.pcard h3{font-weight:400;font-size:22px;letter-spacing:-.025em;margin:2px 0 8px;line-height:1.2}
-.pcard .meta{font-size:13px;color:var(--mut)}
-.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.sizes button{height:32px;padding:0 11px;font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.sizes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-.pcard .row{display:flex;gap:16px;margin-top:auto;padding-top:8px;font-size:14px}
-.pcard .row a:first-child{border-bottom:1px solid var(--ink)}
-.pcard .row a+a{color:var(--mut)}
-/* lab split */
-.split{display:grid;grid-template-columns:1.15fr 1fr;min-height:640px;background:var(--soft)}
-.split .img{background:url(assets/lab.jpg) center/cover}
-.split .txt{padding:clamp(48px,6vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:center}
-.reports{margin-top:36px;display:grid;gap:14px}
-.rep{background:#fff;padding:22px 24px}
-.rep h3{font-weight:400;font-size:20px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
-.rep h3 em{font-style:normal;font-size:12px;color:var(--blue);border:1px solid var(--blue);padding:2px 8px}
-.rep dl{display:grid;grid-template-columns:repeat(4,auto);gap:4px 24px;margin-top:14px;font-size:13px}
-.rep dt{color:var(--mut)}.rep dd{font-size:15px}
-.rep a{display:inline-block;margin-top:14px;font-size:14px;border-bottom:1px solid var(--ink)}
-.note{font-size:13px;color:var(--mut);margin-top:18px}
-/* three cards */
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--soft);padding:32px 28px 30px;min-height:300px;display:flex;flex-direction:column}
-.card .n{font-size:13px;color:var(--mut)}
-.card h3{font-weight:400;font-size:26px;letter-spacing:-.03em;margin:auto 0 10px;padding-top:70px}
-.card p{color:var(--mut);font-size:15px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line)}
-.facts div{padding:22px 24px 0 0}
-.facts b{font-weight:400;font-size:18px;letter-spacing:-.02em;display:block}
-.facts span{color:var(--mut);font-size:14px}
-/* dark band: about + reviews */
-.band{background:var(--ink);color:#fff}
-.band .eyebrow,.band .lead{color:#a3a6aa}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,120px)}
-.about p{color:#c9cbce;font-size:17px;margin-bottom:16px;max-width:560px}
-.who{display:grid;gap:0;margin-top:8px;border-top:1px solid #2c2e31}
-.who div{padding:20px 0;border-bottom:1px solid #2c2e31;display:grid;grid-template-columns:180px 1fr;gap:16px}
-.who b{font-weight:400}.who span{color:#a3a6aa;font-size:15px}
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.rv{border:1px solid #2c2e31;padding:28px}
-.rv .st{color:var(--blue);letter-spacing:3px;font-size:13px}
-.rv q{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.35;margin:18px 0 22px;quotes:none}
-.rv small{color:#a3a6aa;font-size:13px}
-/* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,120px)}
-.ways a{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.ways a:first-child{border-top:1px solid var(--line)}
-.ways b{font-weight:400;font-size:18px}.ways span{color:var(--mut);font-size:15px}.ways i{font-style:normal;font-size:14px}
-.pay{background:var(--soft);padding:32px;margin-top:32px}
-.pay h3{font-weight:400;font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
-.pay p{color:var(--mut);font-size:15px;margin-bottom:20px}
-/* faq */
-.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(40px,6vw,120px)}
-details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:22px 0;font-size:18px;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-weight:300;font-size:22px;line-height:1}
-details[open] summary:after{content:"\2013"}
-details p{color:var(--mut);padding:0 40px 22px 0;font-size:15px}
-/* footer */
-footer{background:#0b0c0d;color:#fff;padding:72px 0 36px}
-.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
-footer .logo img{height:34px}
-footer p{color:#9a9da1;font-size:14px;margin-top:20px;max-width:340px}
-footer h4{font-weight:400;font-size:13px;color:#9a9da1;margin-bottom:14px}
-footer .col a{display:block;font-size:14px;padding:5px 0;color:#e8e9ea}
-.legal{border-top:1px solid #26282b;margin-top:56px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:#7d8084}
-
-/* quote modal */
-.quote{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
-.quote.is-open{display:flex}
-.quote-bg{position:absolute;inset:0;background:rgba(16,17,18,.52)}
-.quote-panel{position:relative;background:#fff;width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow:auto;display:flex;flex-direction:column}
-.quote-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
-.quote-prog{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:14px}
-.quote-dots{display:flex;gap:6px}
-.quote-dots i{display:block;width:22px;height:3px;background:var(--line)}
-.quote-dots i.on{background:var(--ink)}
-.quote-x{width:40px;height:40px;border:0;background:none;font:inherit;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
-.quote-x:hover{background:var(--soft)}
-.quote-body{padding:32px 28px 8px;flex:1}
-.quote-body h2{font-weight:400;font-size:clamp(28px,4.2vw,40px);letter-spacing:-.04em;line-height:1.08;margin-bottom:12px}.quote-body h2:focus{outline:none}
-.quote-body .lead{color:var(--mut);font-size:16px;max-width:none;margin-top:0}
-.quote-pick{background:var(--soft);padding:14px 16px;margin:0 0 24px;font-size:15px}
-.quote-pick b{font-weight:500}
-.quote-list{list-style:none;margin:26px 0 0;display:grid;gap:18px}
-.quote-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
-.quote-list .n{font-size:13px;color:var(--mut);padding-top:3px}
-.quote-list h3{font-weight:400;font-size:18px;letter-spacing:-.02em;line-height:1.25}
-.quote-list p{color:var(--mut);font-size:15px;margin-top:4px}
-.quote-note{font-size:12px;color:var(--mut);margin-top:28px}
-.quote-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 28px 28px;position:sticky;bottom:0;background:#fff}
-.quote-nav [data-quote-next]{margin-left:auto;min-width:112px}
-.quote-nav .btn{min-width:112px}
-.quote-nav .btn[hidden],.quote-back[hidden]{display:none}
-.quote-cta{display:none}
-.quote[data-step="3"] .quote-nav{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 16px}
-.quote[data-step="3"] .quote-cta{display:contents}
-.quote[data-step="3"] [data-quote-chat]{grid-column:1/-1;grid-row:1;height:48px;padding:0 24px;width:100%;font-size:15px}
-.quote[data-step="3"] .quote-wa-alt{grid-column:1/-1;grid-row:2;justify-self:center;text-align:center}
-.quote[data-step="3"] [data-quote-back]{grid-row:3;justify-self:start}
-.quote[data-step="3"] .quote-skip{grid-row:3;justify-self:end}
-.quote-skip,.quote-wa-alt{font:inherit;font-size:14px;color:var(--mut);border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
-.quote-wa-alt{font-size:13px}
-
-/* Preview mockup only. Quote chat styles. */
-.qchat{position:fixed;inset:0;z-index:90;display:none;padding:24px}
-.qchat.is-open{display:grid;place-items:center}
-.qchat-bg{position:absolute;inset:0;background:rgba(16,17,18,.52)}
-.qchat-panel{position:relative;background:#fff;width:100%;max-width:520px;max-height:calc(100dvh - 48px);display:flex;flex-direction:column;color:var(--ink);overflow:hidden}
-.qchat-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);flex:none}
-.qchat-bar h2{font-weight:400;font-size:18px;letter-spacing:-.02em;margin:0}
-.qchat-log{flex:1 1 auto;min-height:200px;min-width:0;width:100%;overflow-x:hidden;overflow-y:auto;padding:20px 22px 12px;display:flex;flex-direction:column;gap:12px}
-.qchat-row{display:flex;align-items:flex-end;gap:8px;width:100%;max-width:100%;box-sizing:border-box}
-.qchat-row.is-me{justify-content:flex-end}
-.qchat-avatar{width:28px;height:28px;flex:none;object-fit:cover;background:#000}
-.qchat-bubble{font-size:14px;line-height:1.45;padding:10px 12px;background:var(--soft);border:1px solid var(--line);max-width:85%;word-wrap:break-word}
-.qchat-row.is-me .qchat-bubble{background:var(--ink);color:#fff;border-color:var(--ink)}
-.qchat-dots{display:inline-flex;gap:5px;align-items:center;height:16px;min-width:32px}
-.qchat-dots i{width:6px;height:6px;border-radius:50%;background:var(--mut);display:block;animation:qchatdot 1s infinite ease-in-out}
-.qchat-dots i:nth-child(2){animation-delay:.15s}
-.qchat-dots i:nth-child(3){animation-delay:.3s}
-@keyframes qchatdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.qchat-dots i{animation:none;opacity:.7}}
-.qchat-prompts{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 12px;flex:none}
-.qchat-chip{font:inherit;font-size:13px;line-height:1.3;padding:8px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-align:left}
-.qchat-chip:hover{background:var(--soft)}
-.qchat-type{display:flex;gap:8px;width:100%;align-items:center}
-.qchat-type input{flex:1;min-width:0;height:44px;border:1px solid #d6d7d9;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:var(--ink)}
-.qchat-type input:focus{outline:none;border-color:var(--ink)}
-.qchat-type .btn{height:44px;padding:0 14px;flex:none;font-size:14px}
-.qchat-status{list-style:none;margin:2px 0 4px 36px;display:grid;gap:8px}
-.qchat-status li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
-.qchat-status .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
-.qchat-status li.is-on{color:var(--ink)}
-.qchat-status li.is-on .dot{background:var(--blue)}
-.qchat-status li.is-done{color:var(--ink)}
-.qchat-status li.is-done .dot{background:var(--ink)}
-.qchat-offer{border:1px solid var(--line);background:#fff;padding:18px 16px 16px;width:100%}
-.qchat-offer h3{font-weight:400;font-size:20px;letter-spacing:-.03em;margin:0 0 14px}
-.qchat-offer dl{display:grid;gap:8px;margin:0 0 14px}
-.qchat-offer .row{display:flex;justify-content:space-between;gap:16px;font-size:14px}
-.qchat-offer dt{color:var(--mut)}
-.qchat-offer dd{font-weight:500;text-align:right}
-.qchat-offer .ship,.qchat-offer .total-note{font-size:14px;color:var(--mut);margin:0 0 8px;line-height:1.45}
-.qchat-offer .btn{width:100%;height:48px;margin-top:10px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:15px}
-.qchat-offer .btn:hover{background:#0093bb;border-color:#0093bb}
-.qchat-pay-note{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.45}
-.qchat-foot{flex:none;padding:0 22px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.qchat-foot p{font-size:12px;color:var(--mut);margin:12px 0;line-height:1.45}
-.qchat-panel :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-@media (max-width:760px){
- .qchat{padding:0;place-items:stretch}
- .qchat-panel{max-width:none;height:100dvh;min-height:100dvh;max-height:none}
+.preview{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.35);padding:5px 9px;line-height:1}
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:4px 16px 12px}
+.card{position:relative;width:100%;max-width:400px;background:rgba(255,255,255,.9);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 70px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.2);border-radius:22px;padding:18px 24px 16px;color:var(--ink);overflow:hidden}
+.card::before{content:"";position:absolute;left:8px;right:8px;top:0;height:40%;border-radius:16px 16px 80% 80%;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 70%,transparent 100%);pointer-events:none}
+.card > *{position:relative;z-index:1}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center}
+h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-align:center;margin:6px 0 6px}
+.lead{font-size:15px;color:var(--mut);text-align:center;line-height:1.45}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;margin:14px 0 14px}
+.tabs button{border:0;background:transparent;color:var(--mut);font-size:14px;font-weight:500;padding:10px 8px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--mut)}
+.field input{width:100%;font-size:16px;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid #d6d7d9;height:50px;padding:0 16px;border-radius:10px}
+.field input:focus{border-color:var(--ink);background:#fff}
+.field .hint{font-size:12px;color:var(--mut)}
+.pin-label{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.dots{display:flex;justify-content:center;gap:18px;margin:12px 0 6px;min-height:22px}
+.dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink);display:block;transition:background .15s ease, transform .15s ease}
+.dots i.on{background:var(--ink);transform:scale(1.05)}
+.dots.is-bad i{border-color:var(--bad)}
+.dots.is-ok i{background:var(--ok);border-color:var(--ok)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.dots.is-bad{animation:shake .4s ease}
+@media (prefers-reduced-motion:reduce){.dots.is-bad{animation:none}}
+.status{min-height:20px;font-size:13px;text-align:center;color:var(--mut);margin:4px 0 10px}
+.status.is-bad{color:var(--bad)}
+.status.is-ok{color:var(--ok)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto}
+.key{height:52px;border-radius:16px;border:1px solid #d6d7d9;background:rgba(255,255,255,.9);color:var(--ink);font-size:26px;font-weight:400;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s ease, transform .08s ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.key:hover{background:#fff;border-color:var(--ink)}
+.key:active,.key.is-press{background:var(--ink);color:#fff;transform:scale(.97)}
+.key.fn{font-size:14px;font-weight:500;background:transparent;border-color:transparent;color:var(--mut)}
+.key.fn:hover{color:var(--ink);background:transparent}
+.key svg{width:26px;height:26px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px;font-size:14px;line-height:1.4}
+.check input{margin-top:3px;flex:none;accent-color:var(--ink);width:16px;height:16px}
+.btn-solid{display:flex;width:100%;align-items:center;justify-content:center;height:52px;margin-top:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 8px 20px rgba(0,167,211,.32);border-radius:10px}
+.btn-solid:hover{background:#0093bb;border-color:#0093bb}
+.switch{font-size:14px;color:var(--mut);text-align:center;margin-top:16px}
+.link{font:inherit;font-size:14px;color:var(--ink);border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;cursor:pointer}
+.demo-note{font-size:12px;color:var(--mut);text-align:center;margin-top:14px;line-height:1.45}
+.ref-banner{font-size:14px;line-height:1.45;background:var(--soft);border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;border-radius:10px}
+.ruo{position:relative;z-index:1;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:6px 20px calc(10px + env(safe-area-inset-bottom,0px));line-height:1.5}
+@media (max-width:420px){
+ .card{padding:22px 16px 20px;border-radius:18px}
+ h1{font-size:26px}
+ .key{height:52px;font-size:24px}
 }
-.quote-pane{display:none}
-.quote[data-step="1"] .quote-pane[data-step="1"],
-.quote[data-step="2"] .quote-pane[data-step="2"],
-.quote[data-step="3"] .quote-pane[data-step="3"]{display:block}
-body.quote-lock{overflow:hidden}
-/* responsive */
-@media (min-width:1101px){
- .mnav{display:none !important}
-}
-@media (max-width:1100px){
- nav.main{display:none}.menu{display:block}
- .right a.signin{display:none}
- .rail{grid-auto-columns:calc((100% - 16px)/2.3)}
- .cats{grid-template-columns:repeat(2,1fr)}
- .pgrid{grid-template-columns:repeat(2,1fr)}
- .cats a{border-right:0;margin-right:0;padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
-}
-@media (max-width:760px){
- header .wrap{height:56px;gap:16px}.logo img{height:24px}.right{gap:16px}
- .right .btn{height:34px;padding:0 14px;font-size:13px}
- .hero{height:auto;min-height:0;max-height:none;aspect-ratio:auto;flex-direction:column;background-size:cover}
- .hero{min-height:780px}
- .h1{background:linear-gradient(180deg,#dcd7d2 0,#dcd7d2 300px,rgba(220,215,210,0) 440px),url(assets/hero-1.jpg) 74% 100%/230% auto no-repeat,#dcd7d2}
- .h2{background:linear-gradient(180deg,#141416 0,#141416 340px,rgba(20,20,22,0) 560px),url(assets/hero-2.jpg) 78% 100%/200% auto no-repeat,#141416}
- .hero .foot{bottom:20px}
- .hero .wrap{padding-top:44px}
- .hero p{font-size:16px}
- .rail{grid-auto-columns:78%}
- .cats{grid-template-columns:1fr}.cats a{padding:16px 0}
- .pgrid{grid-template-columns:1fr}
- .split{grid-template-columns:1fr}.split .img{min-height:280px}
- .rep dl{grid-template-columns:repeat(2,auto)}
- .three,.facts,.reviews{grid-template-columns:1fr}
- .card{min-height:0}.card h3{padding-top:36px}
- .facts div{padding:18px 0;border-bottom:1px solid var(--line)}
- .about,.contact,.faq{grid-template-columns:1fr}
- .who div{grid-template-columns:1fr;gap:4px}
- .ways a{grid-template-columns:96px 1fr}.ways i{display:none}
- .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
-}
-
-@media (max-width:760px){
- .quote{padding:0;align-items:stretch}
- .quote-panel{max-width:none;max-height:100dvh;min-height:100dvh}
- .quote-bar,.quote-body,.quote-nav{padding-left:20px;padding-right:20px}
- .quote-body{padding-top:28px}
- .quote-nav{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media (max-height:760px){
+ .key{height:52px}
+ .top{padding-top:14px}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".55" stop-color="#e9eef0" stop-opacity=".7"/><stop offset="1" stop-color="#c9d2d6" stop-opacity=".8"/></linearGradient>
-  <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#0090b7"/><stop offset=".35" stop-color="#21bde6"/><stop offset="1" stop-color="#007a9c"/></linearGradient>
-  <symbol id="vial" viewBox="0 0 100 210">
-   <rect x="14" y="0" width="72" height="30" rx="5" fill="url(#cap)"/>
-   <rect x="20" y="28" width="60" height="14" fill="#9aa4a9"/>
-   <path d="M24 42h52v6c8 4 12 10 12 18v128a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V66c0-8 4-14 12-18z" fill="url(#glass)" stroke="#b9c3c8" stroke-width="1.2"/>
-   <rect x="12" y="92" width="76" height="70" fill="#fff"/>
-   <rect x="22" y="106" width="34" height="5" fill="#101112"/>
-   <rect x="22" y="117" width="50" height="3" fill="#b8bcc0"/>
-   <rect x="22" y="124" width="40" height="3" fill="#b8bcc0"/>
-   <circle cx="74" cy="147" r="6" fill="#00A7D3"/>
-   <rect x="18" y="66" width="5" height="120" rx="2.5" fill="#fff" opacity=".8"/>
-  </symbol>
- </defs>
-</svg>
-
-<div class="strip">New public lab reports are up for GHK-Cu and Glutathione.<a href="#lab-testing">View lab reports</a></div>
-
-<header>
- <div class="wrap">
-  <a class="logo" href="#" aria-label="Apex Aminos home"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
-  <nav class="main" aria-label="Main">
-   <a href="#catalog">Shop</a><a href="#metabolic">Metabolic</a><a href="#lab-testing">Lab testing</a><a href="#ordering">Ordering</a><a href="#about">About</a><a href="#faq">Support</a>
-  </nav>
-  <div class="right">
-   <a class="signin" href="signin.html">Sign in</a>
-   <a class="btn" href="#contact">Get a quote</a>
-   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">Menu</button>
-  </div>
- </div>
+<!-- Preview mockup only. Front-end demo gate. The sign-in flag is kept in this browser only. Nothing is sent, stored on a server or charged. -->
+<header class="top">
+ <a class="logo" href="index.html" aria-label="Apex Aminos"><img src="assets/logo-light.png" alt="Apex Aminos"></a>
+ <span class="preview">Preview</span>
 </header>
-<nav class="mnav" id="mnav" hidden>
- <a href="#catalog">Shop</a>
- <a href="#metabolic">Metabolic</a>
- <a href="#lab-testing">Lab testing</a>
- <a href="#ordering">Ordering</a>
- <a href="#about">About</a>
- <a href="#faq">Support</a>
- <a href="signin.html">Sign in</a>
- <a href="#contact">Get a quote</a>
-</nav>
 
 <main>
-<section class="hero h1">
- <div class="wrap">
-  <div class="tag"><span class="dot"></span>Lab tested. U.S. stocked.</div>
-  <h1>Research peptides,<br>proven by the lab.</h1>
-  <p>Browse the catalog, pick what you need and get a quote from our team. Real support from first question to tracking at your door.</p>
-  <div class="ctas"><a class="btn" href="#catalog">Shop peptides</a><a class="btn ghost" href="#lab-testing">View lab reports</a></div>
- </div>
- <div class="foot wrap">For research use only. Not for human consumption.</div>
-</section>
+ <section class="card" aria-labelledby="gate-title">
+  <p class="kicker">Welcome</p>
+  <h1 id="gate-title">Join by request</h1>
+  <p class="lead">Sign in with your passcode, or create an account to join by request.</p>
 
-<section class="hero h2 on-dark" id="metabolic">
- <div class="wrap">
-  <div class="tag"><span class="dot"></span>Metabolic line</div>
-  <h2>Retatrutide.<br>Tirzepatide.</h2>
-  <p>Our most requested research compounds, with batch reports available from support for every order.</p>
-  <div class="ctas"><a class="btn" href="#catalog-metabolic">Shop metabolic</a><a class="btn ghost" href="#contact">Get a quote</a></div>
- </div>
- <div class="foot wrap">For research use only. Batch reports on request.</div>
-</section>
+  <div class="tabs" role="tablist" aria-label="Sign in or create an account">
+   <button type="button" role="tab" id="tab-signin" aria-controls="panel-signin" aria-selected="true">Sign in</button>
+   <button type="button" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="false" tabindex="-1">Create account</button>
+  </div>
 
-<section class="s" id="products">
- <div class="wrap">
-  <div class="head">
-   <div><div class="eyebrow">Shop</div><h2 class="t">Popular products</h2><p class="lead">A few of the research compounds people ask about most. Tap "Get a quote" to get started.</p></div>
-   <a class="link" href="#catalog">See all 25 products</a>
-  </div>
-  <div class="rail">
-   <article class="tile"><div class="shot"><img src="assets/vial-retatrutide.webp?v=2" alt="Retatrutide vial"></div><div class="cat">Metabolic</div><h3>Retatrutide</h3><div class="meta">10, 15, 20, 30, 40, 50 and 60 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-retatrutide">View sizes</a></div></article>
-   <article class="tile"><div class="shot"><img src="assets/vial-tirzepatide.webp?v=2" alt="Tirzepatide vial"></div><div class="cat">Metabolic</div><h3>Tirzepatide</h3><div class="meta">10, 15, 20, 30, 40, 50 and 60 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-tirzepatide">View sizes</a></div></article>
-   <article class="tile"><div class="shot"><img src="assets/vial-ghk-cu.webp?v=2" alt="GHK-Cu vial"></div><div class="cat">Peptide</div><h3>GHK-Cu</h3><div class="meta">50 mg and 100 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-ghk-cu">View sizes</a></div></article>
-   <article class="tile"><div class="shot"><img src="assets/vial-bpc-157.webp?v=2" alt="BPC-157 vial"></div><div class="cat">Peptide</div><h3>BPC-157</h3><div class="meta">5 mg and 10 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-bpc-157">View sizes</a></div></article>
-   <article class="tile"><div class="shot"><img src="assets/vial-tb-500.webp?v=2" alt="TB-500 vial"></div><div class="cat">Peptide</div><h3>TB-500</h3><div class="meta">10 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-tb-500">View sizes</a></div></article>
-   <article class="tile"><div class="shot"><img src="assets/vial-glutathione.webp?v=2" alt="Glutathione vial"></div><div class="cat">Compound</div><h3>Glutathione</h3><div class="meta">600 mg and 1500 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-glutathione">View sizes</a></div></article>
-   <article class="tile"><div class="shot"><img src="assets/vial-mots-c.webp?v=2" alt="MOTS-c vial"></div><div class="cat">Peptide</div><h3>MOTS-c</h3><div class="meta">10, 20 and 40 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-mots-c">View sizes</a></div></article>
-   <article class="tile"><div class="shot"><img src="assets/vial-nad.webp?v=2" alt="NAD+ vial"></div><div class="cat">Compound</div><h3>NAD+</h3><div class="meta">500 mg and 1000 mg, 10 vials</div><div class="row"><a href="#contact">Get a quote</a><a href="#product-nad">View sizes</a></div></article>
-  </div>
-  <div class="cats">
-   <a href="#catalog-metabolic">Metabolic <span>Shop</span></a><a href="#catalog-peptides">Peptides <span>Shop</span></a><a href="#catalog-blends">Blends <span>Shop</span></a><a href="#catalog-compounds">Compounds <span>Shop</span></a>
-  </div>
- </div>
-</section>
-
-<section class="s" id="catalog" style="padding-top:0">
- <div class="wrap">
-  <div class="head">
-   <div><div class="eyebrow">Catalog</div><h2 class="t">All 25 products</h2><p class="lead">Names and sizes only. Each size is packed as 10 vials. For research use only. Not for human consumption.</p></div>
-  </div>
-  <div class="cat-block" id="catalog-metabolic">
-   <h3>Metabolic</h3>
-   <div class="pgrid">
-   <article class="pcard" id="product-retatrutide">
-    <div class="cat">Metabolic</div>
-    <h3>Retatrutide</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">15 mg</button><button type="button" aria-pressed="false">20 mg</button><button type="button" aria-pressed="false">30 mg</button><button type="button" aria-pressed="false">40 mg</button><button type="button" aria-pressed="false">50 mg</button><button type="button" aria-pressed="false">60 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-tirzepatide">
-    <div class="cat">Metabolic</div>
-    <h3>Tirzepatide</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">15 mg</button><button type="button" aria-pressed="false">20 mg</button><button type="button" aria-pressed="false">30 mg</button><button type="button" aria-pressed="false">40 mg</button><button type="button" aria-pressed="false">50 mg</button><button type="button" aria-pressed="false">60 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   </div>
-  </div>
-  <div class="cat-block" id="catalog-peptides">
-   <h3>Peptides</h3>
-   <div class="pgrid">
-   <article class="pcard" id="product-ghk-cu">
-    <div class="cat">Peptide</div>
-    <h3>GHK-Cu</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">50 mg</button><button type="button" aria-pressed="false">100 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-bpc-157">
-    <div class="cat">Peptide</div>
-    <h3>BPC-157</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button><button type="button" aria-pressed="false">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-tb-500">
-    <div class="cat">Peptide</div>
-    <h3>TB-500</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-mots-c">
-    <div class="cat">Peptide</div>
-    <h3>MOTS-c</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">20 mg</button><button type="button" aria-pressed="false">40 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-tesamorelin">
-    <div class="cat">Peptide</div>
-    <h3>Tesamorelin</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button><button type="button" aria-pressed="false">20 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-selank">
-    <div class="cat">Peptide</div>
-    <h3>Selank</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button><button type="button" aria-pressed="false">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-melanotan-i">
-    <div class="cat">Peptide</div>
-    <h3>Melanotan I</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-melanotan-ii">
-    <div class="cat">Peptide</div>
-    <h3>Melanotan II</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-semax">
-    <div class="cat">Peptide</div>
-    <h3>Semax</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button><button type="button" aria-pressed="false">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-ipamorelin">
-    <div class="cat">Peptide</div>
-    <h3>Ipamorelin</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-ss-31">
-    <div class="cat">Peptide</div>
-    <h3>SS-31</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-cjc-1295-dac">
-    <div class="cat">Peptide</div>
-    <h3>CJC-1295 with DAC</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-cjc-1295-no-dac">
-    <div class="cat">Peptide</div>
-    <h3>CJC-1295 no DAC</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-pt-141">
-    <div class="cat">Peptide</div>
-    <h3>PT-141</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">10 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-kpv">
-    <div class="cat">Peptide</div>
-    <h3>KPV</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">5 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   </div>
-  </div>
-  <div class="cat-block" id="catalog-blends">
-   <h3>Blends</h3>
-   <div class="pgrid">
-   <article class="pcard" id="product-ghk-tb-bpc-kpv">
-    <div class="cat">Blend</div>
-    <h3>GHK-Cu 50 mg + TB-500 10 mg + BPC-157 10 mg + KPV 10 mg</h3>
-    <div class="meta">80 mg/vial, 10 vials</div>
-    
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-bpc-ghk-cu">
-    <div class="cat">Blend</div>
-    <h3>BPC-157 10 mg + GHK-Cu 50 mg</h3>
-    <div class="meta">70 mg/vial, 10 vials</div>
-    
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-bpc-tb-5">
-    <div class="cat">Blend</div>
-    <h3>BPC-157 5 mg + TB-500 5 mg</h3>
-    <div class="meta">10 mg/vial, 10 vials</div>
-    
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-bpc-tb-10">
-    <div class="cat">Blend</div>
-    <h3>BPC-157 10 mg + TB-500 10 mg</h3>
-    <div class="meta">10 mg + 10 mg per vial, 10 vials</div>
-    
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-cjc-ipa">
-    <div class="cat">Blend</div>
-    <h3>CJC + Ipamorelin</h3>
-    <div class="meta">10 mg/vial, 10 vials</div>
-    
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   </div>
-  </div>
-  <div class="cat-block" id="catalog-compounds">
-   <h3>Compounds</h3>
-   <div class="pgrid">
-   <article class="pcard" id="product-glutathione">
-    <div class="cat">Compound</div>
-    <h3>Glutathione</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">600 mg</button><button type="button" aria-pressed="false">1500 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-nad">
-    <div class="cat">Compound</div>
-    <h3>NAD+</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">500 mg</button><button type="button" aria-pressed="false">1000 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   <article class="pcard" id="product-5-amino-1mq">
-    <div class="cat">Compound</div>
-    <h3>5-Amino-1MQ</h3>
-    <div class="meta">10 vials per kit</div>
-    <div class="sizes" role="group" aria-label="Available sizes"><button type="button" aria-pressed="true">50 mg</button></div>
-    <div class="row"><a href="#contact">Get a quote</a><a href="#lab-testing">Lab reports</a></div>
-   </article>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="split" id="lab-testing">
- <div class="img" role="img" aria-label="Sample vial placed into an HPLC autosampler"></div>
- <div class="txt">
-  <div class="eyebrow">Lab testing</div>
-  <h2 class="t">Lab tested.<br>See the proof.</h2>
-  <p class="lead">Each report shows the lot number, purity, test method and date, so you know exactly what you are getting.</p>
-  <div class="reports">
-   <div class="rep"><h3>Glutathione 600mg <em>Published</em></h3><dl><div><dt>Lot</dt><dd>2607-G</dd></div><div><dt>Purity</dt><dd>99.93%</dd></div><div><dt>Method</dt><dd>HPLC-UV / LC-MS</dd></div><div><dt>Date</dt><dd>Jul 31, 2026</dd></div></dl><a href="#">View the PDF</a></div>
-   <div class="rep"><h3>GHK-Cu 100mg <em>Published</em></h3><dl><div><dt>Lot</dt><dd>2607-C</dd></div><div><dt>Purity</dt><dd>99.51%</dd></div><div><dt>Method</dt><dd>HPLC-UV / LC-MS</dd></div><div><dt>Date</dt><dd>Jul 31, 2026</dd></div></dl><a href="#">View the PDF</a></div>
-  </div>
-  <p class="note">We only post reports that are cleared for public viewing. Others are available from support for your order. Sample data for this mockup.</p>
- </div>
-</section>
-
-<section class="s" id="ordering">
- <div class="wrap">
-  <div class="head"><div><div class="eyebrow">Shipping and ordering</div><h2 class="t">How ordering works</h2><p class="lead">Three simple steps, with updates the whole way.</p></div></div>
-  <div class="three">
-   <div class="card"><div class="n">01</div><h3>Tell us what you need</h3><p>Pick your peptides, sizes and quantities.</p></div>
-   <div class="card"><div class="n">02</div><h3>We confirm stock and send you a payment link</h3><p>We check stock and send you a payment link.</p></div>
-   <div class="card"><div class="n">03</div><h3>Our U.S. warehouse ships your order and sends tracking</h3><p>It ships from our U.S. warehouse with tracking.</p></div>
-  </div>
-  <div class="facts">
-   <div><b>U.S. stock</b><span>Fast domestic delivery from our U.S. inventory.</span></div>
-   <div><b>Stock checked first</b><span>We confirm your items are ready before you pay.</span></div>
-   <div><b>Tracked delivery</b><span>Quick shipping, with tracking the whole way.</span></div>
-  </div>
- </div>
-</section>
-
-<section class="s band" id="about">
- <div class="wrap">
-  <div class="about">
-   <div><div class="eyebrow">About us</div><h2 class="t">Quality you can count on, every order.</h2></div>
-   <div>
-    <p>We started Apex Aminos because buying research peptides should not be a gamble. Too often quality changes from order to order, paperwork is confusing and support disappears after you pay.</p>
-    <p>So we do the basics right. Trusted manufacturing partners, published lab reports, fast U.S. shipping and a team that is always easy to reach.</p>
-    <div class="who">
-     <div><b>Researchers</b><span>Clear lab reports and steady stock you can rely on.</span></div>
-     <div><b>Wholesale buyers</b><span>Reliable supply and volume pricing on regular orders.</span></div>
-     <div><b>Returning customers</b><span>Easy reorders, with first access to new stock and the best prices.</span></div>
+  <!-- Returning customers: number-lock style sign in -->
+  <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+      <form id="signin-form" action="#" method="post" novalidate autocomplete="on">
+    <div class="field">
+     <label for="signin-id">Email or phone number</label>
+     <input id="signin-id" name="identifier" type="text" inputmode="email" autocomplete="username" spellcheck="false" required>
     </div>
-   </div>
+    <p class="pin-label" id="signin-pin-label">Enter your 4-digit passcode</p>
+    <div class="dots" id="signin-dots" role="img" aria-label="0 of 4 digits entered"><i></i><i></i><i></i><i></i></div>
+    <p class="status" id="signin-status" role="status" aria-live="polite"></p>
+    <div class="keypad" id="keypad" role="group" aria-labelledby="signin-pin-label">
+     <button type="button" class="key" data-k="1">1</button>
+     <button type="button" class="key" data-k="2">2</button>
+     <button type="button" class="key" data-k="3">3</button>
+     <button type="button" class="key" data-k="4">4</button>
+     <button type="button" class="key" data-k="5">5</button>
+     <button type="button" class="key" data-k="6">6</button>
+     <button type="button" class="key" data-k="7">7</button>
+     <button type="button" class="key" data-k="8">8</button>
+     <button type="button" class="key" data-k="9">9</button>
+     <button type="button" class="key fn" data-k="clear">Clear</button>
+     <button type="button" class="key" data-k="0">0</button>
+     <button type="button" class="key fn" data-k="back" aria-label="Delete last digit">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7 6-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+     </button>
+    </div>
+   </form>
+   <p class="switch">New here? <button class="link" type="button" data-go="create">Create account</button></p>
   </div>
-  <div class="reviews">
-   <div class="rv"><div class="st">★★★★★</div><q>Amazing customer support. They sent my tracking right away and let me know the moment it arrived.</q><small>Sample review · Verified buyer</small></div>
-   <div class="rv"><div class="st">★★★★★</div><q>Great quality products. I have ordered twice now and I am really happy with both. Highly recommend.</q><small>Sample review · Verified buyer</small></div>
-   <div class="rv"><div class="st">★★★★★</div><q>Support answered quickly and kept me updated on tracking the whole way.</q><small>Sample review · Verified buyer</small></div>
-  </div>
- </div>
-</section>
 
-<section class="s" id="contact">
- <div class="wrap">
-  <div class="contact">
-   <div><div class="eyebrow">Contact</div><h2 class="t">We're here to help.</h2><p class="lead">Questions about a product, a lab report, your order or wholesale? Reach out anytime.</p>
-    <div class="pay"><h3>Easy, secure checkout</h3><p>We accept PayPal for fast, secure payment. Checkout takes about a minute.</p><div class="ctas"><a class="btn blue" href="#">Get a quote</a><a class="btn ghost" href="#faq">Read the FAQ</a></div></div>
-   </div>
-   <div class="ways">
-    <a href="#"><b>Email</b><span>support@getapexaminos.com</span><i>Email us</i></a>
-    <a href="#"><b>WhatsApp</b><span>Placeholder number</span><i>Message us</i></a>
-    <a href="#"><b>Instagram</b><span>@apexaminos</span><i>Follow</i></a>
-    <a href="#"><b>Wholesale</b><span>Volume pricing for regular orders</span><i>Ask us</i></a>
-   </div>
+  <!-- New visitors: create an account -->
+  <div id="panel-create" role="tabpanel" aria-labelledby="tab-create" hidden>
+   <div class="ref-banner" id="ref-banner" hidden></div>
+   <form id="create-form" action="#" method="post" novalidate autocomplete="on">
+    <div class="field">
+     <label for="create-name">Name</label>
+     <input id="create-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+     <label for="create-email">Email</label>
+     <input id="create-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+     <label for="create-phone">Phone number</label>
+     <input id="create-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+    </div>
+    <div class="field">
+     <label for="create-pin">Create a 4-digit passcode</label>
+     <input id="create-pin" name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="new-password" required>
+    </div>
+    <div class="field">
+     <label for="create-code">Distributor code (optional)</label>
+     <input id="create-code" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="For example, APX-JOHN">
+    </div>
+    <label class="check">
+     <input id="create-confirm" name="confirm" type="checkbox" required>
+     <span>I confirm this is for research use only, and that I am 18 or older.</span>
+    </label>
+    <p class="status" id="create-status" role="status" aria-live="polite"></p>
+    <button class="btn-solid" type="submit">Create account</button>
+   </form>
+   <p class="switch">Already have an account? <button class="link" type="button" data-go="signin">Sign in</button></p>
   </div>
- </div>
-</section>
 
-<section class="s" id="faq" style="padding-top:0">
- <div class="wrap">
-  <div class="faq">
-   <div><div class="eyebrow">FAQ</div><h2 class="t">Common questions</h2><p class="lead">Can't find your answer? <a class="link" href="#contact">Contact us</a></p></div>
-   <div>
-    <details open><summary>Why don't you list prices?</summary><p>We quote each order. Tap "Get a quote" on a product and we will confirm stock, packaging and paperwork before you buy.</p></details>
-    <details><summary>Will I get a test report with my order?</summary><p>Yes. Orders ship with the testing paperwork we have. When there is a report for your exact batch, you can match it by lot number. If not, we send a related report and tell you which one it is.</p></details>
-    <details><summary>Where do orders ship from?</summary><p>In-stock items ship from our U.S. inventory. Delivery times depend on stock, destination and carrier.</p></details>
-    <details><summary>What does support help with?</summary><p>Damaged shipments, missing items, paperwork questions, batch questions and testing concerns.</p></details>
-    <details><summary>How do I pay?</summary><p>We accept PayPal. Checkout takes about a minute.</p></details>
-    <details><summary>Do you work with distributors?</summary><p>Yes. Wholesale buyers and regular customers can ask about volume pricing.</p></details>
-   </div>
-  </div>
- </div>
-</section>
+  <p class="demo-note">Preview only. Accounts you create are saved in this browser only. Nothing is sent or stored on a server.</p>
+ </section>
 </main>
 
-<footer>
- <div class="wrap">
-  <div class="fgrid">
-   <div><a class="logo" href="#"><img src="assets/logo-light.png" alt="Apex Aminos"></a><p>Research peptides, published lab reports, order tracking and real support, all in one place.</p></div>
-   <div class="col"><h4>Shop</h4><a href="#catalog">All products</a><a href="#catalog-metabolic">Metabolic</a><a href="#catalog-peptides">Peptides</a><a href="#catalog-blends">Blends</a></div>
-   <div class="col"><h4>Support</h4><a href="#ordering">Shipping</a><a href="#faq">FAQ</a><a href="signin.html">Sign in</a></div>
-   <div class="col"><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
-  </div>
-  <div class="legal"><span>© 2026 Apex Aminos. All products are sold for research use only and are not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</span><span>Design mockup. Sample data and placeholder contact details.</span></div>
- </div>
-</footer>
+<p class="ruo">For research use only. Not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</p>
 
-<div class="quote" id="quote" data-step="1" hidden>
- <div class="quote-bg" data-quote-close></div>
- <div class="quote-panel" role="dialog" aria-modal="true" aria-labelledby="quote-title" tabindex="-1">
-  <div class="quote-bar">
-   <div class="quote-prog">
-    <span class="quote-count" aria-live="polite">1 of 3</span>
-    <span class="quote-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-   </div>
-   <button type="button" class="quote-x" aria-label="Close" data-quote-close>&times;</button>
-  </div>
-  <div class="quote-body">
-   <div class="quote-pane" data-step="1">
-    <h2 id="quote-title">Here's how it works</h2>
-    <p class="lead">Getting a quote takes three short steps. Then we'll start a quote chat on this page.</p>
-    <ol class="quote-list">
-     <li><span class="n">01</span><div><h3>Tell us what you need</h3><p>Pick your peptides, sizes and quantities.</p></div></li>
-     <li><span class="n">02</span><div><h3>We confirm stock and send you a payment link</h3></div></li>
-     <li><span class="n">03</span><div><h3>Our U.S. warehouse ships your order and sends tracking</h3></div></li>
-    </ol>
-    <p class="quote-note">For research use only. Not for human consumption.</p>
-   </div>
-   <div class="quote-pane" data-step="2">
-    <h2 id="quote-title-2">What happens next</h2>
-    <div class="quote-pick" data-quote-product hidden></div>
-    <ol class="quote-list">
-     <li><span class="n">01</span><div><h3>Tell us what you need</h3><p>Pick your peptides, sizes and quantities.</p></div></li>
-     <li><span class="n">02</span><div><h3>We confirm stock and send you a payment link</h3><p>We check stock and send you a payment link.</p></div></li>
-     <li><span class="n">03</span><div><h3>Our U.S. warehouse ships your order and sends tracking</h3><p>It ships from our U.S. warehouse with tracking.</p></div></li>
-    </ol>
-    <p class="quote-note">For research use only. Not for human consumption.</p>
-   </div>
-   <div class="quote-pane" data-step="3">
-    <p class="lead" data-quote-recap>You tell us what you need. We confirm stock and send you a payment link. Then our U.S. warehouse ships your order and sends tracking.</p>
-    <h2 id="quote-title-3">Ready to go?</h2>
-    <p class="lead" data-quote-cta-lead>We'll start a short quote chat on this page.</p>
-    <p class="quote-note">For research use only. Not for human consumption.</p>
-   </div>
-  </div>
-  <div class="quote-nav">
-   <button type="button" class="btn ghost quote-back" data-quote-back hidden>Back</button>
-   <button type="button" class="btn" data-quote-next>Next</button>
-   <div class="quote-cta">
-    <button type="button" class="btn" data-quote-chat>Start my quote</button>
-    <a class="quote-wa-alt" data-quote-wa href="#" target="_blank" rel="noopener noreferrer">Or start this quote on WhatsApp</a>
-    <button type="button" class="quote-skip" data-quote-close>Not yet</button>
-   </div>
-  </div>
- </div>
-</div>
-
-<!-- Preview mockup only. Scripted quote chat. No backend, no real WhatsApp, nothing is sent or stored. -->
-<div class="qchat" id="quote-chat" hidden>
- <div class="qchat-bg" data-qchat-close></div>
- <div class="qchat-panel" role="dialog" aria-modal="true" aria-labelledby="qchat-title" tabindex="-1">
-  <div class="qchat-bar">
-   <h2 id="qchat-title">Get a quote</h2>
-   <button type="button" class="quote-x" aria-label="Close" data-qchat-close>&times;</button>
-  </div>
-  <div class="qchat-log" id="qchat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Quote chat"></div>
-  <div class="qchat-prompts" id="qchat-prompts"></div>
-  <div class="qchat-foot">
-   <p>Payments are handled by the fulfillment partner who ships your order. For research use only. Not for human consumption.</p>
-  </div>
- </div>
-</div>
 <script>
+/* Preview mockup only. Front-end demo gate, not real security. Account details and the sign-in flag
+   are kept in this browser's localStorage only. Nothing is sent or charged. */
 (function(){
-  var menu = document.querySelector(".menu");
-  var mnav = document.getElementById("mnav");
-  if(menu && mnav){
-    menu.addEventListener("click", function(){
-      var open = !mnav.classList.contains("is-open");
-      mnav.classList.toggle("is-open", open);
-      mnav.hidden = !open;
-      menu.setAttribute("aria-expanded", open ? "true" : "false");
-      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    });
-  }
-})();
-document.querySelectorAll(".sizes").forEach(function(group){
-  group.addEventListener("click", function(e){
-    var btn = e.target.closest("button");
-    if(!btn) return;
-    group.querySelectorAll("button").forEach(function(b){
-      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-    });
-  });
-});
+  var G = window.APEX_GATE;
+  var params = new URLSearchParams(location.search);
 
-(function(){
-  var root = document.getElementById("quote");
-  if(!root) return;
-  var panel = root.querySelector(".quote-panel");
-  var countEl = root.querySelector(".quote-count");
-  var dots = root.querySelectorAll(".quote-dots i");
-  var backBtn = root.querySelector("[data-quote-back]");
-  var nextBtn = root.querySelector("[data-quote-next]");
-  var titleEls = {
-    1: root.querySelector("#quote-title"),
-    2: root.querySelector("#quote-title-2"),
-    3: root.querySelector("#quote-title-3")
-  };
-  var productBox = root.querySelector("[data-quote-product]");
-  var recapEl = root.querySelector("[data-quote-recap]");
-  var ctaLead = root.querySelector("[data-quote-cta-lead]");
-  var waLink = root.querySelector("[data-quote-wa]");
-  var lastFocus = null;
-  var step = 1;
-  var ctx = {product: "", size: ""};
-
-  // Replace this placeholder WhatsApp number with the live number when it's ready.
-  var WHATSAPP_NUMBER = "10000000000";
-  if(window.APEX_REF) APEX_REF.current();
-
-
-  function packSize(size){
-    if(!size) return "";
-    if(/vial/i.test(size)) return size;
-    return size + ", 10 vials";
-  }
-
-  function productLine(){
-    if(!ctx.product) return "";
-    var size = ctx.size ? packSize(ctx.size) : "";
-    if(size) return "You're asking about " + ctx.product + ", " + size + ".";
-    return "You're asking about " + ctx.product + ". We can confirm the size with you.";
-  }
-
-  function updateCopy(){
-    var line = productLine();
-    if(line){
-      productBox.hidden = false;
-      productBox.textContent = "";
-      var safeName = document.createElement("b");
-      safeName.textContent = ctx.product;
-      var parts = line.split(ctx.product);
-      if(parts[0]) productBox.appendChild(document.createTextNode(parts[0]));
-      productBox.appendChild(safeName);
-      if(parts[1]) productBox.appendChild(document.createTextNode(parts[1]));
-    }else{
-      productBox.hidden = true;
-      productBox.textContent = "";
-    }
-    recapEl.textContent = "You tell us what you need. We confirm stock and send you a payment link. Then our U.S. warehouse ships your order and sends tracking.";
-    if(ctx.product && ctx.size){
-      ctaLead.textContent = "We'll start a short quote chat on this page for " + ctx.product + ", " + ctx.size + ".";
-    }else if(ctx.product){
-      ctaLead.textContent = "We'll start a short quote chat on this page for " + ctx.product + ".";
-    }else{
-      ctaLead.textContent = "We'll start a short quote chat on this page.";
-    }
-    var msg = "Hi, I would like a quote";
-    if(ctx.product && ctx.size) msg += " for " + ctx.product + ", " + packSize(ctx.size);
-    else if(ctx.product) msg += " for " + ctx.product;
-    msg += ". For research use only.";
-    waLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
-  }
-
-  function setStep(n){
-    step = Math.max(1, Math.min(3, n));
-    root.setAttribute("data-step", String(step));
-    countEl.textContent = step + " of 3";
-    dots.forEach(function(dot, i){ dot.classList.toggle("on", i < step); });
-    backBtn.hidden = step === 1;
-    nextBtn.hidden = step === 3;
-    var title = titleEls[step];
-    if(title){
-      root.querySelector(".quote-panel").setAttribute("aria-labelledby", title.id);
-      title.setAttribute("tabindex", "-1");
-      title.focus();
-    }
-    updateCopy();
-  }
-
-  function focusables(){
-    return Array.prototype.filter.call(
-      panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
-      function(el){
-        if(el.hidden || el.getAttribute("hidden") !== null) return false;
-        if(el.closest(".quote-pane") && el.closest(".quote-pane").offsetParent === null) return false;
-        if(el.offsetParent === null && el !== panel) return false;
-        return true;
-      }
-    );
-  }
-
-  function openQuote(opts){
-    opts = opts || {};
-    ctx.product = opts.product || "";
-    ctx.size = opts.size || "";
-    lastFocus = document.activeElement;
-    root.hidden = false;
-    root.classList.add("is-open");
-    document.body.classList.add("quote-lock");
-    setStep(opts.step || 1);
-    updateCopy();
-  }
-
-  function closeQuote(){
-    root.classList.remove("is-open");
-    root.hidden = true;
-    document.body.classList.remove("quote-lock");
-    if(location.hash.indexOf("quote-step") === 1){
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  function contextFromTrigger(el){
-    var card = el.closest(".pcard") || el.closest(".tile");
-    if(!card) return {product:"", size:""};
-    var nameEl = card.querySelector("h3");
-    var product = nameEl ? nameEl.textContent.trim() : "";
-    var picked = card.querySelector('.sizes button[aria-pressed="true"]');
-    var size = picked ? picked.textContent.trim() : "";
-    if(!size){
-      var chips = card.querySelectorAll(".sizes button");
-      if(chips.length === 1) size = chips[0].textContent.trim();
-    }
-    if(!size){
-      var meta = card.querySelector(".meta");
-      var m = meta ? meta.textContent.trim() : "";
-      // Single-size cards often look like "10 mg, 10 vials" or "10 mg/vial, 10 vials"
-      if(m && !/\band\b/.test(m) && (m.match(/\d/g) || []).join("").length <= 4){
-        size = m.replace(/,?\s*10 vials( per kit)?/i, "").replace(/\s*per kit/i, "").trim();
-        if(/^\d/.test(m) || /mg/i.test(m)) size = size;
-        else size = "";
-      }
-    }
-    return {product: product, size: size};
-  }
-
-  document.addEventListener("click", function(e){
-    var trigger = e.target.closest("a, button");
-    if(trigger && trigger.textContent.trim() === "Get a quote"){
-      e.preventDefault();
-      var ctxFrom = contextFromTrigger(trigger);
-      openQuote({step: 1, product: ctxFrom.product, size: ctxFrom.size});
-      return;
-    }
-    if(e.target.closest("[data-quote-chat]")){
-      e.preventDefault();
-      openQuoteChat();
-      return;
-    }
-    if(e.target.closest("[data-quote-close]")){
-      e.preventDefault();
-      closeQuote();
-      return;
-    }
-    if(e.target.closest("[data-quote-next]")){
-      setStep(step + 1);
-      return;
-    }
-    if(e.target.closest("[data-quote-back]")){
-      setStep(step - 1);
-    }
-  });
-
-  document.addEventListener("keydown", function(e){
-    if(!root.classList.contains("is-open")) return;
-    if(e.key === "Escape"){
-      e.preventDefault();
-      closeQuote();
-      return;
-    }
-    if(e.key !== "Tab") return;
-    var list = focusables();
-    if(!list.length) return;
-    var first = list[0];
-    var last = list[list.length - 1];
-    if(e.shiftKey && document.activeElement === first){
-      e.preventDefault();
-      last.focus();
-    }else if(!e.shiftKey && document.activeElement === last){
-      e.preventDefault();
-      first.focus();
-    }
-  });
-
-  function parseQuoteHash(){
-    var raw = location.hash.replace(/^#/, "");
-    if(raw.indexOf("quote-step-") !== 0) return null;
-    var parts = raw.split("?");
-    var n = parseInt(parts[0].replace("quote-step-", ""), 10);
-    var params = new URLSearchParams(parts[1] || "");
-    if(!n || n < 1 || n > 3) return null;
-    return {step: n, product: params.get("product") || "", size: params.get("size") || ""};
-  }
-
-  function parseChatHash(){
-    var raw = location.hash.replace(/^#/, "");
-    if(raw.indexOf("quote-chat") !== 0) return null;
-    var parts = raw.split("?");
-    var params = new URLSearchParams(parts[1] || "");
-    return {
-      product: params.get("product") || "",
-      size: params.get("size") || "",
-      preview: params.get("preview") || ""
-    };
-  }
-
-  /* Preview mockup only. Scripted quote chat, no AI, no backend, no real WhatsApp. Do not send or store anything. */
-  var chatRoot = document.getElementById("quote-chat");
-  var chatPanel = chatRoot ? chatRoot.querySelector(".qchat-panel") : null;
-  var chatLog = document.getElementById("qchat-log");
-  var chatPrompts = document.getElementById("qchat-prompts");
-  var chatTimers = [];
-  var chatSkip = false;
-  var chatAnswers = {qty: "", state: ""};
-  var chatLastFocus = null;
-
-  function preferLessMotion(){
-    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-  function later(ms, fn){
-    if(chatSkip || preferLessMotion()){ fn(); return; }
-    chatTimers.push(setTimeout(fn, ms));
-  }
-  function clearChatTimers(){
-    chatTimers.forEach(clearTimeout);
-    chatTimers = [];
-  }
-  function scrollChat(){
-    if(chatLog) chatLog.scrollTop = chatLog.scrollHeight;
-  }
-  function addBot(text){
-    var row = document.createElement("div");
-    row.className = "qchat-row bot";
-    row.innerHTML = '<img class="qchat-avatar" src="assets/favicon.png" width="28" height="28" alt="Apex Aminos"><p class="qchat-bubble"></p>';
-    row.querySelector(".qchat-bubble").textContent = text;
-    chatLog.appendChild(row);
-    scrollChat();
-    return row;
-  }
-  function addUser(text){
-    var row = document.createElement("div");
-    row.className = "qchat-row is-me";
-    var bubble = document.createElement("p");
-    bubble.className = "qchat-bubble";
-    bubble.textContent = text;
-    row.appendChild(bubble);
-    chatLog.appendChild(row);
-    scrollChat();
-    return row;
-  }
-  function addTyping(){
-    var row = document.createElement("div");
-    row.className = "qchat-row bot";
-    row.setAttribute("aria-hidden", "true");
-    row.innerHTML = '<img class="qchat-avatar" src="assets/favicon.png" width="28" height="28" alt=""><p class="qchat-bubble"><span class="qchat-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>';
-    chatLog.appendChild(row);
-    scrollChat();
-    return row;
-  }
-  function removeRow(row){
-    if(row && row.parentNode) row.parentNode.removeChild(row);
-  }
-  function botThen(text, done){
-    var dots = addTyping();
-    later(700, function(){
-      removeRow(dots);
-      addBot(text);
-      if(done) done();
-    });
-  }
-  function clearPrompts(){
-    if(chatPrompts) chatPrompts.innerHTML = "";
-  }
-  function showChips(labels, onPick){
-    clearPrompts();
-    labels.forEach(function(label){
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "qchat-chip";
-      btn.textContent = label;
-      btn.addEventListener("click", function(){ onPick(label); });
-      chatPrompts.appendChild(btn);
-    });
-  }
-  function showTypeField(placeholder, onSend, extraBtn){
-    var wrap = document.createElement("form");
-    wrap.className = "qchat-type";
-    wrap.setAttribute("action", "#");
-    var input = document.createElement("input");
-    input.type = "text";
-    input.maxLength = 80;
-    input.placeholder = placeholder;
-    input.setAttribute("aria-label", placeholder);
-    var send = document.createElement("button");
-    send.type = "submit";
-    send.className = "btn";
-    send.textContent = "Send";
-    wrap.appendChild(input);
-    wrap.appendChild(send);
-    wrap.addEventListener("submit", function(e){
-      e.preventDefault();
-      var value = (input.value || "").trim();
-      if(!value) return;
-      onSend(value);
-    });
-    chatPrompts.appendChild(wrap);
-    if(extraBtn) chatPrompts.appendChild(extraBtn);
-    later(30, function(){ input.focus(); });
-  }
-
-  function confirmLine(){
-    if(ctx.product && ctx.size) return "This quote is for " + ctx.product + ", " + ctx.size + ".";
-    if(ctx.product) return "This quote is for " + ctx.product + ". We can confirm the size with you.";
-    return "Tell us what you would like a quote for, and we will take it from there.";
-  }
-  function qtyLabel(raw){
-    var n = String(raw).trim();
-    if(/^\d+$/.test(n)) return n + (n === "1" ? " kit" : " kits");
+  function nextUrl(){
+    var n = params.get("next") || "";
+    if(!/^[a-z0-9_-]+\.html(\?[A-Za-z0-9_\-?=&.%]*)?(#[A-Za-z0-9_\-?=&.%]*)?$/i.test(n) || /^index\.html/i.test(n)) return "home.html";
     return n;
   }
 
-  function askQuantity(){
-    showChips(["5", "10", "20", "Other"], function(label){
-      if(label === "Other"){
-        clearPrompts();
-        showTypeField("Enter a quantity", function(value){
-          clearPrompts();
-          chatAnswers.qty = qtyLabel(value);
-          addUser(chatAnswers.qty);
-          askState();
-        });
-        return;
-      }
-      clearPrompts();
-      chatAnswers.qty = qtyLabel(label);
-      addUser(chatAnswers.qty);
-      askState();
-    });
-  }
-  function askState(){
-    botThen("What state should we ship to? This is optional.", function(){
-      var skip = document.createElement("button");
-      skip.type = "button";
-      skip.className = "qchat-chip";
-      skip.textContent = "Skip";
-      skip.addEventListener("click", function(){
-        clearPrompts();
-        addUser("Skip");
-        startStatus();
-      });
-      showTypeField("State (optional)", function(value){
-        clearPrompts();
-        chatAnswers.state = value;
-        addUser(value);
-        startStatus();
-      }, skip);
-    });
-  }
+  var tabSignin = document.getElementById("tab-signin");
+  var tabCreate = document.getElementById("tab-create");
+  var panelSignin = document.getElementById("panel-signin");
+  var panelCreate = document.getElementById("panel-create");
 
-  function statusList(active){
-    var steps = ["Request sent", "Checking stock", "Quote ready"];
-    var ul = document.createElement("ul");
-    ul.className = "qchat-status";
-    ul.setAttribute("role", "status");
-    ul.setAttribute("aria-live", "polite");
-    steps.forEach(function(label, i){
-      var li = document.createElement("li");
-      if(i < active) li.className = "is-done";
-      else if(i === active) li.className = "is-on";
-      var dot = document.createElement("span");
-      dot.className = "dot";
-      dot.setAttribute("aria-hidden", "true");
-      li.appendChild(dot);
-      li.appendChild(document.createTextNode(" " + label));
-      ul.appendChild(li);
-    });
-    var names = ["Request sent", "Checking stock", "Quote ready"];
-    if(active >= 0 && active < names.length) ul.setAttribute("aria-label", names[active]);
-    if(active >= names.length) ul.setAttribute("aria-label", "Quote ready");
-    return ul;
-  }
-  function setStatus(ul, active){
-    var items = ul.querySelectorAll("li");
-    items.forEach(function(li, i){
-      li.className = i < active ? "is-done" : (i === active ? "is-on" : "");
-    });
-    var names = ["Request sent", "Checking stock", "Quote ready"];
-    if(active >= names.length) ul.setAttribute("aria-label", "Quote ready");
-    else if(active >= 0) ul.setAttribute("aria-label", names[active]);
-  }
-
-  function offerCard(){
-    var art = document.createElement("article");
-    art.className = "qchat-offer";
-    art.setAttribute("aria-label", "Your quote is ready");
-    var h = document.createElement("h3");
-    h.textContent = "Your quote is ready";
-    art.appendChild(h);
-    var dl = document.createElement("dl");
-    var ref = (window.APEX_REF && APEX_REF.current()) || null;
-    var orderLabel = "APX-1042";
-    if(ref && ref.code) orderLabel = "APX-1042 · ref " + ref.code;
-    var rows = [
-      ["Product", ctx.product || "To be confirmed"],
-      ["Size", ctx.size || "To be confirmed"],
-      ["Quantity", chatAnswers.qty || "To be confirmed"],
-      ["Order code", orderLabel]
-    ];
-    rows.forEach(function(pair){
-      var row = document.createElement("div");
-      row.className = "row";
-      var dt = document.createElement("dt");
-      dt.textContent = pair[0];
-      var dd = document.createElement("dd");
-      dd.textContent = pair[1];
-      row.appendChild(dt);
-      row.appendChild(dd);
-      dl.appendChild(row);
-    });
-    art.appendChild(dl);
-    var ship = document.createElement("p");
-    ship.className = "ship";
-    ship.textContent = "Ships from our U.S. warehouse with tracking.";
-    art.appendChild(ship);
-    var total = document.createElement("p");
-    total.className = "total-note";
-    total.textContent = "Your total is shown on the secure payment page.";
-    art.appendChild(total);
-    var pay = document.createElement("a");
-    pay.className = "btn";
-    pay.href = "#";
-    pay.setAttribute("data-qchat-pay", "true");
-    pay.textContent = "Pay securely";
-    pay.addEventListener("click", function(e){
-      e.preventDefault();
-      if(pay.getAttribute("data-done") === "true") return;
-      pay.setAttribute("data-done", "true");
-      var note = document.createElement("p");
-      note.className = "qchat-pay-note";
-      note.textContent = "Preview only. In the live version this opens the secure payment page.";
-      art.appendChild(note);
-      botThen("Once payment is confirmed, you'll get tracking here and by email.");
-    });
-    art.appendChild(pay);
-    var row = document.createElement("div");
-    row.className = "qchat-row";
-    row.appendChild(art);
-    chatLog.appendChild(row);
-    art.scrollIntoView({block:"nearest", inline:"nearest"});
-  }
-
-  function startStatus(opts){
-    opts = opts || {};
-    clearPrompts();
-    botThen("Thanks! We're getting your quote now.", function(){
-      var wrap = document.createElement("div");
-      var startActive = opts.freezeAt != null ? opts.freezeAt : 0;
-      var ul = statusList(startActive);
-      wrap.appendChild(ul);
-      chatLog.appendChild(wrap);
-      var dots = addTyping();
-      scrollChat();
-      if(opts.freezeAt != null) return;
-      later(1100, function(){ setStatus(ul, 1); });
-      later(2400, function(){ setStatus(ul, 2); });
-      later(3400, function(){
-        setStatus(ul, 3);
-        removeRow(dots);
-        offerCard();
-      });
-    });
-  }
-
-  function startQuoteChat(opts){
-    opts = opts || {};
-    if(!chatRoot || !chatLog) return;
-    clearChatTimers();
-    chatLog.innerHTML = "";
-    clearPrompts();
-    chatAnswers = {qty: "", state: ""};
-    chatSkip = !!opts.instant || preferLessMotion();
-    if(opts.product) ctx.product = opts.product;
-    if(opts.size) ctx.size = opts.size;
-    var preview = opts.preview || "";
-
-    if(preview === "qty"){
-      addBot("Hi. Let's get your quote started.");
-      addBot(confirmLine());
-      addBot("How many kits would you like?");
-      askQuantity();
-      return;
+  function showTab(name, focus){
+    var create = name === "create";
+    tabSignin.setAttribute("aria-selected", create ? "false" : "true");
+    tabCreate.setAttribute("aria-selected", create ? "true" : "false");
+    tabSignin.tabIndex = create ? -1 : 0;
+    tabCreate.tabIndex = create ? 0 : -1;
+    panelSignin.hidden = create;
+    panelCreate.hidden = !create;
+    if(focus){
+      var el = create ? document.getElementById("create-name") : document.getElementById("signin-id");
+      if(el) el.focus();
     }
-    if(preview === "status" || preview === "ready"){
-      addBot("Hi. Let's get your quote started.");
-      addBot(confirmLine());
-      addBot("How many kits would you like?");
-      chatAnswers.qty = "10 kits";
-      addUser("10 kits");
-      addBot("What state should we ship to? This is optional.");
-      addUser("Skip");
-      if(preview === "status"){
-        addBot("Thanks! We're getting your quote now.");
-        var wrap = document.createElement("div");
-        wrap.appendChild(statusList(1));
-        chatLog.appendChild(wrap);
-        addTyping();
-        return;
-      }
-      addBot("Thanks! We're getting your quote now.");
-      var wrapReady = document.createElement("div");
-      wrapReady.appendChild(statusList(3));
-      chatLog.appendChild(wrapReady);
-      offerCard();
-      return;
-    }
-
-    botThen("Hi. Let's get your quote started.", function(){
-      botThen(confirmLine(), function(){
-        botThen("How many kits would you like?", function(){ askQuantity(); });
-      });
-    });
   }
-
-  function chatFocusables(){
-    if(!chatPanel) return [];
-    return Array.prototype.filter.call(
-      chatPanel.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'),
-      function(el){
-        if(el.hidden || el.getAttribute("hidden") !== null) return false;
-        if(el.offsetParent === null && el !== chatPanel) return false;
-        return true;
-      }
-    );
-  }
-
-  function openQuoteChat(opts){
-    opts = opts || {};
-    if(!chatRoot) return;
-    if(opts.product || opts.size){
-      ctx.product = opts.product || ctx.product;
-      ctx.size = opts.size || ctx.size;
-    }
-    chatLastFocus = document.activeElement;
-    closeQuote();
-    chatRoot.hidden = false;
-    chatRoot.classList.add("is-open");
-    document.body.classList.add("quote-lock");
-    startQuoteChat({preview: opts.preview, instant: !!opts.preview, product: ctx.product, size: ctx.size});
-    later(30, function(){
-      if(chatPanel) chatPanel.focus();
-    });
-  }
-
-  function closeQuoteChat(){
-    if(!chatRoot) return;
-    clearChatTimers();
-    chatRoot.classList.remove("is-open");
-    chatRoot.hidden = true;
-    document.body.classList.remove("quote-lock");
-    if(location.hash.indexOf("quote-chat") === 1){
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-    if(chatLastFocus && chatLastFocus.focus) chatLastFocus.focus();
-  }
-
-  if(chatRoot){
-    chatRoot.addEventListener("click", function(e){
-      if(e.target.closest("[data-qchat-close]")){
+  tabSignin.addEventListener("click", function(){ showTab("signin"); });
+  tabCreate.addEventListener("click", function(){ showTab("create"); });
+  [tabSignin, tabCreate].forEach(function(t){
+    t.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
         e.preventDefault();
-        closeQuoteChat();
+        var other = t === tabSignin ? tabCreate : tabSignin;
+        showTab(other === tabCreate ? "create" : "signin");
+        other.focus();
       }
     });
-  }
-
-  document.addEventListener("keydown", function(e){
-    if(!chatRoot || !chatRoot.classList.contains("is-open")) return;
-    if(e.key === "Escape"){
-      e.preventDefault();
-      closeQuoteChat();
-      return;
-    }
-    if(e.key !== "Tab") return;
-    var list = chatFocusables();
-    if(!list.length) return;
-    var first = list[0];
-    var last = list[list.length - 1];
-    if(e.shiftKey && document.activeElement === first){
-      e.preventDefault();
-      last.focus();
-    }else if(!e.shiftKey && document.activeElement === last){
-      e.preventDefault();
-      first.focus();
-    }
+  });
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-go"), true); });
   });
 
-  var fromChat = parseChatHash();
-  var fromHash = parseQuoteHash();
-  if(fromChat) openQuoteChat(fromChat);
-  else if(fromHash) openQuote(fromHash);
-  window.addEventListener("hashchange", function(){
-    var chatNext = parseChatHash();
-    var next = parseQuoteHash();
-    if(chatNext) openQuoteChat(chatNext);
-    else if(next) openQuote(next);
-    else{
-      if(chatRoot && chatRoot.classList.contains("is-open")) closeQuoteChat();
-      if(root.classList.contains("is-open")) closeQuote();
+  /* Referral code from a distributor link */
+  var codeInput = document.getElementById("create-code");
+  var refBanner = document.getElementById("ref-banner");
+  var ref = window.APEX_REF ? APEX_REF.current() : null;
+  if(ref && ref.code){
+    if(codeInput && !codeInput.value) codeInput.value = ref.code;
+    if(refBanner && window.APEX_REF.fromQuery()){
+      refBanner.hidden = false;
+      refBanner.textContent = "Distributor code " + ref.code + " added.";
     }
+  }
+
+  if(params.get("tab") === "create" || location.hash === "#create") showTab("create");
+
+  /* Number-lock sign in */
+  var idInput = document.getElementById("signin-id");
+  var dots = document.getElementById("signin-dots");
+  var status = document.getElementById("signin-status");
+  var keypad = document.getElementById("keypad");
+  var pin = "";
+  var busy = false;
+
+  function setStatus(el, text, kind){
+    el.textContent = text || "";
+    el.classList.toggle("is-bad", kind === "bad");
+    el.classList.toggle("is-ok", kind === "ok");
+  }
+  function renderDots(){
+    var items = dots.querySelectorAll("i");
+    items.forEach(function(d, i){ d.classList.toggle("on", i < pin.length); });
+    dots.setAttribute("aria-label", pin.length + " of 4 digits entered");
+  }
+  function resetPin(){
+    pin = "";
+    dots.classList.remove("is-bad", "is-ok");
+    renderDots();
+  }
+  function press(k){
+    if(busy) return;
+    if(k === "clear"){ resetPin(); setStatus(status, ""); return; }
+    if(k === "back"){ pin = pin.slice(0, -1); dots.classList.remove("is-bad"); renderDots(); return; }
+    if(!/^\d$/.test(k) || pin.length >= 4) return;
+    dots.classList.remove("is-bad");
+    pin += k;
+    renderDots();
+    if(pin.length === 4) trySignIn();
+  }
+  function fail(msg, clearId){
+    dots.classList.add("is-bad");
+    setStatus(status, msg, "bad");
+    setTimeout(function(){
+      resetPin();
+      if(clearId) idInput.focus();
+    }, 450);
+  }
+  function succeed(who){
+    busy = true;
+    dots.classList.add("is-ok");
+    setStatus(status, who ? "Welcome back, " + who + "." : "Welcome back.", "ok");
+    setTimeout(function(){ location.href = nextUrl(); }, 650);
+  }
+
+  /* Demo rule: a saved account must use its own passcode. Any other well-formed
+     email or phone plus any 4 digits passes, so the demo is never locked out. */
+  function trySignIn(){
+    var id = (idInput.value || "").trim();
+    if(!G.idKind(id)){
+      fail("Enter the email or phone number on your account.", true);
+      return;
+    }
+    var acc = G.findAccount(id);
+    if(acc && acc.pin !== pin){
+      fail("That passcode doesn't match. Try again.");
+      return;
+    }
+    if(acc){
+      G.signIn({name: acc.name, email: acc.email, phone: acc.phone});
+      succeed(acc.name ? acc.name.split(/\s+/)[0] : "");
+    }else{
+      var guest = G.idKind(id) === "email" ? {email: id.toLowerCase()} : {phone: id};
+      var left = guest.email ? guest.email.split("@")[0].replace(/[._-]+/g, " ") : "";
+      guest.name = left ? left.charAt(0).toUpperCase() + left.slice(1) : "";
+      G.signIn(guest);
+      succeed(guest.name);
+    }
+  }
+
+  keypad.addEventListener("click", function(e){
+    var b = e.target.closest("[data-k]");
+    if(!b) return;
+    press(b.getAttribute("data-k"));
+  });
+  document.getElementById("signin-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(pin.length === 4) trySignIn();
+  });
+  document.addEventListener("keydown", function(e){
+    if(panelSignin.hidden || busy) return;
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = document.activeElement;
+    var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA");
+    if(/^\d$/.test(e.key)){
+      if(typing) return;
+      e.preventDefault();
+      press(e.key);
+    }else if(e.key === "Backspace" && !typing){
+      e.preventDefault();
+      press("back");
+    }else if(e.key === "Enter" && t === idInput){
+      e.preventDefault();
+      if(pin.length === 4) trySignIn();
+    }
+  });
+  idInput.addEventListener("input", function(){ if(status.classList.contains("is-bad")) setStatus(status, ""); });
+
+  /* Create account */
+  var createForm = document.getElementById("create-form");
+  var cStatus = document.getElementById("create-status");
+  var pinField = document.getElementById("create-pin");
+  pinField.addEventListener("input", function(){ pinField.value = pinField.value.replace(/\D/g, "").slice(0, 4); });
+
+  createForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("create-name").value.trim();
+    var email = document.getElementById("create-email").value.trim();
+    var phone = document.getElementById("create-phone").value.trim();
+    var newPin = pinField.value.trim();
+    var code = codeInput.value.trim();
+    var confirm = document.getElementById("create-confirm").checked;
+    var problem = "";
+    if(!name) problem = "Enter your name.";
+    else if(!G.isEmail(email)) problem = "Enter a valid email.";
+    else if(!G.isPhone(phone)) problem = "Enter a valid phone number.";
+    else if(!/^\d{4}$/.test(newPin)) problem = "Choose a 4-digit passcode.";
+    else if(!confirm) problem = "Please confirm this is for research use only, and that you are 18 or older.";
+    if(problem){ setStatus(cStatus, problem, "bad"); return; }
+
+    G.saveAccount({name: name, email: email.toLowerCase(), phone: phone, pin: newPin, code: code, at: new Date().toISOString()});
+    G.signIn({name: name, email: email.toLowerCase(), phone: phone});
+    setStatus(cStatus, "You're all set. Opening the site.", "ok");
+    setTimeout(function(){ location.href = nextUrl(); }, 650);
   });
 })();
 </script>
-
 </body>
 </html>
