@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay | Sales, quotes and shipping in one place | Apex Aminos</title>
+<meta name="description" content="A click-through pitch deck for Relay, a concept preview of sales, quotes and shipping in one place. Example data only.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101112;--mut:#6b6e72;--line:#e3e4e5;--soft:#f3f3f2;--blue:#00A7D3;--pad:clamp(20px,3.6vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--soft);color:var(--ink);font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,select{font:inherit;color:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ex{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--mut);padding:3px 7px;vertical-align:middle;background:#fff}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:40}
+.skip:focus{left:8px}
+.chrome{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;height:56px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:rgba(243,243,242,.92);backdrop-filter:blur(8px)}
+.chrome .logo img{height:26px;width:auto}
+.chrome .tag{font-size:12px;color:var(--mut)}
+.chrome .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px}
+.chrome a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.deck{height:100dvh;padding:56px 0 58px}
+.slide{display:none;height:100%;padding:28px var(--pad) 12px;overflow:auto}
+.slide.is-on{display:grid;align-content:center;align-items:center}
+.slide h1,.slide h2{font-weight:400;letter-spacing:-.04em;line-height:1.08}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.lead{font-size:clamp(18px,2.1vw,22px);line-height:1.4;color:#3a3c3f;max-width:28em}
+.note{margin-top:16px;font-size:13px;color:var(--mut);max-width:34em}
+.note .ex{margin-left:6px}
+.legal{position:fixed;left:var(--pad);bottom:14px;right:180px;z-index:15;font-size:11px;color:var(--mut);max-width:52em;pointer-events:none}
+.bar{position:fixed;right:var(--pad);bottom:10px;z-index:21;display:flex;align-items:center;gap:8px}
+.bar button{width:36px;height:36px;border:1px solid var(--ink);background:#fff;cursor:pointer}
+.bar button:hover{background:var(--ink);color:#fff}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar button:disabled:hover{background:#fff;color:var(--ink)}
+.count{min-width:64px;text-align:center;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink);font-weight:500}
+/* Title */
+.slide-title{grid-template-columns:minmax(280px,0.9fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.slide-title h1{font-size:clamp(64px,10vw,120px);letter-spacing:-.06em;margin:0 0 12px}
+.slide-title .lead{font-size:clamp(20px,2.4vw,28px);color:var(--ink)}
+/* Split text + shots */
+.slide-split{grid-template-columns:minmax(260px,0.78fr) minmax(0,1.22fr);gap:clamp(20px,4vw,56px);align-items:center}
+.slide-split h2{font-size:clamp(32px,4.4vw,52px);margin:0 0 16px}
+/* Problem */
+.slide-problem{grid-template-columns:minmax(260px,0.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.slide-problem h2{font-size:clamp(32px,4.4vw,52px);margin:0 0 16px}
+.problems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prob{background:#fff;border:1px solid var(--line);padding:22px 20px;min-height:100%}
+.prob h3{font-weight:500;font-size:18px;letter-spacing:-.02em;margin:0 0 8px}
+.prob p{font-size:15px;color:#3a3c3f;line-height:1.45}
+/* Safety grid */
+.slide-safe{grid-template-columns:minmax(240px,0.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
+.slide-safe h2{font-size:clamp(32px,4.2vw,52px);margin:0 0 16px}
+/* CTA */
+.slide-cta{place-items:center;text-align:center}
+.slide-cta .copy{max-width:22em}
+.slide-cta h2{font-size:clamp(36px,6vw,72px);margin:0 0 14px}
+.slide-cta .lead{margin:0 auto 28px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:16px;font-weight:500;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2b2d30}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--soft)}
+.book-panel{margin:20px auto 0;max-width:34em;padding:16px 18px;border:1px solid var(--line);background:#fff;text-align:left;font-size:15px;color:#3a3c3f;display:none}
+.book-panel.is-on{display:block}
+.shots{display:grid;gap:12px;min-width:0}
+.shots.pair{grid-template-columns:1fr}
+.shots.two{grid-template-columns:1fr 1fr}
+.shots.four{grid-template-columns:1fr 1fr;gap:10px}
+figure{background:#fff;border:1px solid var(--line);overflow:hidden;min-width:0}
+figure img{width:100%;height:auto;max-height:min(74dvh,880px);object-fit:contain;object-position:top center;background:#fff;pointer-events:none}
+.shots.stack{grid-template-columns:1fr}
+.shots.stack figure img{max-height:min(36dvh,420px)}
+.shots.four figure img{max-height:min(34dvh,360px)}
+figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);background:#fff}
+.hint{margin-top:22px;font-size:13px;color:var(--mut)}
+@media (max-width:900px){
+  body{overflow:auto}
+  .deck{height:auto;min-height:100dvh}
+  .slide{display:none;height:auto;min-height:calc(100dvh - 114px);align-content:start;padding:20px var(--pad) 24px}
+  .slide.is-on{display:grid;align-content:start}
+  .slide-title,.slide-split,.slide-problem,.slide-safe{grid-template-columns:1fr;gap:20px}
+  .slide-title h1{font-size:clamp(56px,18vw,88px)}
+  .problems{grid-template-columns:1fr}
+  .shots.four,.shots.stack{grid-template-columns:1fr}
+  .shots.four figure img,.shots.stack figure img,figure img{max-height:none}
+  .legal{position:static;margin:0 var(--pad) 64px;right:auto}
+  .bar{bottom:8px}
+  .chrome .tag,.chrome .ex{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+@media print{
+  body{overflow:visible;background:#fff}
+  .chrome,.bar,.legal,.hint{display:none}
+  .deck{padding:0;height:auto}
+  .slide{display:block;height:auto;page-break-after:always;padding:24px}
+}
+</style>
+</head>
+<body>
+<!-- Preview mockup only. Click-through pitch deck. Concept only. Example data. Nothing is sent or charged. -->
+<a class="skip" href="#slide-1">Skip to first slide</a>
+<header class="chrome">
+  <a class="logo" href="index.html"><img src="assets/logo-dark.png" alt="Apex Aminos"></a>
+  <span class="tag">Concept preview</span>
+  <div class="right">
+    <span class="ex">Example data</span>
+    <a href="demo-script.html">Presenter script</a>
+  </div>
+</header>
+
+<main class="deck" id="deck" tabindex="0">
+
+  <section class="slide slide-title is-on" id="slide-1" data-slide="1" aria-label="Title">
+    <div class="copy">
+      <p class="kicker">A working name for this preview</p>
+      <h1>Relay</h1>
+      <p class="lead">Sales, quotes and shipping in one place.</p>
+      <p class="note">A concept preview for Apex Aminos. Figures you will see are example data. Nothing is sent or charged. <span class="ex">Example data</span></p>
+      <p class="hint">Use the arrow keys, click, or swipe to go forward.</p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="assets/deck/inbox.png" alt="The supplier inbox with website and WhatsApp chats in one window.">
+        <figcaption>Website and WhatsApp chats, together. WhatsApp is a placeholder. Nothing is sent.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-problem" id="slide-2" data-slide="2" aria-label="The problem">
+    <div class="copy">
+      <p class="kicker">Why this exists</p>
+      <h2>The problem</h2>
+      <p class="lead">Orders get lost across WhatsApp, the website and spreadsheets.</p>
+      <p class="note">Sales, quotes and shipping end up in different places, so follow-up is slow and easy to miss.</p>
+    </div>
+    <div class="problems">
+      <div class="prob">
+        <h3>WhatsApp</h3>
+        <p>Requests live in personal threads. Quotes, payments and tracking get buried, and the next person cannot see the history.</p>
+      </div>
+      <div class="prob">
+        <h3>The website</h3>
+        <p>Website chats sit in another window. The same customer can have two conversations, and neither one has the order.</p>
+      </div>
+      <div class="prob">
+        <h3>Spreadsheets</h3>
+        <p>Stock, payouts and who referred whom get typed in by hand. When something ships, the customer is often the last to know.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-3" data-slide="3" aria-label="One inbox">
+    <div class="copy">
+      <p class="kicker">Chats</p>
+      <h2>One inbox</h2>
+      <p class="lead">Website and WhatsApp chats live in one window, color coded so you can tell them apart.</p>
+      <p class="note">Filter by channel, open a thread, and keep the pipeline in the same place. WhatsApp is a placeholder in this preview. Nothing is sent. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="assets/deck/inbox.png" alt="Inbox with website and WhatsApp conversations and channel filters.">
+        <figcaption>All channels, or just Website or WhatsApp. Use Colors to tint the WhatsApp rows.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-4" data-slide="4" aria-label="Quotes in chat">
+    <div class="copy">
+      <p class="kicker">Quotes</p>
+      <h2>Quotes in the chat</h2>
+      <p class="lead">Set markup and shipping on your side. The customer sees a locked, branded quote they cannot change.</p>
+      <p class="note">Markup, cost and the shipping method stay off the customer card. Amounts here are example data. The card reminds them this is for research use only, not for human consumption. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="assets/deck/quote-drawer.png" alt="Quote builder with internal markup and shipping boxes, and a locked customer preview of the branded quote card.">
+        <figcaption>Internal markup and shipping on the right. The locked customer preview is below, without those boxes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-5" data-slide="5" aria-label="Warehouse flow">
+    <div class="copy">
+      <p class="kicker">Fulfillment</p>
+      <h2>From paid to shipped</h2>
+      <p class="lead">Once an order is paid, the warehouse checks stock, picks, packs, labels and ships. Sales can talk to the warehouse on that same order.</p>
+      <p class="note">The sales-to-warehouse chat is internal. It is not a customer conversation, and nothing is sent from this preview. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="assets/deck/warehouse-chat.png" alt="Warehouse board with paid through shipped columns, and an internal sales-to-warehouse chat open on the same order.">
+        <figcaption>The board, plus an internal sales-to-warehouse chat on the same order.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-6" data-slide="6" aria-label="Tracking">
+    <div class="copy">
+      <p class="kicker">After it ships</p>
+      <h2>Tracking finds the customer</h2>
+      <p class="lead">When a tracking number is saved, it is linked to the customer and a message is added to their chat.</p>
+      <p class="note">In this preview the message is added to the thread on this device only. Nothing is actually sent through the website or WhatsApp. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots">
+      <figure>
+        <img src="assets/deck/tracking.png" alt="Customer chat with a shipping update and a tracking number linked in the thread.">
+        <figcaption>The tracking number posts in the same conversation as the order.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-7" data-slide="7" aria-label="Customer portal and reorder reminders">
+    <div class="copy">
+      <p class="kicker">After the order</p>
+      <h2>A portal, and a time to reorder</h2>
+      <p class="lead">Customers can check order status in their account. Sales can preview a time-to-reorder reminder and add it to the chat after approval.</p>
+      <p class="note">Reminders are based on past order spacing. They are not a use, treatment or dosage recommendation. Public account pages do not show prices. Nothing is sent until someone approves a reminder in this preview, and even then it only appears in the mock chat. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots stack">
+      <figure>
+        <img src="assets/deck/account.png" alt="Customer account orders list with packed, shipped and delivered statuses and no prices.">
+        <figcaption>The customer portal. Status only. No prices on this page.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/deck/reminders.png" alt="Reorder reminders queue with draft, queued, sent and dismissed statuses.">
+        <figcaption>A time-to-reorder queue for sales to preview and approve.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-8" data-slide="8" aria-label="Distributor program">
+    <div class="copy">
+      <p class="kicker">Distributors</p>
+      <h2>A single-tier affiliate program</h2>
+      <p class="lead">Distributors share a referral link, earn on their own customers' orders, and see payouts on a schedule.</p>
+      <p class="note">There is no downline and no recruiting commission. It is not an MLM. Amounts, holds and dates are example data. Nothing is transferred. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots stack">
+      <figure>
+        <img src="assets/deck/distributor.png" alt="Distributor dashboard with referral link activity, example earnings and a payout date.">
+        <figcaption>A distributor sees their link, customers and example earnings.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/deck/payouts.png" alt="Supplier payouts with a monthly schedule, a reship hold, and net amounts labeled example data.">
+        <figcaption>Supplier payouts. A hold comes off the next payout.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-safe" id="slide-9" data-slide="9" aria-label="Safety built in">
+    <div class="copy">
+      <p class="kicker">Guardrails</p>
+      <h2>Safety built in</h2>
+      <p class="lead">A writing check for risky copy, a lot and recall center, team roles, and an activity log.</p>
+      <p class="note">The writing check is not legal advice and does not replace a real review. Recall notices in this preview are not sent. Roles are a View as switch, not a real sign-in. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots four">
+      <figure>
+        <img src="assets/deck/compliance.png" alt="Compliance review queue flagging risky phrases and suggesting research-use-only rewrites.">
+        <figcaption>Compliance check</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/deck/lots.png" alt="Lot and recall center listing batches, remaining quantity, customers and status.">
+        <figcaption>Lots and recall</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/deck/team.png" alt="Team roles list with Owner, Sales, Warehouse and Viewer, plus a View as control.">
+        <figcaption>Team roles</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/deck/activity.png" alt="Activity log of who changed what and when, with filters for person, type and date.">
+        <figcaption>Activity log</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-10" data-slide="10" aria-label="Your brand">
+    <div class="copy">
+      <p class="kicker">White label</p>
+      <h2>Your brand</h2>
+      <p class="lead">Use your logo, colors and a domain placeholder. Switch brands in the preview to see the same tools with a different look.</p>
+      <p class="note">Wagwell Bio is concept only and launches only after the supplier's compliance review. Domain fields are placeholders. Nothing is purchased or hosted. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots stack">
+      <figure>
+        <img src="assets/deck/brands.png" alt="Brands list with Apex Aminos and Wagwell Bio, plus the brand switcher in the top bar.">
+        <figcaption>The brand list and the switcher in the top bar.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/deck/brands-wagwell.png" alt="Wagwell Bio brand settings with logo, colors, domain placeholder and preview cards.">
+        <figcaption>Logo, colors and domain, shown as Wagwell Bio. Concept only.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-cta" id="slide-11" data-slide="11" aria-label="Next step">
+    <div class="copy">
+      <p class="kicker">Next step</p>
+      <h2>See it live</h2>
+      <p class="lead">Book a walkthrough of the working preview. We will click through the real screens together.</p>
+      <div class="cta-actions">
+        <button type="button" class="btn" id="book-demo">Book a live demo</button>
+        <a class="btn btn-light" href="demo-script.html">Open the demo script</a>
+      </div>
+      <div class="book-panel" id="book-panel" hidden>
+        This is a concept preview. Ask the person who shared this deck to set a time for a live walkthrough. This page does not collect a phone number, and nothing is sent.
+      </div>
+      <p class="note">For research use only. Not for human consumption. Concept only. Example data. WhatsApp is a placeholder.</p>
+    </div>
+  </section>
+
+</main>
+
+<p class="legal">For research use only. Not for human consumption. This deck is a concept preview. Figures are example data. Nothing is sent or charged. WhatsApp, if shown, is a placeholder only.</p>
+
+<nav class="bar" aria-label="Slide controls">
+  <button type="button" id="prev" aria-label="Previous slide">&#8592;</button>
+  <div class="count" id="count" aria-live="polite"><b>1</b> / 11</div>
+  <button type="button" id="next" aria-label="Next slide">&#8594;</button>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length;
+  var i = 0;
+  var countEl = document.getElementById("count");
+  var prevBtn = document.getElementById("prev");
+  var nextBtn = document.getElementById("next");
+  var names = ["title","problem","inbox","quotes","warehouse","tracking","portal","distributors","safety","brand","next"];
+
+  function indexFromHash(){
+    var h = (location.hash||"").replace(/^#/, "").toLowerCase();
+    if(!h) return 0;
+    var n = parseInt(h.replace(/^slide-/, ""), 10);
+    if(n>=1 && n<=total) return n-1;
+    var idx = names.indexOf(h);
+    if(idx>=0) return idx;
+    return 0;
+  }
+  function show(n, push){
+    n = Math.max(0, Math.min(total-1, n));
+    i = n;
+    slides.forEach(function(s, k){ s.classList.toggle("is-on", k===i); });
+    if(countEl) countEl.innerHTML = "<b>"+(i+1)+"</b> / "+total;
+    if(prevBtn) prevBtn.disabled = i===0;
+    if(nextBtn) nextBtn.disabled = i===total-1;
+    var hash = String(i+1);
+    if(push){
+      if((location.hash||"").replace(/^#/,"")!==hash) history.pushState({slide:i+1}, "", "#"+hash);
+    }else if((location.hash||"").replace(/^#/,"")!==hash){
+      history.replaceState({slide:i+1}, "", "#"+hash);
+    }
+    var on = slides[i];
+    if(on) on.scrollTop = 0;
+  }
+  function next(){ if(i<total-1) show(i+1, true); }
+  function prev(){ if(i>0) show(i-1, true); }
+
+  document.getElementById("prev").addEventListener("click", function(e){ e.stopPropagation(); prev(); });
+  document.getElementById("next").addEventListener("click", function(e){ e.stopPropagation(); next(); });
+
+  document.getElementById("deck").addEventListener("click", function(e){
+    if(e.target.closest("a,button,input,select,textarea,label,.book-panel,.bar,.chrome")) return;
+    next();
+  });
+
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) || "";
+    if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT") return;
+    if(e.key==="ArrowRight" || e.key==="ArrowDown" || e.key==="PageDown" || e.key===" " || e.key==="Enter"){
+      e.preventDefault(); next();
+    }else if(e.key==="ArrowLeft" || e.key==="ArrowUp" || e.key==="PageUp" || e.key==="Backspace"){
+      e.preventDefault(); prev();
+    }else if(e.key==="Home"){
+      e.preventDefault(); show(0, true);
+    }else if(e.key==="End"){
+      e.preventDefault(); show(total-1, true);
+    }
+  });
+
+  var startX = 0;
+  document.addEventListener("touchstart", function(e){
+    if(!e.changedTouches || !e.changedTouches[0]) return;
+    startX = e.changedTouches[0].clientX;
+  }, {passive:true});
+  document.addEventListener("touchend", function(e){
+    if(!e.changedTouches || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx)<50) return;
+    if(e.target.closest("a,button,input")) return;
+    if(dx<0) next(); else prev();
+  }, {passive:true});
+
+  var book = document.getElementById("book-demo");
+  var panel = document.getElementById("book-panel");
+  if(book && panel){
+    book.addEventListener("click", function(e){
+      e.stopPropagation();
+      var on = !panel.classList.contains("is-on");
+      panel.classList.toggle("is-on", on);
+      panel.hidden = !on;
+    });
+  }
+
+  window.addEventListener("hashchange", function(){ show(indexFromHash(), false); });
+  window.addEventListener("popstate", function(){ show(indexFromHash(), false); });
+  show(indexFromHash(), false);
+})();
+</script>
+</body>
+</html>
