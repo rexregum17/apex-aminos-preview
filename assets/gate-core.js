@@ -4,6 +4,7 @@
   var SESSION = "apexGateSession";
   var ACCOUNTS = "apexGateAccounts";
   var CUSTOMER = "apexCustomerSession";
+  var REQUESTS = "apexGateRequests";
 
   function readJSON(key){
     try{ return JSON.parse(localStorage.getItem(key) || "null"); }catch(e){ return null; }
@@ -85,9 +86,21 @@
     remove(CUSTOMER);
   }
 
+  function requests(){
+    var a = readJSON(REQUESTS);
+    return Array.isArray(a) ? a : [];
+  }
+  function saveRequest(req){
+    var list = requests();
+    list.push(req);
+    writeJSON(REQUESTS, list);
+    return req;
+  }
+
   w.APEX_GATE = {
     session: session, signIn: signIn, signOut: signOut,
     accounts: accounts, findAccount: findAccount, saveAccount: saveAccount,
+    requests: requests, saveRequest: saveRequest,
     idKind: idKind, isEmail: isEmail, isPhone: isPhone, digits: digits
   };
 })(window);
