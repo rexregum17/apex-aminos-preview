@@ -802,3 +802,5 @@ body.is-activity .top-inner{max-width:1600px}
   .role-switch select{max-width:88px;font-size:11px}
   .note-bell{flex:none}
 }
+.cust-denied{display:inline-block;margin-left:6px;font-size:12px;padding:2px 8px;border:1px solid #f0c2be;background:#fbeeed;color:#b3261e;margin-top:4px}
+.cust-denied-note{margin:0 0 12px}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Become a distributor | Apex Aminos</title>
+<meta name="description" content="Apply to become an Apex Aminos distributor. Preview mockup. For research use only.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="assets/dist-codes.js"></script>
+<script src="assets/gate-core.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+:root{--ink:#101112;--mut:#6b6e72;--line:#e3e4e5;--soft:#f3f3f2;--blue:#00A7D3;--ok:#1f9a56;--bad:#b3261e}
+body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:#fff;background:#0b0c0d url(assets/signin-hero.webp) center 45% / cover no-repeat fixed;font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,12,13,.62) 0%,rgba(11,12,13,.78) 60%,rgba(11,12,13,.9) 100%);pointer-events:none}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,4vw,56px)}
+.logo img{height:32px;width:auto}
+.preview{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.35);padding:5px 9px;line-height:1}
+main{position:relative;z-index:1;flex:1;display:flex;align-items:flex-start;justify-content:center;padding:8px 16px 16px}
+.card{position:relative;width:100%;max-width:520px;background:rgba(255,255,255,.92);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 70px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.2);border-radius:22px;padding:22px 24px 18px;color:var(--ink)}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center}
+h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-align:center;margin:6px 0 8px}
+h2{font-weight:400;font-size:24px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px;text-align:center}
+.lead{font-size:15px;color:var(--mut);text-align:center;line-height:1.45}
+.steps{list-style:none;display:grid;gap:10px;margin:18px 0}
+.steps li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:rgba(255,255,255,.85);border-radius:14px;padding:12px 14px}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps strong{display:block;font-weight:500}
+.steps span.d{display:block;font-size:13px;color:var(--mut)}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label,.field .lbl{font-size:13px;color:var(--mut)}
+.field input,.field select,.field textarea{width:100%;font-size:16px;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid #d6d7d9;border-radius:10px}
+.field input,.field select{height:44px;padding:0 14px}
+.field textarea{min-height:68px;padding:10px 14px;resize:vertical;line-height:1.4}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);background:#fff}
+.field .hint{font-size:12px;color:var(--mut)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field .label-row{display:flex;align-items:center;gap:8px}
+.field .label-row label{margin:0}
+.info-btn{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mut);background:transparent;color:var(--mut);font-size:11px;font-weight:500;line-height:1;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.info-btn:hover,.info-btn:focus-visible{border-color:var(--ink);color:var(--ink)}
+.info-modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+.info-modal[hidden]{display:none !important}
+.info-backdrop{position:absolute;inset:0;background:rgba(11,12,13,.5)}
+.info-card{position:relative;z-index:1;width:100%;max-width:340px;background:#fff;color:var(--ink);border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.info-card h2{font-weight:400;font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px;text-align:left}
+.info-card p{font-size:15px;color:var(--mut);line-height:1.45;margin:0 0 16px;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d6d7d9;border-radius:99px;padding:7px 12px;font-size:14px;background:rgba(255,255,255,.85);cursor:pointer}
+.chip input{accent-color:var(--ink);width:15px;height:15px}
+.chip:has(input:checked){border-color:var(--ink);background:#fff}
+.code-wrap{display:flex;align-items:stretch;border:1px solid #d6d7d9;border-radius:10px;background:rgba(255,255,255,.85);overflow:hidden}
+.code-wrap:focus-within{border-color:var(--ink);background:#fff}
+.code-prefix{display:flex;align-items:center;padding:0 4px 0 14px;color:var(--mut);font-size:16px;letter-spacing:.02em}
+.code-wrap input{border:0 !important;background:transparent !important;padding-left:0 !important;text-transform:uppercase}
+.code-msg{font-size:13px;margin-top:4px;min-height:18px;color:var(--mut)}
+.code-msg.is-ok{color:var(--ok)}
+.code-msg.is-bad{color:var(--bad)}
+.suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.suggest button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+.suggest button:hover{border-color:var(--ink)}
+.section-title{font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px;border-top:1px solid var(--line);padding-top:14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px;font-size:13px;line-height:1.4}
+.check input{margin-top:3px;flex:none;accent-color:var(--ink);width:16px;height:16px}
+.btn-solid{display:flex;width:100%;align-items:center;justify-content:center;height:48px;margin-top:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 8px 20px rgba(0,167,211,.32);border-radius:10px}
+.btn-solid:hover{background:#0093bb;border-color:#0093bb}
+.btn-ghost{display:flex;width:100%;align-items:center;justify-content:center;height:44px;margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;cursor:pointer;border-radius:10px}
+.status{min-height:18px;font-size:13px;text-align:center;color:var(--mut);margin:6px 0 4px}
+.status.is-bad{color:var(--bad)}
+.demo-note{font-size:12px;color:var(--mut);text-align:center;margin-top:12px;line-height:1.45}
+.back{display:block;text-align:center;font-size:13px;color:var(--mut);margin-top:10px;text-decoration:underline;text-underline-offset:3px}
+.ruo{position:relative;z-index:1;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:6px 20px calc(10px + env(safe-area-inset-bottom,0px));line-height:1.5}
+.confirm{text-align:center;padding:6px 4px 2px}
+.confirm .mark{width:52px;height:52px;border-radius:50%;background:#eef8f1;border:1px solid #c6e6d4;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:4px auto 12px}
+.confirm .mark svg{width:26px;height:26px}
+.summary{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 14px;margin:14px 0 4px;text-align:left;font-size:14px}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.summary dt{color:var(--mut)}
+.summary dd{font-weight:500;text-align:right;word-break:break-word}
+.note-box{border:1px solid #ead9a8;background:#fbf4e3;border-radius:12px;padding:10px 14px;margin:12px 0;text-align:left;font-size:14px}
+[hidden]{display:none !important}
+@media (max-width:480px){
+ .card{padding:18px 14px 14px;border-radius:18px}
+ h1{font-size:26px}
+ .row-2{grid-template-columns:1fr;gap:0}
+}
+</style>
+</head>
+<body>
+<!-- Preview mockup only. Separate distributor sign-up flow. Applications and held codes are kept in this browser's localStorage only. Nothing is sent, stored on a server or charged. -->
+<header class="top">
+ <a class="logo" href="index.html" aria-label="Apex Aminos"><img src="assets/logo-light.png" alt="Apex Aminos"></a>
+ <span class="preview">Preview</span>
+</header>
+
+<main>
+ <section class="card">
+  <!-- Landing -->
+  <div id="view-landing">
+   <p class="kicker">Distributor program</p>
+   <h1>Become a distributor</h1>
+   <p class="lead">Share Apex Aminos with your network and get your own distributor code. This is a single-tier program, not an MLM.</p>
+   <ol class="steps">
+    <li><span class="n">1</span><div><strong>Apply</strong><span class="d">Tell us about you and choose the code you want.</span></div></li>
+    <li><span class="n">2</span><div><strong>We review</strong><span class="d">Your code is held for you while we review your application.</span></div></li>
+    <li><span class="n">3</span><div><strong>Start sharing</strong><span class="d">Once approved, your code goes live and you get your welcome page.</span></div></li>
+   </ol>
+   <button type="button" class="btn-solid" id="start-apply">Start application</button>
+   <a class="back" href="index.html">Back to the front door</a>
+  </div>
+
+  <!-- Application -->
+  <div id="view-form" hidden>
+   <p class="kicker">Distributor application</p>
+   <h1>Tell us about you</h1>
+   <form id="apply-form" action="#" method="post" novalidate autocomplete="on">
+    <div class="field">
+     <div class="label-row">
+      <label for="a-name">Name</label>
+      <button type="button" class="info-btn" data-info="name" aria-label="Why we ask for your name" aria-haspopup="dialog">i</button>
+     </div>
+     <input id="a-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+     <div class="label-row">
+      <label for="a-email">Email</label>
+      <button type="button" class="info-btn" data-info="email" aria-label="Why we ask for your email" aria-haspopup="dialog">i</button>
+     </div>
+     <input id="a-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+     <div class="label-row">
+      <label for="a-phone">Phone number</label>
+      <button type="button" class="info-btn" data-info="phone" aria-label="Why we ask for your phone number" aria-haspopup="dialog">i</button>
+     </div>
+     <input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+    </div>
+    <div class="field">
+     <label for="a-business">Business or company name</label>
+     <input id="a-business" name="business" type="text" autocomplete="organization">
+    </div>
+    <div class="row-2">
+     <div class="field">
+      <label for="a-city">City</label>
+      <input id="a-city" name="city" type="text" autocomplete="address-level2" required>
+     </div>
+     <div class="field">
+      <label for="a-state">State</label>
+      <input id="a-state" name="state" type="text" autocomplete="address-level1" required>
+     </div>
+    </div>
+    <div class="field">
+     <span class="lbl" id="share-label">How you'll share Apex</span>
+     <div class="chips" role="group" aria-labelledby="share-label">
+      <label class="chip"><input type="checkbox" name="share" value="Social media">Social media</label>
+      <label class="chip"><input type="checkbox" name="share" value="Gym">Gym</label>
+      <label class="chip"><input type="checkbox" name="share" value="Clinic">Clinic</label>
+      <label class="chip"><input type="checkbox" name="share" value="Online">Online</label>
+      <label class="chip"><input type="checkbox" name="share" value="Other">Other</label>
+     </div>
+    </div>
+    <div class="field">
+     <label for="a-link">Social or website link (optional)</label>
+     <input id="a-link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="For example, instagram.com/yourname">
+    </div>
+
+    <p class="section-title">Choose your code</p>
+    <div class="field">
+     <label for="a-code">Your distributor code</label>
+     <div class="code-wrap">
+      <span class="code-prefix" aria-hidden="true">APX-</span>
+      <input id="a-code" name="code" type="text" autocomplete="off" spellcheck="false" maxlength="10" aria-describedby="code-msg code-hint" placeholder="J11">
+     </div>
+     <p class="hint" id="code-hint">3 to 10 letters, numbers or dashes after APX-.</p>
+     <p class="code-msg" id="code-msg" role="status" aria-live="polite"></p>
+     <div class="suggest" id="code-suggest" hidden></div>
+    </div>
+
+    <label class="check">
+     <input id="a-terms" name="terms" type="checkbox" required>
+     <span>I agree this is for research use only, and I agree to the distributor program terms. This is a single-tier program, not an MLM.</span>
+    </label>
+    <p class="status" id="apply-status" role="status" aria-live="polite"></p>
+    <button class="btn-solid" type="submit">Send application</button>
+   </form>
+   <button type="button" class="back" id="back-landing" style="width:100%;background:none;border:0;cursor:pointer">Back</button>
+  </div>
+
+  <!-- Received / status -->
+  <div id="view-status" hidden>
+   <div class="confirm">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="status-title" tabindex="-1">Application received</h2>
+    <p class="lead" id="status-lead">We'll review it and let you know.</p>
+    <div class="note-box" id="status-note" hidden></div>
+    <dl class="summary" id="status-summary"></dl>
+    <div id="status-actions"></div>
+   </div>
+  </div>
+
+  <p class="demo-note">Preview only. Your application is saved in this browser only. Nothing is sent or stored on a server.</p>
+ </section>
+</main>
+
+<p class="ruo">For research use only. Not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</p>
+
+<div id="info-modal" class="info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-title">
+ <div class="info-backdrop" data-info-close></div>
+ <div class="info-card">
+  <h2 id="info-title">Email</h2>
+  <p id="info-body"></p>
+  <button type="button" class="btn-solid" id="info-close" data-info-close>Close</button>
+ </div>
+</div>
+
+<script>
+/* Preview mockup only. Distributor application with a chosen, held code. localStorage only. Nothing is sent. */
+(function(){
+  var D = window.APEX_DIST;
+  var G = window.APEX_GATE;
+  var MINE = "apexDistMyApplication";
+  var views = {landing:"view-landing", form:"view-form", status:"view-status"};
+  function show(name){
+    Object.keys(views).forEach(function(k){ document.getElementById(views[k]).hidden = k !== name; });
+    window.scrollTo(0, 0);
+  }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
+  function myId(){ try{ return localStorage.getItem(MINE) || ""; }catch(e){ return ""; } }
+  function setMyId(id){ try{ localStorage.setItem(MINE, id); }catch(e){} }
+
+  document.getElementById("start-apply").addEventListener("click", function(){ show("form"); document.getElementById("a-name").focus(); });
+  document.getElementById("back-landing").addEventListener("click", function(){ show("landing"); });
+
+  /* Code choice with live uniqueness check */
+  var codeInput = document.getElementById("a-code");
+  var codeMsg = document.getElementById("code-msg");
+  var suggest = document.getElementById("code-suggest");
+  function fullCode(){
+    var tail = codeInput.value.trim().toUpperCase().replace(/\s+/g, "-").replace(/^APX-?/, "");
+    return tail ? "APX-" + tail : "";
+  }
+  function setCodeMsg(text, kind){
+    codeMsg.textContent = text || "";
+    codeMsg.classList.toggle("is-ok", kind === "ok");
+    codeMsg.classList.toggle("is-bad", kind === "bad");
+  }
+  function checkCode(){
+    var code = fullCode();
+    suggest.hidden = true;
+    suggest.innerHTML = "";
+    if(!code){ setCodeMsg(""); return {ok:false, empty:true}; }
+    if(!D.validFormat(code)){ setCodeMsg("Use 3 to 10 letters, numbers or dashes after APX-.", "bad"); return {ok:false}; }
+    var mine = myId();
+    if(D.isTaken(code, mine)){
+      setCodeMsg("That code is taken", "bad");
+      var s = D.suggestions(code, mine);
+      if(s.length){
+        suggest.innerHTML = '<span class="hint" style="align-self:center">Try:</span>' + s.map(function(c){
+          return '<button type="button" data-suggest="'+esc(c)+'">'+esc(c)+'</button>';
+        }).join("");
+        suggest.hidden = false;
+      }
+      return {ok:false, taken:true};
+    }
+    setCodeMsg(code + " is available.", "ok");
+    return {ok:true, code:code};
+  }
+  codeInput.addEventListener("input", function(){
+    var v = codeInput.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    if(/^APX-/.test(v)) v = v.slice(4);
+    if(v !== codeInput.value) codeInput.value = v;
+    checkCode();
+  });
+  suggest.addEventListener("click", function(e){
+    var b = e.target.closest("[data-suggest]");
+    if(!b) return;
+    codeInput.value = b.getAttribute("data-suggest").replace(/^APX-/, "");
+    checkCode();
+    codeInput.focus();
+  });
+
+  /* Submit */
+  var form = document.getElementById("apply-form");
+  var status = document.getElementById("apply-status");
+  function val(id){ return document.getElementById(id).value.trim(); }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = val("a-name"), email = val("a-email").toLowerCase(), phone = val("a-phone");
+    var business = val("a-business"), city = val("a-city"), state = val("a-state"), link = val("a-link");
+    var share = Array.prototype.map.call(form.querySelectorAll('input[name="share"]:checked'), function(c){ return c.value; });
+    var terms = document.getElementById("a-terms").checked;
+    var code = fullCode();
+    var problem = "";
+    if(!name) problem = "Enter your name.";
+    else if(!G.isEmail(email)) problem = "Enter a valid email.";
+    else if(!G.isPhone(phone)) problem = "Enter a valid phone number.";
+    else if(!city) problem = "Enter your city.";
+    else if(!state) problem = "Enter your state.";
+    else if(!share.length) problem = "Pick at least one way you'll share Apex.";
+    else if(!code) problem = "Choose your distributor code.";
+    else if(!D.validFormat(code)) problem = "Use 3 to 10 letters, numbers or dashes after APX-.";
+    else if(!terms) problem = "Please agree to research use only and the distributor program terms.";
+    if(!problem){
+      var c = checkCode();
+      if(!c.ok) problem = c.taken ? "That code is taken. Pick one of the suggestions or try another." : "Check your distributor code.";
+    }
+    if(problem){ status.textContent = problem; status.classList.add("is-bad"); return; }
+    status.textContent = "";
+    status.classList.remove("is-bad");
+
+    var mine = myId();
+    var existing = mine ? D.findApplication(mine) : null;
+    var now = new Date().toISOString();
+    var app;
+    if(existing && (existing.status === "more-info" || existing.status === "pending")){
+      app = D.updateApplication(existing.id, {name:name, email:email, phone:phone, business:business, city:city, state:state, share:share, link:link, code:code, status:"pending", updatedAt:now});
+    }else{
+      app = {id:D.newId(), name:name, email:email, phone:phone, business:business, city:city, state:state, share:share, link:link, code:code, status:"pending", at:now, notes:[]};
+      var list = D.applications();
+      list.push(app);
+      D.saveApplications(list);
+      setMyId(app.id);
+    }
+    renderStatus(app);
+  });
+
+  function renderStatus(app){
+    var title = document.getElementById("status-title");
+    var lead = document.getElementById("status-lead");
+    var note = document.getElementById("status-note");
+    var sum = document.getElementById("status-summary");
+    var actions = document.getElementById("status-actions");
+    note.hidden = true;
+    actions.innerHTML = "";
+    var codeLabel = "Code held for you";
+    if(app.status === "approved"){
+      title.textContent = "You're approved";
+      lead.textContent = "Your distributor code is live. Open your welcome page to see your code and referral link.";
+      codeLabel = "Your code";
+      actions.innerHTML = '<a class="btn-solid" href="distributor-welcome.html?app='+encodeURIComponent(app.id)+'">Open your welcome page</a>';
+    }else if(app.status === "declined"){
+      title.textContent = "Application update";
+      lead.textContent = "We weren't able to approve your distributor application this time. The code you chose has been released.";
+      codeLabel = "Code you chose";
+      actions.innerHTML = '<button type="button" class="btn-ghost" id="apply-again">Start a new application</button>';
+    }else if(app.status === "more-info"){
+      title.textContent = "We need a bit more info";
+      lead.textContent = "Please review the note below and update your application. Your code stays held for you.";
+      var last = (app.notes || []).filter(function(n){ return n.from === "admin"; }).slice(-1)[0];
+      if(last){ note.hidden = false; note.innerHTML = "<strong>Note from our team:</strong> " + esc(last.text); }
+      actions.innerHTML = '<button type="button" class="btn-solid" id="edit-apply">Update my application</button>';
+    }else{
+      title.textContent = "Application received";
+      lead.textContent = "We'll review it and let you know.";
+    }
+    sum.innerHTML =
+      '<div><dt>Name</dt><dd>'+esc(app.name)+'</dd></div>'+
+      '<div><dt>Email</dt><dd>'+esc(app.email)+'</dd></div>'+
+      '<div><dt>'+codeLabel+'</dt><dd>'+esc(app.code)+'</dd></div>';
+    show("status");
+    title.focus();
+    var again = document.getElementById("apply-again");
+    if(again) again.addEventListener("click", function(){ try{ localStorage.removeItem(MINE); }catch(e){} form.reset(); checkCode(); show("form"); });
+    var edit = document.getElementById("edit-apply");
+    if(edit) edit.addEventListener("click", function(){ fillForm(app); show("form"); });
+  }
+  function fillForm(app){
+    document.getElementById("a-name").value = app.name || "";
+    document.getElementById("a-email").value = app.email || "";
+    document.getElementById("a-phone").value = app.phone || "";
+    document.getElementById("a-business").value = app.business || "";
+    document.getElementById("a-city").value = app.city || "";
+    document.getElementById("a-state").value = app.state || "";
+    document.getElementById("a-link").value = app.link || "";
+    codeInput.value = String(app.code || "").replace(/^APX-/, "");
+    form.querySelectorAll('input[name="share"]').forEach(function(c){ c.checked = (app.share || []).indexOf(c.value) !== -1; });
+    document.getElementById("a-terms").checked = true;
+    checkCode();
+  }
+
+  /* Info popups */
+  var infoModal = document.getElementById("info-modal");
+  var infoTitle = document.getElementById("info-title");
+  var infoBody = document.getElementById("info-body");
+  var infoClose = document.getElementById("info-close");
+  var infoLast = null;
+  var INFO = {
+    name: {title:"Name", body:"We use your name to review your application and to set up your distributor profile."},
+    email: {title:"Email", body:"We use your email to let you know about your application and to reach you about the distributor program."},
+    phone: {title:"Phone number", body:"We use your phone number as another way to reach you about your application."}
+  };
+  function closeInfo(){
+    if(infoModal.hidden) return;
+    infoModal.hidden = true;
+    if(infoLast && infoLast.focus) infoLast.focus();
+    infoLast = null;
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-info]");
+    if(btn && !btn.hasAttribute("data-info-close")){
+      e.preventDefault();
+      var item = INFO[btn.getAttribute("data-info")];
+      if(!item) return;
+      infoLast = btn;
+      infoTitle.textContent = item.title;
+      infoBody.textContent = item.body;
+      infoModal.hidden = false;
+      infoClose.focus();
+      return;
+    }
+    if(e.target.closest("[data-info-close]")) closeInfo();
+  });
+  document.addEventListener("keydown", function(e){
+    if(infoModal.hidden) return;
+    if(e.key === "Escape"){ e.preventDefault(); closeInfo(); }
+  });
+
+  /* Returning applicant: show their status */
+  var mine = myId();
+  var app = mine ? D.findApplication(mine) : null;
+  if(app) renderStatus(app);
+  else show("landing");
+})();
+</script>
+</body>
+</html>

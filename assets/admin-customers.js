@@ -36,6 +36,10 @@
   }
   function previewTag(){ return '<span class="cust-preview">Preview only</span>'; }
   function isOwner(){ return !window.apexTeam || window.apexTeam.role()==="owner"; }
+  function roleName(){
+    if(window.apexTeam && window.apexTeam.label) return window.apexTeam.label();
+    return "Owner";
+  }
   function canRequestChange(){
     if(!window.apexTeam) return true;
     var r = window.apexTeam.role();
@@ -71,7 +75,7 @@
       toCode:"APX-JOHN",
       toName:"John Ellis",
       reason:"John says Tess is a friend and signed up last week without a code.",
-      requestedBy:"Demo admin",
+      requestedBy:"Sales",
       requestedAt:"2026-12-03T10:05:00-05:00",
       status:"pending",
       demo:true
@@ -158,11 +162,44 @@
         });
       });
     }
-    return list.filter(function(c){
-      var email = String(c.email || "").toLowerCase();
-      var rev = (c.id && data.reviews[c.id]) || (email && data.reviews[email]) || c.review || "";
-      return rev !== "denied";
-    });
+    /* Denied people stay visible in the list, marked Denied. */
+    if(window.APEX_GATE && APEX_GATE.deniedRecords){
+      APEX_GATE.deniedRecords().forEach(function(d){
+        var keys = [normKey(d.email), normPhoneKey(d.phone)].filter(Boolean);
+        var dup = list.some(function(c){
+          var ck = [normKey(c.email), normPhoneKey(c.phone)].filter(Boolean);
+          return ck.some(function(k){ return keys.indexOf(k) !== -1; });
+        });
+        if(dup) return;
+        list.push({
+          id: "denied-" + gateId(d).replace(/^gate-/, ""),
+          name: d.name || "",
+          email: d.email || "",
+          phone: d.phone || "",
+          at: d.at || d.deniedAt || "",
+          code: d.code || "",
+          gate: true,
+          deniedRecord: true
+        });
+      });
+    }
+    return list;
+  }
+  function normKey(email){ return email ? "e:" + String(email).trim().toLowerCase() : ""; }
+  function normPhoneKey(phone){
+    var d = String(phone || "").replace(/\D/g, "");
+    if(d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+    return d ? "p:" + d : "";
+  }
+  function isDeniedCustomer(c){
+    if(!c) return false;
+    if(c.deniedRecord) return true;
+    if(effectiveReview(c) === "denied") return true;
+    if(window.APEX_GATE && APEX_GATE.isDenied){
+      if(c.email && APEX_GATE.isDenied(c.email)) return true;
+      if(c.phone && APEX_GATE.isDenied(c.phone)) return true;
+    }
+    return false;
   }
   function findCustomer(id){
     var list = allCustomers();
@@ -355,10 +392,11 @@
       var code = effectiveCode(c);
       var pending = data.changes.some(function(ch){ return ch.customerId===c.id && ch.status==="pending"; });
       var needsLook = effectiveReview(c)==="needs-look";
+      var denied = isDeniedCustomer(c);
       return '<tr>'+
         '<td><button type="button" class="linkish" data-cust-go="customers-detail-'+esc(c.id)+'">'+esc(c.name||"Unnamed")+'</button>'+(c.demo||c.gate?(" "+previewTag()):"")+'</td>'+
         '<td>'+esc(c.email||"")+'</td>'+
-        '<td>'+esc(distLabel(code))+(pending?'<div class="muted">Change pending approval</div>':'')+(needsLook?'<div class="muted">Auto-approved, needs a look</div>':'')+'</td>'+
+        '<td>'+esc(distLabel(code))+(pending?'<div class="muted">Change pending approval</div>':'')+(needsLook?'<div class="muted">Auto-approved, needs a look</div>':'')+(denied?'<div class="cust-denied">Denied</div>':'')+'</td>'+
         '<td>'+esc(clockDate(c.at))+'</td>'+
         '<td><button type="button" class="btn ghost sm" data-cust-go="customers-detail-'+esc(c.id)+'">Open</button></td>'+
       '</tr>';
@@ -435,7 +473,10 @@
     var pending = data.changes.filter(function(ch){ return ch.customerId===c.id && ch.status==="pending"; })[0];
     var hist = historyFor(c.id).filter(function(ch){ return ch.status!=="pending"; });
     var changeBtn = "";
-    if(pending){
+    var deniedNote = isDeniedCustomer(c) ? '<p class="note cust-denied-note"><strong class="cust-denied">Denied</strong> This person was denied access. They are blocked on Sign in, Join with a distributor code and Request access.</p>' : "";
+    if(isDeniedCustomer(c)){
+      changeBtn = "";
+    }else if(pending){
       changeBtn = '<p class="note">A change is already waiting on King\'s approval. You cannot start another until that one is decided.</p>'+
         '<div class="cust-actions"><button type="button" class="btn blue" data-cust-go="customers-approve-'+esc(pending.id)+'">Open approval</button></div>';
     }else if(canRequestChange()){
@@ -464,6 +505,7 @@
     return backLink("customers", "Back to customer list")+
       '<h1>'+esc(c.name||"Customer")+(c.demo||c.gate?(" "+previewTag()):"")+'</h1>'+
       '<p class="lead">Current distributor is shown below. It cannot be edited directly. Use Change distributor to submit a request for King\'s approval. The customer is not notified.</p>'+
+      deniedNote+
       '<div class="card">'+
         '<dl class="cust-dl">'+
           '<dt>Name</dt><dd>'+esc(c.name||"")+'</dd>'+
@@ -497,6 +539,7 @@
     var code = effectiveCode(c);
     var opts = distributors().map(function(d){
       if(d.code===code) return "";
+      if(d.status && d.status!=="Active") return ""; /* paused distributors cannot be picked */
       var label = d.code===HOUSE.code ? d.name : (d.name+" ("+d.code+")");
       if(d.status && d.status!=="Active") label += " · "+d.status;
       return '<option value="'+esc(d.code)+'">'+esc(label)+'</option>';
@@ -681,6 +724,8 @@
     var from = effectiveCode(c);
     if(!toCode) return "Pick a new distributor.";
     if(toCode===from) return "Pick a different distributor than the current one.";
+    var toDist = distByCode(toCode);
+    if(toDist && toDist.status && toDist.status!=="Active") return "That distributor is paused. Pick an active distributor.";
     if(!reason) return "Add a reason for this change.";
     var to = distByCode(toCode);
     var ch = {
@@ -691,7 +736,7 @@
       toCode: to.code,
       toName: to.name,
       reason: reason,
-      requestedBy: "Demo admin",
+      requestedBy: roleName(),
       requestedAt: new Date().toISOString(),
       status: "pending",
       demo: !!c.demo
@@ -797,6 +842,11 @@
 
   document.addEventListener("apex-view", function(e){
     if(e.detail && e.detail.view==="customers") applyHash(e.detail.hash || "customers");
+  });
+  /* View as changed: re-render so Keep/Deny and Change distributor follow the current role. */
+  document.addEventListener("apex-role", function(){
+    var view = document.getElementById("view-customers");
+    if(view && !view.classList.contains("hidden")) render();
   });
 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);

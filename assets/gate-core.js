@@ -174,10 +174,45 @@
     return found;
   }
 
+  /* Denied people are kept on record (name, email, phone) so admin can still show them as Denied. */
+  var DENIED_RECORDS = "apexGateDeniedRecords";
+  function deniedRecords(){
+    var a = readJSON(DENIED_RECORDS);
+    return Array.isArray(a) ? a : [];
+  }
+  function saveDeniedRecord(acc){
+    var list = deniedRecords();
+    var keys = [normId(acc.email), normId(acc.phone)].filter(Boolean);
+    var found = null;
+    list.forEach(function(r){
+      var rk = [normId(r.email), normId(r.phone)].filter(Boolean);
+      if(rk.some(function(k){ return keys.indexOf(k) !== -1; })) found = r;
+    });
+    if(found){
+      if(acc.name && !found.name) found.name = acc.name;
+      if(acc.email && !found.email) found.email = acc.email;
+      if(acc.phone && !found.phone) found.phone = acc.phone;
+    }else{
+      list.push({name: acc.name || "", email: acc.email || "", phone: acc.phone || "", code: acc.code || "", source: acc.source || "", at: acc.at || "", deniedAt: new Date().toISOString()});
+    }
+    writeJSON(DENIED_RECORDS, list);
+  }
+  function dropDeniedRecord(acc){
+    var keys = [];
+    if(typeof acc === "string") keys.push(normId(acc));
+    else { keys.push(normId(acc.email)); keys.push(normId(acc.phone)); }
+    keys = keys.filter(Boolean);
+    writeJSON(DENIED_RECORDS, deniedRecords().filter(function(r){
+      var rk = [normId(r.email), normId(r.phone)].filter(Boolean);
+      return !rk.some(function(k){ return keys.indexOf(k) !== -1; });
+    }));
+  }
+
   function denyAccess(acc){
     if(!acc) return;
     addDenied(acc);
     var existing = acc.email ? findAccount(acc.email) : (acc.phone ? findAccount(acc.phone) : null);
+    saveDeniedRecord(existing ? {name: existing.name || acc.name, email: existing.email || acc.email, phone: existing.phone || acc.phone, code: existing.code, source: existing.source, at: existing.at} : acc);
     if(existing) removeAccount(existing);
     if(acc.email || acc.id) updateRequest(acc.id || acc.email, {review:"denied", status:"denied", decidedAt:new Date().toISOString()});
     /* Leave any open session in place so the next page load can bounce them
@@ -186,6 +221,7 @@
   function keepReview(acc){
     if(!acc) return;
     clearDenied(acc);
+    dropDeniedRecord(acc);
     var existing = acc.email ? findAccount(acc.email) : (acc.phone ? findAccount(acc.phone) : null);
     if(existing){
       existing.review = "kept";
@@ -199,6 +235,7 @@
     accounts: accounts, findAccount: findAccount, saveAccount: saveAccount, removeAccount: removeAccount,
     requests: requests, saveRequest: saveRequest, updateRequest: updateRequest,
     isDenied: isDenied, sessionDenied: sessionDenied, denyAccess: denyAccess, keepReview: keepReview, clearDenied: clearDenied,
+    deniedRecords: deniedRecords,
     idKind: idKind, isEmail: isEmail, isPhone: isPhone, digits: digits, normId: normId, newId: newId
   };
 })(window);

@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="assets/ref.js"></script>
 <script src="assets/gate-core.js"></script>
+<script src="assets/dist-codes.js"></script>
 <script>
 /* Preview mockup only. If this browser already passed the gate, go straight to the homepage.
    Denied accounts stay on the front door with a short notice. */
@@ -117,6 +118,9 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 .info-card{position:relative;z-index:1;width:100%;max-width:340px;background:#fff;color:var(--ink);border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .info-card h2{font-weight:400;font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px;text-align:left}
 .info-card p{font-size:15px;color:var(--mut);line-height:1.45;margin:0 0 16px;text-align:left}
+.dist-link{font-size:12px;text-align:center;margin-top:8px;color:var(--mut)}
+.dist-link a{text-decoration:underline;text-underline-offset:3px}
+.status .inline-link{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:500;background:none;border:0;padding:0;cursor:pointer}
 .gate-notice{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14px;color:var(--ink);text-align:center;line-height:1.45}
 .gate-notice[hidden]{display:none !important}
 .check-screen{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(11,12,13,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
@@ -298,6 +302,7 @@ body.is-checking{overflow:hidden}
   </div>
 
   <p class="demo-note">Preview only. Accounts and requests you submit are saved in this browser only. Nothing is sent or stored on a server.</p>
+  <p class="dist-link"><a href="distributor-apply.html">Interested in becoming a distributor?</a></p>
  </section>
 </main>
 
@@ -326,9 +331,8 @@ body.is-checking{overflow:hidden}
  </div>
  <div class="check-approved" id="check-approved" hidden>
   <h2 id="approved-heading" tabindex="-1">Approved. Welcome in.</h2>
-  <p class="lead">Create a 4-digit passcode to enter the site.</p>
+  <p class="lead" id="approved-pin-label">Create a 4-digit passcode to enter the site.</p>
   <form id="approved-pin-form" action="#" method="post" novalidate>
-   <p class="pin-label" id="approved-pin-label">Create a 4-digit passcode</p>
    <div class="dots" id="approved-dots" role="img" aria-label="0 of 4 digits entered"><i></i><i></i><i></i><i></i></div>
    <p class="status" id="approved-status" role="status" aria-live="polite"></p>
    <div class="keypad" id="approved-keypad" role="group" aria-labelledby="approved-pin-label">
@@ -432,6 +436,25 @@ body.is-checking{overflow:hidden}
     el.classList.toggle("is-bad", kind === "bad");
     el.classList.toggle("is-ok", kind === "ok");
   }
+  /* Status with a link to another path, e.g. "Sign in" or "Request access". */
+  function setStatusLink(el, before, linkText, path, after, kind){
+    el.textContent = "";
+    el.appendChild(document.createTextNode(before));
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "inline-link";
+    b.textContent = linkText;
+    b.addEventListener("click", function(){ showPath(path, true); });
+    el.appendChild(b);
+    el.appendChild(document.createTextNode(after || ""));
+    el.classList.toggle("is-bad", kind === "bad");
+    el.classList.toggle("is-ok", kind === "ok");
+  }
+  function deniedId(email, phone){
+    if(!G.isDenied) return false;
+    return !!((email && G.isDenied(email)) || (phone && G.isDenied(phone)));
+  }
+  var DENIED_MSG = "Your access request wasn't approved.";
 
   /* Number-lock sign in */
   var idInput = document.getElementById("signin-id");
@@ -496,11 +519,11 @@ body.is-checking{overflow:hidden}
       G.signIn({name: acc.name, email: acc.email, phone: acc.phone});
       succeed(acc.name ? acc.name.split(/\s+/)[0] : "");
     }else{
-      var guest = G.idKind(id) === "email" ? {email: id.toLowerCase()} : {phone: id};
-      var left = guest.email ? guest.email.split("@")[0].replace(/[._-]+/g, " ") : "";
-      guest.name = left ? left.charAt(0).toUpperCase() + left.slice(1) : "";
-      G.signIn(guest);
-      succeed(guest.name);
+      /* Unknown email or phone: do not sign in as a guest. */
+      dots.classList.add("is-bad");
+      setStatusLink(status, "We don't see that account. ", "Request access", "request", " to join.", "bad");
+      busy = true;
+      setTimeout(function(){ busy = false; resetPin(); }, 700);
     }
   }
 
@@ -555,9 +578,22 @@ body.is-checking{overflow:hidden}
     else if(!confirm) problem = "Please confirm this is for research use only, and that you are 18 or older.";
     if(problem){ setStatus(jStatus, problem, "bad"); return; }
 
+    if(deniedId(email, phone)){ setStatus(jStatus, DENIED_MSG, "bad"); return; }
+
+    var codeCheck = window.APEX_DIST ? APEX_DIST.joinCheck(code) : {ok:true};
+    if(!codeCheck.ok){
+      setStatus(jStatus, codeCheck.reason === "paused" ? "This distributor code is paused. Ask your distributor for a new code." : "We don't recognize that distributor code. Check it and try again.", "bad");
+      return;
+    }
+
+    var existingAcc = G.findAccount(email) || G.findAccount(phone);
+    if(existingAcc){
+      setStatusLink(jStatus, "You already have an account with that email or phone. ", "Sign in", "signin", " instead.", "bad");
+      return;
+    }
+
     if(window.APEX_REF) APEX_REF.save(code);
     codeInput.value = code;
-    if(G.clearDenied) G.clearDenied({email: email.toLowerCase(), phone: phone});
     G.saveAccount({name: name, email: email.toLowerCase(), phone: phone, pin: newPin, code: code, source:"join", review:"kept", at: new Date().toISOString()});
     G.signIn({name: name, email: email.toLowerCase(), phone: phone});
     setStatus(jStatus, "You're all set. Opening the site.", "ok");
@@ -642,6 +678,7 @@ body.is-checking{overflow:hidden}
   }
   function showApproved(){
     clearCheckTimers();
+    markPendingApproved();
     checkScreen.classList.remove("is-running");
     checkProgress.hidden = true;
     checkApproved.hidden = false;
@@ -649,7 +686,26 @@ body.is-checking{overflow:hidden}
     var heading = document.getElementById("approved-heading");
     if(heading) heading.focus();
   }
-  function startCheck(){
+  /* Reload during the check: remember the pending request and when the check started. */
+  var PENDING_CHECK = "apexGatePendingCheck";
+  function savePendingCheck(req, startedAt){
+    try{ localStorage.setItem(PENDING_CHECK, JSON.stringify({request: req, startedAt: startedAt, approved: false})); }catch(e){}
+  }
+  function readPendingCheck(){
+    try{ return JSON.parse(localStorage.getItem(PENDING_CHECK) || "null"); }catch(e){ return null; }
+  }
+  function markPendingApproved(){
+    var p = readPendingCheck();
+    if(!p) return;
+    p.approved = true;
+    try{ localStorage.setItem(PENDING_CHECK, JSON.stringify(p)); }catch(e){}
+  }
+  function clearPendingCheck(){
+    try{ localStorage.removeItem(PENDING_CHECK); }catch(e){}
+  }
+
+  function startCheck(elapsed){
+    elapsed = Math.max(0, elapsed || 0);
     clearCheckTimers();
     visitQuotes = pickVisitQuotes();
     setQuote(0);
@@ -657,6 +713,8 @@ body.is-checking{overflow:hidden}
     checkProgress.hidden = false;
     checkScreen.hidden = false;
     checkScreen.classList.remove("is-running");
+    var fill = document.getElementById("check-bar-fill");
+    if(fill) fill.style.animationDelay = elapsed ? ("-" + elapsed + "ms") : "";
     void checkScreen.offsetWidth;
     checkScreen.classList.add("is-running");
     document.body.classList.add("is-checking");
@@ -669,11 +727,40 @@ body.is-checking{overflow:hidden}
     var duration = CHECK_MS;
     var count = visitQuotes.length || VISIT_QUOTE_COUNT;
     var step = Math.max(800, Math.floor(duration / count));
+    var startIndex = 0;
     visitQuotes.forEach(function(_, i){
-      if(!i) return;
-      checkTimers.push(setTimeout(function(){ setQuote(i); if(checkBar) checkBar.setAttribute("aria-valuenow", String(Math.round(i / count * 100))); }, i * step));
+      if(i * step <= elapsed) startIndex = i;
     });
-    checkTimers.push(setTimeout(showApproved, duration));
+    setQuote(startIndex);
+    if(checkBar) checkBar.setAttribute("aria-valuenow", String(Math.round(elapsed / duration * 100)));
+    visitQuotes.forEach(function(_, i){
+      if(!i || i * step <= elapsed) return;
+      checkTimers.push(setTimeout(function(){ setQuote(i); if(checkBar) checkBar.setAttribute("aria-valuenow", String(Math.round(i / count * 100))); }, i * step - elapsed));
+    });
+    checkTimers.push(setTimeout(showApproved, Math.max(0, duration - elapsed)));
+  }
+
+  function resumePendingCheck(){
+    var p = readPendingCheck();
+    if(!p || !p.request) return;
+    var req = p.request;
+    if(deniedId(req.email, req.phone)){
+      clearPendingCheck();
+      if(notice) notice.hidden = false;
+      return;
+    }
+    pendingRequest = req;
+    showPath("request");
+    var elapsed = Date.now() - (p.startedAt || Date.now());
+    if(p.approved || elapsed >= CHECK_MS){
+      checkApproved.hidden = false;
+      checkProgress.hidden = true;
+      checkScreen.hidden = false;
+      document.body.classList.add("is-checking");
+      markPendingApproved();
+    }else{
+      startCheck(elapsed);
+    }
   }
 
   requestForm.addEventListener("submit", function(e){
@@ -691,12 +778,14 @@ body.is-checking{overflow:hidden}
     else if(!G.isEmail(email)) problem = "Enter a valid email.";
     else if(!G.isPhone(phone)) problem = "Enter a valid phone number.";
     else if(!confirm) problem = "Please confirm this is for research use only, and that you are 18 or older.";
-    else if(existing && existing.review !== "denied" && !(G.isDenied && (G.isDenied(email) || G.isDenied(phone)))){
+    else if(deniedId(email, phone) || (existing && existing.review === "denied")){
+      problem = DENIED_MSG;
+    }
+    else if(existing){
       problem = "You already have an account. Sign in instead.";
     }
     if(problem){ setStatus(rStatus, problem, "bad"); return; }
 
-    if(G.clearDenied) G.clearDenied({email: email, phone: phone});
     pendingRequest = G.saveRequest({
       name: name,
       email: email,
@@ -710,7 +799,8 @@ body.is-checking{overflow:hidden}
       review: "needs-look",
       code: "APX-KING"
     });
-    startCheck();
+    savePendingCheck(pendingRequest, Date.now());
+    startCheck(0);
   });
 
   /* Approved passcode */
@@ -743,7 +833,16 @@ body.is-checking{overflow:hidden}
     aDots.classList.add("is-ok");
     setStatus(aStatus, "You're all set. Opening the site.", "ok");
     var req = pendingRequest;
-    if(G.clearDenied) G.clearDenied(req);
+    if(deniedId(req.email, req.phone)){
+      aBusy = false;
+      clearPendingCheck();
+      checkScreen.hidden = true;
+      document.body.classList.remove("is-checking");
+      if(notice) notice.hidden = false;
+      resetAPin();
+      return;
+    }
+    clearPendingCheck();
     G.saveAccount({
       name: req.name,
       email: req.email,
@@ -822,6 +921,8 @@ body.is-checking{overflow:hidden}
     }
     if(e.target.closest("[data-info-close]")){ closeInfo(); }
   });
+  resumePendingCheck();
+
   document.addEventListener("keydown", function(e){
     if(infoModal.hidden) return;
     if(e.key === "Escape"){ e.preventDefault(); closeInfo(); return; }

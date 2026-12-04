@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome, distributor | Apex Aminos</title>
+<meta name="description" content="Welcome page for approved Apex Aminos distributors. Preview mockup. For research use only.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="assets/dist-codes.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+:root{--ink:#101112;--mut:#6b6e72;--line:#e3e4e5;--soft:#f3f3f2;--blue:#00A7D3;--ok:#1f9a56}
+body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:#fff;background:#0b0c0d url(assets/signin-hero.webp) center 45% / cover no-repeat fixed;font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,12,13,.62) 0%,rgba(11,12,13,.78) 60%,rgba(11,12,13,.9) 100%);pointer-events:none}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input{font:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,4vw,56px)}
+.logo img{height:32px;width:auto}
+.preview{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.35);padding:5px 9px;line-height:1}
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:8px 16px 16px}
+.card{width:100%;max-width:480px;background:rgba(255,255,255,.92);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 70px rgba(0,0,0,.45);border-radius:22px;padding:24px 24px 18px;color:var(--ink);text-align:center}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;margin:6px 0 8px}
+.lead{font-size:15px;color:var(--mut);line-height:1.45}
+.block{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:12px 14px;margin:14px 0 0;text-align:left}
+.block .lbl{font-size:12px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.code{font-size:30px;letter-spacing:.02em;margin-top:4px;word-break:break-all}
+.share{display:flex;gap:8px;margin-top:6px}
+.share input{flex:1;min-width:0;height:42px;border:1px solid #d6d7d9;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font-size:14px}
+.share button{flex:none;height:42px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;cursor:pointer;font-size:14px}
+.btn-solid{display:flex;width:100%;align-items:center;justify-content:center;height:48px;margin-top:16px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:15px;font-weight:500;border-radius:10px}
+.btn-solid:hover{background:#0093bb}
+.demo-note{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.45}
+.ruo{position:relative;z-index:1;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:6px 20px calc(10px + env(safe-area-inset-bottom,0px));line-height:1.5}
+[hidden]{display:none !important}
+@media (max-width:480px){.card{padding:18px 14px 14px;border-radius:18px}h1{font-size:26px}.code{font-size:26px}}
+</style>
+</head>
+<body>
+<!-- Preview mockup only. Welcome page for approved distributors. localStorage only. Nothing is sent. -->
+<header class="top">
+ <a class="logo" href="index.html" aria-label="Apex Aminos"><img src="assets/logo-light.png" alt="Apex Aminos"></a>
+ <span class="preview">Preview</span>
+</header>
+<main>
+ <section class="card">
+  <div id="welcome" hidden>
+   <p class="kicker">Distributor program</p>
+   <h1 id="welcome-title">Welcome aboard</h1>
+   <p class="lead">You're approved as a distributor. Share your code or your referral link with customers. This is a single-tier program, not an MLM.</p>
+   <div class="block">
+    <div class="lbl">Your distributor code</div>
+    <div class="code" id="w-code"></div>
+   </div>
+   <div class="block">
+    <label class="lbl" for="w-link">Your referral link</label>
+    <div class="share">
+     <input id="w-link" readonly>
+     <button type="button" id="w-copy">Copy</button>
+    </div>
+    <p class="demo-note" id="w-copy-note" hidden>Link copied on this device.</p>
+   </div>
+   <a class="btn-solid" href="distributor.html">Go to your distributor dashboard</a>
+   <p class="demo-note">Preview only. Nothing is sent or stored on a server.</p>
+  </div>
+  <div id="not-ready" hidden>
+   <p class="kicker">Distributor program</p>
+   <h1>Not approved yet</h1>
+   <p class="lead" id="not-ready-lead">Your welcome page opens once your distributor application is approved.</p>
+   <a class="btn-solid" href="distributor-apply.html">Check your application</a>
+  </div>
+ </section>
+</main>
+<p class="ruo">For research use only. Not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</p>
+<script>
+(function(){
+  var D = window.APEX_DIST;
+  var params = new URLSearchParams(location.search);
+  var id = params.get("app") || "";
+  if(!id){ try{ id = localStorage.getItem("apexDistMyApplication") || ""; }catch(e){} }
+  var app = id ? D.findApplication(id) : null;
+  if(!app || app.status !== "approved"){
+    document.getElementById("not-ready").hidden = false;
+    return;
+  }
+  document.getElementById("welcome").hidden = false;
+  var first = (app.name || "").split(/\s+/)[0];
+  document.getElementById("welcome-title").textContent = first ? "Welcome aboard, " + first : "Welcome aboard";
+  document.getElementById("w-code").textContent = app.code;
+  var link = new URL("index.html?ref=" + encodeURIComponent(app.code), location.href).href;
+  document.getElementById("w-link").value = link;
+  document.getElementById("w-copy").addEventListener("click", function(){
+    var input = document.getElementById("w-link");
+    var note = document.getElementById("w-copy-note");
+    function done(){ note.hidden = false; }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(input.value).then(done, function(){ input.select(); try{ document.execCommand("copy"); }catch(e){} done(); }); }
+    else { input.select(); try{ document.execCommand("copy"); }catch(e){} done(); }
+  });
+})();
+</script>
+</body>
+</html>

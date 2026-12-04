@@ -2,7 +2,7 @@
    Demo and ?freeze=1 skip persist. Captions stay claim-free. */
 (function(){
   var STORE = "apexAdminToolkit";
-  var LIVE = "https://rexregum17.github.io/apex-aminos-preview/";
+  var LIVE = "https://relay-gate-preview.onrender.com/";
   var demo = false;
   var assets = [];
   var editId = "";
@@ -79,7 +79,7 @@
     return "tk-n"+(assets.length+1)+"-"+Math.floor(Math.random()*1000);
   }
   function buildLink(){
-    var page = builder.dest==="home" ? "index.html" : "signin.html";
+    var page = "index.html"; /* referral links open the gate */
     var code = (builder.code||"APX-JOHN").trim() || "APX-JOHN";
     return LIVE + page + "?ref=" + encodeURIComponent(code);
   }

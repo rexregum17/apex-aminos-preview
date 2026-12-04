@@ -291,6 +291,29 @@ body.quote-lock{overflow:hidden}
  .quote-body{padding-top:28px}
  .quote-nav{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Welcome walkthrough (first visit after sign-up) */
+.walk{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+.walk[hidden]{display:none !important}
+.walk-bg{position:absolute;inset:0;background:rgba(11,12,13,.55)}
+.walk-card{position:relative;z-index:1;width:100%;max-width:420px;background:#fff;color:var(--ink);border-radius:22px;padding:26px 24px 20px;box-shadow:0 28px 70px rgba(0,0,0,.35);animation:walkIn .28s ease both}
+@keyframes walkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.walk-kicker{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.walk-card h2{font-weight:400;font-size:28px;letter-spacing:-.04em;line-height:1.15;margin:6px 0 10px}
+.walk-card p.walk-text{font-size:16px;color:var(--mut);line-height:1.5;margin:0 0 18px}
+.walk-dots{display:flex;gap:8px;margin:0 0 16px}
+.walk-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block;transition:background .2s ease, width .2s ease}
+.walk-dots i.on{background:var(--ink);width:22px;border-radius:99px}
+.walk-link{margin:-8px 0 16px;font-size:15px}
+.walk-link a{text-decoration:underline;text-underline-offset:3px}
+.walk-actions{display:flex;align-items:center;gap:8px}
+.walk-actions .spacer{flex:1}
+.walk-skip{background:none;border:0;color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+.walk-actions .btn{border-radius:10px;cursor:pointer}
+.walk-actions .btn[hidden]{display:none !important}
+body.walk-open{overflow:hidden}
+@media (max-width:480px){.walk-card{padding:22px 18px 16px;border-radius:18px}.walk-card h2{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.walk-card{animation:none}.walk-dots i{transition:none}}
 </style>
 </head>
 <body>
@@ -674,7 +697,7 @@ body.quote-lock{overflow:hidden}
   <div class="fgrid">
    <div><a class="logo" href="#"><img src="assets/logo-light.png" alt="Apex Aminos"></a><p>Research peptides, published lab reports, order tracking and real support, all in one place.</p></div>
    <div class="col"><h4>Shop</h4><a href="#catalog">All products</a><a href="#catalog-metabolic">Metabolic</a><a href="#catalog-peptides">Peptides</a><a href="#catalog-blends">Blends</a></div>
-   <div class="col"><h4>Support</h4><a href="#ordering">Shipping</a><a href="#faq">FAQ</a><a href="signin.html">Sign in</a></div>
+   <div class="col"><h4>Support</h4><a href="#ordering">Shipping</a><a href="#faq">FAQ</a><a href="index.html?tab=signin">Sign in</a></div>
    <div class="col"><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="#">Privacy policy</a><a href="#">Terms</a></div>
   </div>
   <div class="legal"><span>© 2026 Apex Aminos. All products are sold for research use only and are not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</span><span>Design mockup. Sample data and placeholder contact details.</span></div>
@@ -1392,5 +1415,120 @@ document.querySelectorAll(".sizes").forEach(function(group){
 })();
 </script>
 
+
+<div class="walk" id="walk" hidden role="dialog" aria-modal="true" aria-labelledby="walk-title" aria-describedby="walk-text">
+ <div class="walk-bg" data-walk-skip></div>
+ <div class="walk-card">
+  <p class="walk-kicker" id="walk-kicker">Welcome</p>
+  <h2 id="walk-title" tabindex="-1">Welcome to Apex Aminos</h2>
+  <p class="walk-text" id="walk-text"></p>
+  <p class="walk-link" id="walk-link-wrap" hidden><a href="account.html" id="walk-link">Open Your account</a></p>
+  <div class="walk-dots" id="walk-dots" role="img" aria-label="Step 1 of 4"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="walk-actions">
+   <button type="button" class="walk-skip" data-walk-skip>Skip</button>
+   <span class="spacer"></span>
+   <button type="button" class="btn ghost" id="walk-back">Back</button>
+   <button type="button" class="btn blue" id="walk-next">Next</button>
+  </div>
+ </div>
+</div>
+<script>
+/* Preview mockup only. First-time welcome walkthrough, shown once per account. Flag kept in localStorage only. */
+(function(){
+  var walk = document.getElementById("walk");
+  if(!walk) return;
+  var SEEN = "apexWelcomeSeen";
+  var STEPS = [
+    {kicker:"Step 1 of 4", title:"Welcome to Apex Aminos", text:"Thanks for joining. Here is a quick look around so you know where everything is."},
+    {kicker:"Step 2 of 4", title:"Products", text:"Browse the catalog to see product names and sizes, plus published lab reports. For research use only."},
+    {kicker:"Step 3 of 4", title:"Get a quote chat", text:"Tap Get a quote to open the chat and tell us what you need. In this preview the chat is scripted and nothing is sent."},
+    {kicker:"Step 4 of 4", title:"Your account", text:"Your account page keeps your orders and details in one place.", link:"account.html", linkText:"Open Your account"}
+  ];
+  var idx = 0;
+  var lastFocus = null;
+  function sessionKey(){
+    var s = null;
+    try{ s = JSON.parse(localStorage.getItem("apexGateSession") || "null"); }catch(e){}
+    if(!s || !s.signedIn) return "";
+    if(s.email) return "e:" + String(s.email).trim().toLowerCase();
+    var d = String(s.phone || "").replace(/\D/g, "");
+    if(d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+    return d ? "p:" + d : "guest";
+  }
+  function seenMap(){
+    try{ var m = JSON.parse(localStorage.getItem(SEEN) || "{}"); return m && typeof m === "object" ? m : {}; }catch(e){ return {}; }
+  }
+  function markSeen(){
+    var k = sessionKey();
+    if(!k) return;
+    var m = seenMap();
+    m[k] = new Date().toISOString();
+    try{ localStorage.setItem(SEEN, JSON.stringify(m)); }catch(e){}
+  }
+  var title = document.getElementById("walk-title");
+  var text = document.getElementById("walk-text");
+  var kicker = document.getElementById("walk-kicker");
+  var dots = document.getElementById("walk-dots");
+  var back = document.getElementById("walk-back");
+  var next = document.getElementById("walk-next");
+  function render(){
+    var st = STEPS[idx];
+    kicker.textContent = st.kicker;
+    title.textContent = st.title;
+    text.textContent = st.text;
+    dots.querySelectorAll("i").forEach(function(d, i){ d.classList.toggle("on", i === idx); });
+    dots.setAttribute("aria-label", "Step " + (idx + 1) + " of " + STEPS.length);
+    var lw = document.getElementById("walk-link-wrap");
+    lw.hidden = !st.link;
+    if(st.link){ document.getElementById("walk-link").href = st.link; document.getElementById("walk-link").textContent = st.linkText; }
+    back.hidden = idx === 0;
+    next.textContent = idx === STEPS.length - 1 ? "Done" : "Next";
+  }
+  function open(){
+    lastFocus = document.activeElement;
+    walk.hidden = false;
+    document.body.classList.add("walk-open");
+    idx = 0;
+    render();
+    title.focus();
+  }
+  function close(){
+    if(walk.hidden) return;
+    markSeen();
+    walk.hidden = true;
+    document.body.classList.remove("walk-open");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  next.addEventListener("click", function(){
+    if(idx >= STEPS.length - 1){ close(); return; }
+    idx++;
+    render();
+    title.focus();
+  });
+  back.addEventListener("click", function(){
+    if(idx === 0) return;
+    idx--;
+    render();
+    title.focus();
+  });
+  walk.addEventListener("click", function(e){
+    if(e.target.closest("[data-walk-skip]")) close();
+  });
+  document.addEventListener("keydown", function(e){
+    if(walk.hidden) return;
+    if(e.key === "Escape"){ e.preventDefault(); close(); return; }
+    if(e.key !== "Tab") return;
+    var f = Array.prototype.filter.call(walk.querySelectorAll("button"), function(b){ return !b.hidden; });
+    if(!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if(e.shiftKey && (document.activeElement === first || document.activeElement === title)){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+  var params = new URLSearchParams(location.search);
+  var key = sessionKey();
+  var force = params.get("walkthrough") === "1";
+  if(key && (force || !seenMap()[key])) open();
+})();
+</script>
 </body>
 </html>

@@ -25,7 +25,7 @@
         <span class="visually-hidden">Preview brand</span>
         <select id="brand-switch" aria-label="Preview brand">
           <option value="apex">Apex Aminos</option>
-          <option value="wagwell">Wagwell Bio (Concept)</option>
+          <option value="wagwell">Second Apex concept brand</option>
         </select>
       </label>
       <span class="brand-switch-note" id="brand-switch-note" hidden></span>
@@ -192,6 +192,7 @@
           </form>
         </div>
       </div>
+      <div id="dist-apps-root"></div>
     </section>
 
     <section id="view-orders" class="hidden">
@@ -714,6 +715,15 @@
   window.apexAdmin = {
     showView: showView,
     getDistributors: function(){ return state.distributors; },
+    addDistributor: function(d){
+      if(!d || !d.code) return;
+      var code = String(d.code).toUpperCase();
+      var exists = state.distributors.some(function(x){ return String(x.code).toUpperCase() === code; });
+      if(exists) return;
+      state.distributors.push({code: code, name: d.name || code, email: d.email || "", markup: 12, status: "Active", orders: 0, owed: 0, application: true});
+      persist();
+      renderDist();
+    },
     recordQuoteOrder: recordQuoteOrder
   };
 })();
@@ -726,6 +736,8 @@
 <script src="assets/admin-toolkit.js"></script>
 <script src="assets/admin-replies.js"></script>
 <script src="assets/gate-core.js"></script>
+<script src="assets/dist-codes.js"></script>
+<script src="assets/admin-dist-apps.js"></script>
 <script src="assets/admin-customers.js"></script>
 <script src="assets/admin-notifications.js"></script>
 <script src="assets/admin-compliance.js"></script>

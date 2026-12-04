@@ -157,6 +157,7 @@
     persist();
     applyChrome();
     renderTeam();
+    document.dispatchEvent(new CustomEvent("apex-role", {detail:{role:role, label:label()}}));
     if(announce) toast = "Preview role is now "+LABELS[next]+". No real sign-in happened.";
   }
 
