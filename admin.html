@@ -658,7 +658,10 @@
 
   var aliases = {"chats-inbox":"chats", "chats-multi":"chats", "chats-pipeline":"chats", "chats-empty":"chats", "chats-open":"chats", "chats-thread":"chats", "chats-list":"chats", "chats-connect":"chats", "chats-colors":"chats", "chats-wa":"chats", "chats-track":"chats", "chats-quote":"chats", "chats-quoted":"chats", "chats-quote-wa":"chats", "chats-quote-v2":"chats", "warehouse-chat":"warehouse", "warehouse-order":"warehouse", "warehouse-list":"warehouse", "quotes":"inbox", "brands-edit-wagwell":"brands-edit", "reminders-preview":"reminders", "reminders-chat":"chats", "chats-replies":"chats", "notifications-panel":"overview", "compliance-warn":"chats", "team-sales":"chats", "team-warehouse":"warehouse", "team-viewer":"team", "analytics-90":"analytics", "analytics-week":"analytics", "analytics-month":"analytics", "lots-recall":"lots", "payouts-statement":"payouts"};
   var known = {overview:1,distributors:1,orders:1,inbox:1,payouts:1,automations:1,compliance:1,chats:1,warehouse:1,master:1,brands:1,"brands-edit":1,reminders:1,toolkit:1,replies:1,customers:1,notifications:1,team:1,analytics:1,lots:1,activity:1};
-  function resolveView(h){ return aliases[h] || (known[h] ? h : null); }
+  function resolveView(h){
+    if(/^customers($|-)/.test(h||"")) return "customers";
+    return aliases[h] || (known[h] ? h : null);
+  }
   var hash = (location.hash || "#overview").replace("#","");
   var view = resolveView(hash);
   showView(view || "overview", view ? hash : "overview");
@@ -722,6 +725,7 @@
 <script src="assets/admin-reminders.js"></script>
 <script src="assets/admin-toolkit.js"></script>
 <script src="assets/admin-replies.js"></script>
+<script src="assets/gate-core.js"></script>
 <script src="assets/admin-customers.js"></script>
 <script src="assets/admin-notifications.js"></script>
 <script src="assets/admin-compliance.js"></script>

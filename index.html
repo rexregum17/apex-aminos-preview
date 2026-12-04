@@ -33,7 +33,7 @@ html,body{overflow-x:clip}
 body{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;color:#fff;background:#0b0c0d url(assets/signin-hero.webp) center 45% / cover no-repeat fixed;font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,12,13,.62) 0%,rgba(11,12,13,.78) 60%,rgba(11,12,13,.9) 100%);pointer-events:none}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-button,input,textarea{font:inherit}
+button,input,select,textarea{font:inherit}
 :focus{outline:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,4vw,56px)}
@@ -63,10 +63,11 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 .paths.is-picked .path-title.short{display:block;color:inherit}
 .field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 .field label{font-size:13px;color:var(--mut)}
-.field input,.field textarea{width:100%;font-size:16px;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid #d6d7d9;border-radius:10px}
-.field input{height:44px;padding:0 14px}
+.field input,.field select,.field textarea{width:100%;font-size:16px;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid #d6d7d9;border-radius:10px}
+.field input,.field select{height:44px;padding:0 14px}
+.field select{appearance:auto}
 .field textarea{min-height:68px;padding:10px 14px;resize:vertical;line-height:1.4}
-.field input:focus,.field textarea:focus{border-color:var(--ink);background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);background:#fff}
 .field .hint{font-size:12px;color:var(--mut)}
 .pin-label{font-size:13px;color:var(--mut);text-align:center;margin-top:2px}
 .dots{display:flex;justify-content:center;gap:18px;margin:10px 0 4px;min-height:22px}
@@ -206,6 +207,21 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
   <div id="panel-request" role="tabpanel" aria-labelledby="tab-request" hidden>
    <form id="request-form" action="#" method="post" novalidate autocomplete="on">
     <div class="field">
+     <label for="request-hear">How did you hear about us?</label>
+     <select id="request-hear" name="hear" required>
+      <option value="">Select one</option>
+      <option value="friend">Friend or family</option>
+      <option value="social">Social media</option>
+      <option value="search">Search</option>
+      <option value="distributor">Distributor</option>
+      <option value="other">Other</option>
+     </select>
+    </div>
+    <div class="field" id="request-hear-other-wrap" hidden>
+     <label for="request-hear-other">Please say how (optional)</label>
+     <input id="request-hear-other" name="hearOther" type="text" maxlength="120" autocomplete="off">
+    </div>
+    <div class="field">
      <label for="request-name">Name</label>
      <input id="request-name" name="name" type="text" autocomplete="name" required>
     </div>
@@ -216,10 +232,6 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
     <div class="field">
      <label for="request-phone">Phone number</label>
      <input id="request-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
-    </div>
-    <div class="field">
-     <label for="request-note">Note (optional)</label>
-     <textarea id="request-note" name="note" rows="2" maxlength="280" placeholder="Anything we should know?"></textarea>
     </div>
     <label class="check">
      <input id="request-confirm" name="confirm" type="checkbox" required>
@@ -274,7 +286,7 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
       var first = {
         signin: "signin-id",
         join: document.getElementById("join-code").value ? "join-name" : "join-code",
-        request: document.getElementById("request-form").hidden ? null : "request-name"
+        request: document.getElementById("request-form").hidden ? null : "request-hear"
       }[name];
       var el = first ? document.getElementById(first) : null;
       if(el) el.focus();
@@ -442,22 +454,48 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
   var requestForm = document.getElementById("request-form");
   var rStatus = document.getElementById("request-status");
   var requestDone = document.getElementById("request-done");
+  var hearSel = document.getElementById("request-hear");
+  var hearOtherWrap = document.getElementById("request-hear-other-wrap");
+  var hearOther = document.getElementById("request-hear-other");
+  var HEAR = {friend:"Friend or family", social:"Social media", search:"Search", distributor:"Distributor", other:"Other"};
+  function hearLabel(){
+    var v = hearSel.value;
+    var other = hearOther.value.trim();
+    if(v === "other") return other ? ("Other: " + other) : "Other";
+    return HEAR[v] || "";
+  }
+  hearSel.addEventListener("change", function(){
+    var on = hearSel.value === "other";
+    hearOtherWrap.hidden = !on;
+    if(!on) hearOther.value = "";
+    if(on) hearOther.focus();
+  });
 
   requestForm.addEventListener("submit", function(e){
     e.preventDefault();
     var name = document.getElementById("request-name").value.trim();
     var email = document.getElementById("request-email").value.trim();
     var phone = document.getElementById("request-phone").value.trim();
-    var note = document.getElementById("request-note").value.trim();
+    var hear = hearSel.value;
+    var other = hearOther.value.trim();
     var confirm = document.getElementById("request-confirm").checked;
     var problem = "";
-    if(!name) problem = "Enter your name.";
+    if(!hear || !HEAR[hear]) problem = "Tell us how you heard about us.";
+    else if(!name) problem = "Enter your name.";
     else if(!G.isEmail(email)) problem = "Enter a valid email.";
     else if(!G.isPhone(phone)) problem = "Enter a valid phone number.";
     else if(!confirm) problem = "Please confirm this is for research use only, and that you are 18 or older.";
     if(problem){ setStatus(rStatus, problem, "bad"); return; }
 
-    G.saveRequest({name: name, email: email.toLowerCase(), phone: phone, note: note, at: new Date().toISOString()});
+    G.saveRequest({
+      name: name,
+      email: email.toLowerCase(),
+      phone: phone,
+      hear: hear,
+      hearOther: hear === "other" ? other : "",
+      hearLabel: hearLabel(),
+      at: new Date().toISOString()
+    });
     requestForm.hidden = true;
     requestDone.hidden = false;
   });
