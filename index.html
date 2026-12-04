@@ -588,7 +588,7 @@ body.is-checking{overflow:hidden}
     {text:"Pressure is a privilege.", author:"Billie Jean King"}
   ];
   var CHECK_MS = 17000;
-  var VISIT_QUOTE_COUNT = 6;
+  var VISIT_QUOTE_COUNT = 3;
   var pendingRequest = null;
   function hearLabel(){
     var v = hearSel.value;
@@ -630,8 +630,8 @@ body.is-checking{overflow:hidden}
     return a;
   }
   function pickVisitQuotes(){
-    var orig = shuffle(ORIGINAL_QUOTES).slice(0, 3);
-    var att = shuffle(ATTRIBUTED_QUOTES).slice(0, 3);
+    var orig = shuffle(ORIGINAL_QUOTES).slice(0, 1);
+    var att = shuffle(ATTRIBUTED_QUOTES).slice(0, 2);
     return shuffle(orig.concat(att));
   }
   function setQuote(i){
