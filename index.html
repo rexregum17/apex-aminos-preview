@@ -136,7 +136,7 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 .check-approved[hidden],#check-progress[hidden]{display:none !important}
 body.is-checking{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
- .check-screen.is-running .check-bar-fill{animation-duration:1.5s}
+ .check-screen.is-running .check-bar-fill{animation-timing-function:steps(17,end)}
 }
 @media (max-width:420px){
  .card{padding:16px 14px 14px;border-radius:18px}
@@ -666,7 +666,7 @@ body.is-checking{overflow:hidden}
       heading.focus();
     }
     if(checkBar) checkBar.setAttribute("aria-valuenow", "0");
-    var duration = reducedMotion() ? 1500 : CHECK_MS;
+    var duration = CHECK_MS;
     var count = visitQuotes.length || VISIT_QUOTE_COUNT;
     var step = Math.max(800, Math.floor(duration / count));
     visitQuotes.forEach(function(_, i){
