@@ -126,7 +126,7 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 .check-inner h2{font-weight:400;font-size:32px;letter-spacing:-.04em;line-height:1.15;margin:10px 0 22px;color:#fff;text-align:center}
 .check-bar{height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:0 0 22px}
 .check-bar-fill{display:block;height:100%;width:0;background:var(--blue);border-radius:99px}
-.check-screen.is-running .check-bar-fill{animation:checkFill 6.5s linear forwards}
+.check-screen.is-running .check-bar-fill{animation:checkFill 17s linear forwards}
 @keyframes checkFill{from{width:0}to{width:100%}}
 .check-quote{font-size:16px;line-height:1.45;color:rgba(255,255,255,.82);min-height:3.2em}
 .check-approved{width:100%;max-width:400px;background:rgba(255,255,255,.94);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 70px rgba(0,0,0,.45);border-radius:22px;padding:22px 22px 18px;color:var(--ink);text-align:center}
@@ -135,7 +135,7 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 .check-approved[hidden],#check-progress[hidden]{display:none !important}
 body.is-checking{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
- .check-screen.is-running .check-bar-fill{animation-duration:.9s}
+ .check-screen.is-running .check-bar-fill{animation-duration:1.5s}
 }
 @media (max-width:420px){
  .card{padding:16px 14px 14px;border-radius:18px}
@@ -575,7 +575,7 @@ body.is-checking{overflow:hidden}
     "Do the work. Then do it again.",
     "Finish what you started."
   ];
-  var CHECK_MS = 6500;
+  var CHECK_MS = 17000;
   var pendingRequest = null;
   function hearLabel(){
     var v = hearSel.value;
@@ -631,7 +631,7 @@ body.is-checking{overflow:hidden}
       heading.focus();
     }
     if(checkBar) checkBar.setAttribute("aria-valuenow", "0");
-    var duration = reducedMotion() ? 900 : CHECK_MS;
+    var duration = reducedMotion() ? 1500 : CHECK_MS;
     var step = Math.max(800, Math.floor(duration / QUOTES.length));
     QUOTES.forEach(function(_, i){
       if(!i) return;
