@@ -79,10 +79,10 @@
   }
   function persist(){
     if(demo) return;
-    try{ localStorage.setItem(STORE, JSON.stringify({assignments:data.assignments, changes:data.changes})); }catch(e){}
+    try{ localStorage.setItem(STORE, JSON.stringify({assignments:data.assignments, changes:data.changes, reviews:data.reviews, reviewLog:data.reviewLog})); }catch(e){}
   }
   function load(){
-    data = {assignments:{}, changes:seedChanges()};
+    data = {assignments:{}, changes:seedChanges(), reviews:{}, reviewLog:[]};
     if(demo) return;
     try{
       var raw = localStorage.getItem(STORE);
@@ -90,6 +90,8 @@
       var saved = JSON.parse(raw);
       if(saved && saved.assignments) data.assignments = saved.assignments;
       if(saved && Array.isArray(saved.changes)) data.changes = saved.changes;
+      if(saved && saved.reviews) data.reviews = saved.reviews;
+      if(saved && Array.isArray(saved.reviewLog)) data.reviewLog = saved.reviewLog;
     }catch(e){}
   }
 
@@ -126,7 +128,9 @@
       {id:"demo-sam", name:"Sam Rivera", email:"sam.rivera@example.com", phone:"", at:"2026-12-02T16:40:00-05:00", code:"", demo:true},
       {id:"demo-jordan", name:"Jordan Hale", email:"jordan@example.com", phone:"", at:"2026-11-20T11:00:00-05:00", code:"APX-JOHN", demo:true},
       {id:"demo-tess", name:"Tess Nguyen", email:"tess@example.com", phone:"", at:"2026-11-28T09:15:00-05:00", code:"", demo:true},
-      {id:"demo-luis", name:"Luis Ortega", email:"luis@example.com", phone:"", at:"2026-12-01T14:22:00-05:00", code:"APX-MAYA", demo:true}
+      {id:"demo-luis", name:"Luis Ortega", email:"luis@example.com", phone:"", at:"2026-12-01T14:22:00-05:00", code:"APX-MAYA", demo:true},
+      {id:"demo-priya", name:"Priya Walsh", email:"priya.walsh@example.com", phone:"", at:"2026-12-03T09:14:00-05:00", code:"", source:"request", review:"needs-look", hear:"friend", hearLabel:"Friend or family", demo:true},
+      {id:"demo-chris", name:"Chris Hale", email:"chris.hale@example.com", phone:"", at:"2026-12-02T18:05:00-05:00", code:"", source:"request", review:"needs-look", hear:"social", hearLabel:"Social media", demo:true}
     ];
   }
   function gateId(acc){
@@ -154,7 +158,11 @@
         });
       });
     }
-    return list;
+    return list.filter(function(c){
+      var email = String(c.email || "").toLowerCase();
+      var rev = (c.id && data.reviews[c.id]) || (email && data.reviews[email]) || c.review || "";
+      return rev !== "denied";
+    });
   }
   function findCustomer(id){
     var list = allCustomers();
@@ -174,28 +182,59 @@
     if(r.note) return "Note: " + r.note;
     return "Not given";
   }
-  function accessRequests(){
-    var list = [
-      {id:"req-demo-priya", name:"Priya Walsh", email:"priya.walsh@example.com", hear:"friend", hearLabel:"Friend or family", at:"2026-12-03T09:14:00-05:00", demo:true},
-      {id:"req-demo-chris", name:"Chris Hale", email:"chris.hale@example.com", hear:"social", hearLabel:"Social media", at:"2026-12-02T18:05:00-05:00", demo:true}
-    ];
+  function reviewKey(item){
+    if(!item) return "";
+    if(item.id) return item.id;
+    return String(item.email || "").toLowerCase();
+  }
+  function effectiveReview(item){
+    if(!item) return "";
+    if(item.id && data.reviews[item.id]) return data.reviews[item.id];
+    var email = String(item.email || "").toLowerCase();
+    if(email && data.reviews[email]) return data.reviews[email];
+    if(item.review) return item.review;
+    return "";
+  }
+  function needsLookQueue(){
+    var list = [];
     var seen = {};
-    list.forEach(function(r){ seen[(r.email||"").toLowerCase()] = true; });
+    function add(r){
+      if(!r) return;
+      if(effectiveReview(r) !== "needs-look") return;
+      var key = String(r.email || r.id || "").toLowerCase();
+      if(key && seen[key]) return;
+      if(key) seen[key] = true;
+      list.push(r);
+    }
+    allCustomers().forEach(function(c){
+      add({
+        id: c.id,
+        customerId: c.id,
+        name: c.name,
+        email: c.email,
+        phone: c.phone,
+        hear: c.hear,
+        hearLabel: c.hearLabel || hearLabelOf(c),
+        at: c.at,
+        demo: !!c.demo,
+        review: effectiveReview(c) || c.review
+      });
+    });
     if(window.APEX_GATE && APEX_GATE.requests){
-      APEX_GATE.requests().forEach(function(r, i){
-        var email = (r.email||"").toLowerCase();
-        if(email && seen[email]) return;
-        if(email) seen[email] = true;
-        list.push({
-          id: "req-gate-" + i + "-" + (email || i),
+      APEX_GATE.requests().forEach(function(r){
+        var review = r.review || (r.status === "auto-approved" ? "needs-look" : "");
+        add({
+          id: r.id || ("req-gate-" + String(r.email || "").toLowerCase()),
+          customerId: r.id,
           name: r.name || "",
           email: r.email || "",
           phone: r.phone || "",
           hear: r.hear || "",
           hearOther: r.hearOther || "",
           hearLabel: hearLabelOf(r),
-          at: r.at || "",
-          demo: false
+          at: r.at || r.approvedAt || "",
+          demo: false,
+          review: review
         });
       });
     }
@@ -210,10 +249,18 @@
     return null;
   }
   function historyFor(customerId){
-    return data.changes.filter(function(c){
+    var rows = data.changes.filter(function(c){
       if(customerId && c.customerId!==customerId) return false;
       return c.status==="approved" || c.status==="declined" || c.status==="pending";
-    }).sort(function(a,b){
+    });
+    (data.reviewLog || []).forEach(function(e){
+      if(customerId && e.customerId!==customerId && e.id!==customerId){
+        var cust = findCustomer(customerId);
+        if(!cust || String(cust.email||"").toLowerCase() !== String(e.email||"").toLowerCase()) return;
+      }
+      rows.push(e);
+    });
+    return rows.sort(function(a,b){
       var ta = Date.parse(a.decidedAt || a.requestedAt) || 0;
       var tb = Date.parse(b.decidedAt || b.requestedAt) || 0;
       return tb - ta;
@@ -265,16 +312,24 @@
   }
 
   function renderQueue(){
-    var access = accessRequests();
+    var access = needsLookQueue();
     var changes = pendingChanges();
     var accessRows = access.map(function(r){
-      return '<article class="cust-q-item">'+
+      var actions = isOwner()
+        ? '<div class="cust-q-actions">'+
+            '<button type="button" class="btn sm blue" data-cust-review="keep" data-cust-review-id="'+esc(r.id)+'">Keep</button>'+
+            '<button type="button" class="btn sm ghost" data-cust-review="deny" data-cust-review-id="'+esc(r.id)+'">Deny</button>'+
+          '</div>'
+        : '<p class="note">Only King can keep or deny an auto-approved request. In this preview, switch View as to Owner.</p>';
+      return '<article class="cust-q-item" data-review-id="'+esc(r.id)+'">'+
         '<h3>'+esc(r.name||"Request")+(r.demo?(" "+previewTag()):"")+'</h3>'+
         '<p class="muted">'+esc(r.email||"")+(r.email && r.at ? " · " : "")+esc(clockTime(r.at))+'</p>'+
+        '<p><strong>Auto-approved, needs a look</strong></p>'+
         '<p><strong>How they heard about us:</strong> '+esc(hearLabelOf(r))+'</p>'+
-        '<p class="note">Access request. In this preview the request is on file only. Nothing is sent, and there is no approval action yet.</p>'+
+        '<p class="muted">Assigned to King by default.</p>'+
+        actions+
       '</article>';
-    }).join("") || '<p class="muted">No access requests yet.</p>';
+    }).join("") || '<p class="muted">No auto-approved accounts waiting for a look.</p>';
     var changeRows = changes.map(function(c){
       var cust = findCustomer(c.customerId);
       var name = cust ? cust.name : c.customerId;
@@ -289,7 +344,7 @@
       '</article>';
     }).join("") || '<p class="muted">No distributor changes waiting on approval.</p>';
     return '<div id="cust-queue" class="cust-queue-grid">'+
-      '<div><h2>Access requests</h2><div class="cust-queue">'+accessRows+'</div></div>'+
+      '<div><h2>Access requests</h2><p class="muted" style="margin:0 0 8px">Auto-approved accounts that still need a look. Keep marks them reviewed. Deny removes access. They will see a short notice if they come back. Nothing is sent.</p><div class="cust-queue">'+accessRows+'</div></div>'+
       '<div><h2>Distributor changes</h2><div class="cust-queue">'+changeRows+'</div></div>'+
     '</div>';
   }
@@ -299,10 +354,11 @@
     var rows = list.map(function(c){
       var code = effectiveCode(c);
       var pending = data.changes.some(function(ch){ return ch.customerId===c.id && ch.status==="pending"; });
+      var needsLook = effectiveReview(c)==="needs-look";
       return '<tr>'+
         '<td><button type="button" class="linkish" data-cust-go="customers-detail-'+esc(c.id)+'">'+esc(c.name||"Unnamed")+'</button>'+(c.demo||c.gate?(" "+previewTag()):"")+'</td>'+
         '<td>'+esc(c.email||"")+'</td>'+
-        '<td>'+esc(distLabel(code))+(pending?'<div class="muted">Change pending approval</div>':'')+'</td>'+
+        '<td>'+esc(distLabel(code))+(pending?'<div class="muted">Change pending approval</div>':'')+(needsLook?'<div class="muted">Auto-approved, needs a look</div>':'')+'</td>'+
         '<td>'+esc(clockDate(c.at))+'</td>'+
         '<td><button type="button" class="btn ghost sm" data-cust-go="customers-detail-'+esc(c.id)+'">Open</button></td>'+
       '</tr>';
@@ -388,6 +444,15 @@
       changeBtn = '<p class="note">Only the owner or sales can submit a distributor change.</p>';
     }
     var histRows = hist.map(function(ch){
+      if(ch.kind==="review"){
+        return '<tr>'+
+          '<td>'+esc(clockTime(ch.decidedAt))+'</td>'+
+          '<td>'+esc(ch.status==="kept"?"Kept":"Access denied")+'</td>'+
+          '<td>Access review</td>'+
+          '<td>'+esc(ch.decidedBy||"King")+'</td>'+
+          '<td class="muted">'+esc(ch.reason||"")+'</td>'+
+        '</tr>';
+      }
       return '<tr>'+
         '<td>'+esc(clockTime(ch.decidedAt||ch.requestedAt))+'</td>'+
         '<td>'+esc(ch.status==="approved"?"Approved":"Declined")+'</td>'+
@@ -534,7 +599,19 @@
     var hist = historyFor();
     var rows = hist.map(function(ch){
       var c = findCustomer(ch.customerId);
-      var name = c ? c.name : ch.customerId;
+      var name = c ? c.name : (ch.name || ch.customerId || "");
+      if(ch.kind==="review"){
+        var st = ch.status==="kept" ? "Kept" : "Access denied";
+        return '<tr>'+
+          '<td>'+esc(clockTime(ch.decidedAt))+'</td>'+
+          '<td>'+esc(name)+(ch.demo?(" "+previewTag()):"")+'</td>'+
+          '<td>'+esc(st)+'</td>'+
+          '<td>Access review</td>'+
+          '<td>'+esc(ch.decidedBy||"King")+'</td>'+
+          '<td class="muted">'+esc(ch.reason||"")+'</td>'+
+          '<td></td>'+
+        '</tr>';
+      }
       var status = ch.status==="pending" ? "Pending" : (ch.status==="approved" ? "Approved" : "Declined");
       return '<tr>'+
         '<td>'+esc(clockTime(ch.decidedAt||ch.requestedAt))+'</td>'+
@@ -547,10 +624,10 @@
           ? '<button type="button" class="btn ghost sm" data-cust-go="customers-approve-'+esc(ch.id)+'">Review</button>'
           : '<button type="button" class="btn ghost sm" data-cust-go="customers-confirm-'+esc(ch.id)+'">Open</button>')+'</td>'+
       '</tr>';
-    }).join("") || '<tr><td colspan="7">No assignment history yet.</td></tr>';
+    }).join("") || '<tr><td colspan="7">No history yet.</td></tr>';
     return backLink("customers", "Back to customer list")+
       '<h1>Assignment history</h1>'+
-      '<p class="lead">Every requested distributor change, including approvals and declines. Times are in the America/New_York zone. The customer is not notified. <span class="ex">Example data</span></p>'+
+      '<p class="lead">Every requested distributor change, plus Keep and Deny on auto-approved access requests. Times are in the America/New_York zone. The customer is not notified. <span class="ex">Example data</span></p>'+
       '<div class="card" style="overflow-x:auto">'+
         '<table class="rem-table"><thead><tr><th>When</th><th>Customer</th><th>Status</th><th>Change</th><th>Who</th><th>Reason</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '</div>'+
@@ -638,6 +715,39 @@
     go("customers-confirm-"+ch.id);
   }
 
+  function findQueueItem(id){
+    var list = needsLookQueue();
+    for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i];
+    return findCustomer(id);
+  }
+  function reviewAccess(id, action){
+    if(!isOwner()) return;
+    if(action!=="keep" && action!=="deny") return;
+    var item = findQueueItem(id);
+    if(!item) return;
+    var status = action==="keep" ? "kept" : "denied";
+    data.reviews[item.id] = status;
+    if(item.email) data.reviews[String(item.email).toLowerCase()] = status;
+    data.reviewLog.unshift({
+      id: "rev-" + Date.now().toString(36),
+      kind: "review",
+      customerId: item.customerId || item.id,
+      name: item.name,
+      email: item.email,
+      status: status,
+      decidedBy: "King",
+      decidedAt: new Date().toISOString(),
+      reason: status==="kept" ? "Auto-approved request kept." : "Access denied. They will see a notice if they come back.",
+      demo: !!item.demo
+    });
+    persist();
+    if(window.APEX_GATE){
+      if(status==="denied" && window.APEX_GATE.denyAccess) window.APEX_GATE.denyAccess(item);
+      if(status==="kept" && window.APEX_GATE.keepReview) window.APEX_GATE.keepReview(item);
+    }
+    render();
+  }
+
   function applyHash(hash){
     var route = parseHash(hash);
     if(!route) return;
@@ -661,7 +771,9 @@
         var goBtn = e.target.closest("[data-cust-go]");
         if(goBtn){ go(goBtn.getAttribute("data-cust-go")); return; }
         var dec = e.target.closest("[data-cust-decide]");
-        if(dec){ decide(dec.getAttribute("data-cust-change"), dec.getAttribute("data-cust-decide")); }
+        if(dec){ decide(dec.getAttribute("data-cust-change"), dec.getAttribute("data-cust-decide")); return; }
+        var rev = e.target.closest("[data-cust-review]");
+        if(rev){ reviewAccess(rev.getAttribute("data-cust-review-id"), rev.getAttribute("data-cust-review")); }
       });
       root.addEventListener("submit", function(e){
         var form = e.target.closest("#cust-change-form");

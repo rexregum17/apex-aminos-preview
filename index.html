@@ -14,10 +14,17 @@
 <script src="assets/ref.js"></script>
 <script src="assets/gate-core.js"></script>
 <script>
-/* Preview mockup only. If this browser already passed the gate, go straight to the homepage. */
+/* Preview mockup only. If this browser already passed the gate, go straight to the homepage.
+   Denied accounts stay on the front door with a short notice. */
 (function(){
   try{
-    var s = JSON.parse(localStorage.getItem("apexGateSession") || "null");
+    var G = window.APEX_GATE;
+    if(G && G.sessionDenied && G.sessionDenied()){
+      G.signOut();
+      if(!/notice=denied/.test(location.search)) location.replace("index.html?notice=denied");
+      return;
+    }
+    var s = G && G.session ? G.session() : JSON.parse(localStorage.getItem("apexGateSession") || "null");
     if(s && s.signedIn){
       var n = new URLSearchParams(location.search).get("next") || "";
       if(!/^[a-z0-9_-]+\.html(\?[A-Za-z0-9_\-?=&.%]*)?(#[A-Za-z0-9_\-?=&.%]*)?$/i.test(n) || /^index\.html/i.test(n)) n = "home.html";
@@ -99,9 +106,42 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 .confirm h2{font-weight:400;font-size:24px;letter-spacing:-.03em;line-height:1.2;margin:4px 0 8px}
 .confirm p{font-size:15px;color:var(--mut);line-height:1.45}
 .ruo{position:relative;z-index:1;text-align:center;font-size:12px;color:rgba(255,255,255,.7);padding:6px 20px calc(10px + env(safe-area-inset-bottom,0px));line-height:1.5}
+
+.field .label-row{display:flex;align-items:center;gap:8px}
+.field .label-row label{margin:0}
+.info-btn{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mut);background:transparent;color:var(--mut);font-size:11px;font-weight:500;line-height:1;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.info-btn:hover,.info-btn:focus-visible{border-color:var(--ink);color:var(--ink)}
+.info-modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+.info-modal[hidden]{display:none !important}
+.info-backdrop{position:absolute;inset:0;background:rgba(11,12,13,.5)}
+.info-card{position:relative;z-index:1;width:100%;max-width:340px;background:#fff;color:var(--ink);border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.info-card h2{font-weight:400;font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:0 0 8px;text-align:left}
+.info-card p{font-size:15px;color:var(--mut);line-height:1.45;margin:0 0 16px;text-align:left}
+.gate-notice{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14px;color:var(--ink);text-align:center;line-height:1.45}
+.gate-notice[hidden]{display:none !important}
+.check-screen{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(11,12,13,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.check-screen[hidden]{display:none !important}
+.check-inner{width:100%;max-width:420px;text-align:center;color:#fff}
+.check-kicker{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.check-inner h2{font-weight:400;font-size:32px;letter-spacing:-.04em;line-height:1.15;margin:10px 0 22px;color:#fff;text-align:center}
+.check-bar{height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:0 0 22px}
+.check-bar-fill{display:block;height:100%;width:0;background:var(--blue);border-radius:99px}
+.check-screen.is-running .check-bar-fill{animation:checkFill 6.5s linear forwards}
+@keyframes checkFill{from{width:0}to{width:100%}}
+.check-quote{font-size:16px;line-height:1.45;color:rgba(255,255,255,.82);min-height:3.2em}
+.check-approved{width:100%;max-width:400px;background:rgba(255,255,255,.94);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 70px rgba(0,0,0,.45);border-radius:22px;padding:22px 22px 18px;color:var(--ink);text-align:center}
+.check-approved h2{font-weight:400;font-size:28px;letter-spacing:-.04em;line-height:1.15;margin:0 0 8px;color:var(--ink);text-align:center}
+.check-approved .lead{margin:0 0 14px}
+.check-approved[hidden],#check-progress[hidden]{display:none !important}
+body.is-checking{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+ .check-screen.is-running .check-bar-fill{animation-duration:.9s}
+}
 @media (max-width:420px){
  .card{padding:16px 14px 14px;border-radius:18px}
  h1{font-size:26px}
+ .check-inner h2{font-size:26px}
+ .check-approved{padding:18px 16px 16px;border-radius:18px}
  .key{height:48px;font-size:24px}
  .paths.is-picked .path-title{font-size:11px}
 }
@@ -123,6 +163,7 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
   <p class="kicker">Welcome</p>
   <h1 id="gate-title">Join by request</h1>
   <p class="lead" id="gate-lead">Sign in, join with a distributor code, or request access.</p>
+  <p class="gate-notice" id="gate-notice" hidden role="status">Your access request wasn't approved.</p>
 
   <div class="paths" id="paths" role="tablist" aria-label="Choose how to continue">
    <button type="button" class="path" role="tab" id="tab-signin" aria-controls="panel-signin" aria-selected="false">
@@ -138,7 +179,7 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
    <button type="button" class="path" role="tab" id="tab-request" aria-controls="panel-request" aria-selected="false">
     <span class="path-title long">Request access</span>
     <span class="path-title short">Request access</span>
-    <span class="path-desc">No code? Send a request and you will hear back once it is reviewed.</span>
+    <span class="path-desc">No code? Request access, then create a passcode to come in.</span>
    </button>
   </div>
 
@@ -184,11 +225,17 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
      <input id="join-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
-     <label for="join-email">Email</label>
+     <div class="label-row">
+      <label for="join-email">Email</label>
+      <button type="button" class="info-btn" data-info="email" aria-label="Why we ask for your email" aria-haspopup="dialog">i</button>
+     </div>
      <input id="join-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
-     <label for="join-phone">Phone number</label>
+     <div class="label-row">
+      <label for="join-phone">Phone number</label>
+      <button type="button" class="info-btn" data-info="phone" aria-label="Why we ask for your phone number" aria-haspopup="dialog">i</button>
+     </div>
      <input id="join-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
     </div>
     <div class="field">
@@ -204,7 +251,7 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
    </form>
   </div>
 
-  <!-- Visitors with no code: request an account, no instant access -->
+  <!-- Visitors with no code: request access, then create a passcode after a short check -->
   <div id="panel-request" role="tabpanel" aria-labelledby="tab-request" hidden>
    <form id="request-form" action="#" method="post" novalidate autocomplete="on">
     <div class="field">
@@ -227,11 +274,17 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
      <input id="request-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
-     <label for="request-email">Email</label>
+     <div class="label-row">
+      <label for="request-email">Email</label>
+      <button type="button" class="info-btn" data-info="email" aria-label="Why we ask for your email" aria-haspopup="dialog">i</button>
+     </div>
      <input id="request-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
-     <label for="request-phone">Phone number</label>
+     <div class="label-row">
+      <label for="request-phone">Phone number</label>
+      <button type="button" class="info-btn" data-info="phone" aria-label="Why we ask for your phone number" aria-haspopup="dialog">i</button>
+     </div>
      <input id="request-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
     </div>
     <label class="check">
@@ -241,10 +294,6 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
     <p class="status" id="request-status" role="status" aria-live="polite"></p>
     <button class="btn-solid" type="submit">Send request</button>
    </form>
-   <div class="confirm" id="request-done" hidden>
-    <h2>Request received</h2>
-    <p>You'll hear back once approved.</p>
-   </div>
   </div>
 
   <p class="demo-note">Preview only. Accounts and requests you submit are saved in this browser only. Nothing is sent or stored on a server.</p>
@@ -252,6 +301,54 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 </main>
 
 <p class="ruo">For research use only. Not for human consumption. Nothing on this site is medical, treatment or dosage guidance.</p>
+
+<div id="info-modal" class="info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="info-title">
+ <div class="info-backdrop" data-info-close></div>
+ <div class="info-card">
+  <h2 id="info-title">Email</h2>
+  <p id="info-body"></p>
+  <button type="button" class="btn-solid" id="info-close" data-info-close>Close</button>
+ </div>
+</div>
+
+<div id="check-screen" class="check-screen" hidden>
+ <div class="check-inner" id="check-progress">
+  <p class="check-kicker">Apex Aminos</p>
+  <h2 id="check-heading" tabindex="-1">Checking your details</h2>
+  <div class="check-bar" id="check-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="check-heading">
+   <span class="check-bar-fill" id="check-bar-fill"></span>
+  </div>
+  <p class="check-quote" id="check-quote" aria-live="polite"></p>
+ </div>
+ <div class="check-approved" id="check-approved" hidden>
+  <h2 id="approved-heading" tabindex="-1">Approved. Welcome in.</h2>
+  <p class="lead">Create a 4-digit passcode to enter the site.</p>
+  <form id="approved-pin-form" action="#" method="post" novalidate>
+   <p class="pin-label" id="approved-pin-label">Create a 4-digit passcode</p>
+   <div class="dots" id="approved-dots" role="img" aria-label="0 of 4 digits entered"><i></i><i></i><i></i><i></i></div>
+   <p class="status" id="approved-status" role="status" aria-live="polite"></p>
+   <div class="keypad" id="approved-keypad" role="group" aria-labelledby="approved-pin-label">
+    <button type="button" class="key" data-k="1">1</button>
+    <button type="button" class="key" data-k="2">2</button>
+    <button type="button" class="key" data-k="3">3</button>
+    <button type="button" class="key" data-k="4">4</button>
+    <button type="button" class="key" data-k="5">5</button>
+    <button type="button" class="key" data-k="6">6</button>
+    <button type="button" class="key" data-k="7">7</button>
+    <button type="button" class="key" data-k="8">8</button>
+    <button type="button" class="key" data-k="9">9</button>
+    <button type="button" class="key fn" data-k="clear">Clear</button>
+    <button type="button" class="key" data-k="0">0</button>
+    <button type="button" class="key fn" data-k="back" aria-label="Delete last digit">
+     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7 6-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+   </div>
+   <button class="btn-solid" type="submit" style="margin-top:14px">Enter the site</button>
+  </form>
+  <p class="demo-note">Preview only. Your passcode is saved in this browser only. Nothing is sent or stored on a server.</p>
+ </div>
+</div>
+
 
 <script>
 /* Preview mockup only. Front-end demo gate, not real security. Account details, requests and the sign-in flag
@@ -323,6 +420,9 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
   if(qCode) showPath("join");
   else if(PATHS.indexOf(start) !== -1) showPath(start);
 
+  var notice = document.getElementById("gate-notice");
+  if(notice && params.get("notice") === "denied") notice.hidden = false;
+
   function setStatus(el, text, kind){
     el.textContent = text || "";
     el.classList.toggle("is-bad", kind === "bad");
@@ -375,7 +475,15 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
       fail("Enter a valid email or phone number.");
       return;
     }
+    if(G.isDenied && G.isDenied(id)){
+      fail("Your access request wasn't approved.");
+      return;
+    }
     var acc = G.findAccount(id);
+    if(acc && acc.review === "denied"){
+      fail("Your access request wasn't approved.");
+      return;
+    }
     if(acc && acc.pin !== pin){
       fail("That passcode doesn't match. Try again.");
       return;
@@ -445,20 +553,28 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
 
     if(window.APEX_REF) APEX_REF.save(code);
     codeInput.value = code;
-    G.saveAccount({name: name, email: email.toLowerCase(), phone: phone, pin: newPin, code: code, at: new Date().toISOString()});
+    if(G.clearDenied) G.clearDenied({email: email.toLowerCase(), phone: phone});
+    G.saveAccount({name: name, email: email.toLowerCase(), phone: phone, pin: newPin, code: code, source:"join", review:"kept", at: new Date().toISOString()});
     G.signIn({name: name, email: email.toLowerCase(), phone: phone});
     setStatus(jStatus, "You're all set. Opening the site.", "ok");
     setTimeout(function(){ location.href = nextUrl(); }, 650);
   });
 
-  /* Request access: save locally, no instant sign in */
+  /* Request access: short checking step, then a passcode, then sign in as King's customer. */
   var requestForm = document.getElementById("request-form");
   var rStatus = document.getElementById("request-status");
-  var requestDone = document.getElementById("request-done");
   var hearSel = document.getElementById("request-hear");
   var hearOtherWrap = document.getElementById("request-hear-other-wrap");
   var hearOther = document.getElementById("request-hear-other");
   var HEAR = {friend:"Friend or family", social:"Social media", search:"Search", distributor:"Distributor", other:"Other"};
+  var QUOTES = [
+    "Welcome. We're glad you're here.",
+    "For research use only. That standard stays in place.",
+    "Clear records and published lab reports, every time.",
+    "A careful start makes the work easier."
+  ];
+  var CHECK_MS = 6500;
+  var pendingRequest = null;
   function hearLabel(){
     var v = hearSel.value;
     var other = hearOther.value.trim();
@@ -472,33 +588,212 @@ h1{font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.1;text-ali
     if(on) hearOther.focus();
   });
 
+  var checkScreen = document.getElementById("check-screen");
+  var checkProgress = document.getElementById("check-progress");
+  var checkApproved = document.getElementById("check-approved");
+  var checkQuote = document.getElementById("check-quote");
+  var checkBar = document.getElementById("check-bar");
+  var checkTimers = [];
+  function clearCheckTimers(){
+    checkTimers.forEach(function(id){ clearTimeout(id); });
+    checkTimers = [];
+  }
+  function reducedMotion(){
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function setQuote(i){
+    checkQuote.textContent = QUOTES[i % QUOTES.length];
+  }
+  function showApproved(){
+    clearCheckTimers();
+    checkScreen.classList.remove("is-running");
+    checkProgress.hidden = true;
+    checkApproved.hidden = false;
+    if(checkBar) checkBar.setAttribute("aria-valuenow", "100");
+    var heading = document.getElementById("approved-heading");
+    if(heading) heading.focus();
+  }
+  function startCheck(){
+    clearCheckTimers();
+    setQuote(0);
+    checkApproved.hidden = true;
+    checkProgress.hidden = false;
+    checkScreen.hidden = false;
+    checkScreen.classList.remove("is-running");
+    void checkScreen.offsetWidth;
+    checkScreen.classList.add("is-running");
+    document.body.classList.add("is-checking");
+    var heading = document.getElementById("check-heading");
+    if(heading){
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    }
+    if(checkBar) checkBar.setAttribute("aria-valuenow", "0");
+    var duration = reducedMotion() ? 900 : CHECK_MS;
+    var step = Math.max(800, Math.floor(duration / QUOTES.length));
+    QUOTES.forEach(function(_, i){
+      if(!i) return;
+      checkTimers.push(setTimeout(function(){ setQuote(i); if(checkBar) checkBar.setAttribute("aria-valuenow", String(Math.round(i / QUOTES.length * 100))); }, i * step));
+    });
+    checkTimers.push(setTimeout(showApproved, duration));
+  }
+
   requestForm.addEventListener("submit", function(e){
     e.preventDefault();
     var name = document.getElementById("request-name").value.trim();
-    var email = document.getElementById("request-email").value.trim();
+    var email = document.getElementById("request-email").value.trim().toLowerCase();
     var phone = document.getElementById("request-phone").value.trim();
     var hear = hearSel.value;
     var other = hearOther.value.trim();
     var confirm = document.getElementById("request-confirm").checked;
     var problem = "";
+    var existing = G.findAccount(email) || G.findAccount(phone);
     if(!hear || !HEAR[hear]) problem = "Tell us how you heard about us.";
     else if(!name) problem = "Enter your name.";
     else if(!G.isEmail(email)) problem = "Enter a valid email.";
     else if(!G.isPhone(phone)) problem = "Enter a valid phone number.";
     else if(!confirm) problem = "Please confirm this is for research use only, and that you are 18 or older.";
+    else if(existing && existing.review !== "denied" && !(G.isDenied && (G.isDenied(email) || G.isDenied(phone)))){
+      problem = "You already have an account. Sign in instead.";
+    }
     if(problem){ setStatus(rStatus, problem, "bad"); return; }
 
-    G.saveRequest({
+    if(G.clearDenied) G.clearDenied({email: email, phone: phone});
+    pendingRequest = G.saveRequest({
       name: name,
-      email: email.toLowerCase(),
+      email: email,
       phone: phone,
       hear: hear,
       hearOther: hear === "other" ? other : "",
       hearLabel: hearLabel(),
-      at: new Date().toISOString()
+      at: new Date().toISOString(),
+      approvedAt: new Date().toISOString(),
+      status: "auto-approved",
+      review: "needs-look",
+      code: "APX-KING"
     });
-    requestForm.hidden = true;
-    requestDone.hidden = false;
+    startCheck();
+  });
+
+  /* Approved passcode */
+  var aDots = document.getElementById("approved-dots");
+  var aStatus = document.getElementById("approved-status");
+  var aKeypad = document.getElementById("approved-keypad");
+  var aPin = "";
+  var aBusy = false;
+  function renderADots(){
+    var items = aDots.querySelectorAll("i");
+    items.forEach(function(d, i){ d.classList.toggle("on", i < aPin.length); });
+    aDots.setAttribute("aria-label", aPin.length + " of 4 digits entered");
+  }
+  function resetAPin(){
+    aPin = "";
+    aDots.classList.remove("is-bad", "is-ok");
+    renderADots();
+  }
+  function aFail(msg){
+    aDots.classList.add("is-bad");
+    setStatus(aStatus, msg, "bad");
+    aBusy = true;
+    setTimeout(function(){ aBusy = false; resetAPin(); }, 700);
+  }
+  function finishApproved(){
+    if(aBusy) return;
+    if(!pendingRequest){ aFail("Start a request first."); return; }
+    if(!/^\d{4}$/.test(aPin)){ aFail("Choose a 4-digit passcode."); return; }
+    aBusy = true;
+    aDots.classList.add("is-ok");
+    setStatus(aStatus, "You're all set. Opening the site.", "ok");
+    var req = pendingRequest;
+    if(G.clearDenied) G.clearDenied(req);
+    G.saveAccount({
+      name: req.name,
+      email: req.email,
+      phone: req.phone,
+      pin: aPin,
+      code: "APX-KING",
+      source: "request",
+      review: "needs-look",
+      hear: req.hear,
+      hearLabel: req.hearLabel,
+      hearOther: req.hearOther || "",
+      requestId: req.id,
+      at: req.at || new Date().toISOString()
+    });
+    G.signIn({name: req.name, email: req.email, phone: req.phone});
+    setTimeout(function(){ location.href = "home.html"; }, 650);
+  }
+  function aPress(k){
+    if(aBusy) return;
+    if(k === "clear"){ resetAPin(); setStatus(aStatus, ""); return; }
+    if(k === "back"){ aPin = aPin.slice(0, -1); aDots.classList.remove("is-bad"); renderADots(); return; }
+    if(!/^\d$/.test(k) || aPin.length >= 4) return;
+    aDots.classList.remove("is-bad");
+    aPin += k;
+    renderADots();
+    if(aPin.length === 4) finishApproved();
+  }
+  aKeypad.addEventListener("click", function(e){
+    var b = e.target.closest("[data-k]");
+    if(!b) return;
+    aPress(b.getAttribute("data-k"));
+  });
+  document.getElementById("approved-pin-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(aPin.length === 4) finishApproved();
+    else aFail("Choose a 4-digit passcode.");
+  });
+  document.addEventListener("keydown", function(e){
+    if(checkScreen.hidden || checkApproved.hidden || aBusy) return;
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    if(/^\d$/.test(e.key)){ e.preventDefault(); aPress(e.key); }
+    else if(e.key === "Backspace"){ e.preventDefault(); aPress("back"); }
+  });
+
+  /* Info popups for email and phone */
+  var infoModal = document.getElementById("info-modal");
+  var infoTitle = document.getElementById("info-title");
+  var infoBody = document.getElementById("info-body");
+  var infoClose = document.getElementById("info-close");
+  var infoLast = null;
+  var INFO = {
+    email: {title:"Email", body:"We use your email to sign in, recover your account and send you order updates."},
+    phone: {title:"Phone number", body:"We use your phone number as another way to sign in, and for order or delivery updates."}
+  };
+  function closeInfo(){
+    if(infoModal.hidden) return;
+    infoModal.hidden = true;
+    if(infoLast && infoLast.focus) infoLast.focus();
+    infoLast = null;
+  }
+  function openInfo(key, btn){
+    var item = INFO[key];
+    if(!item) return;
+    infoLast = btn || document.activeElement;
+    infoTitle.textContent = item.title;
+    infoBody.textContent = item.body;
+    infoModal.hidden = false;
+    infoClose.focus();
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-info]");
+    if(btn && !btn.hasAttribute("data-info-close")){
+      e.preventDefault();
+      openInfo(btn.getAttribute("data-info"), btn);
+      return;
+    }
+    if(e.target.closest("[data-info-close]")){ closeInfo(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(infoModal.hidden) return;
+    if(e.key === "Escape"){ e.preventDefault(); closeInfo(); return; }
+    if(e.key !== "Tab") return;
+    var focusable = infoModal.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    var list = Array.prototype.filter.call(focusable, function(el){ return !el.disabled && el.offsetParent !== null; });
+    if(!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
 })();
 </script>

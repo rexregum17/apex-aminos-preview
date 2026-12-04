@@ -5,6 +5,7 @@
   var ACCOUNTS = "apexGateAccounts";
   var CUSTOMER = "apexCustomerSession";
   var REQUESTS = "apexGateRequests";
+  var DENIED = "apexGateDenied";
 
   function readJSON(key){
     try{ return JSON.parse(localStorage.getItem(key) || "null"); }catch(e){ return null; }
@@ -58,12 +59,67 @@
   function saveAccount(acc){
     var list = accounts();
     var keep = list.filter(function(a){
-      var sameEmail = normId(a.email) === normId(acc.email);
+      var sameEmail = acc.email && a.email && normId(a.email) === normId(acc.email);
       var samePhone = acc.phone && a.phone && normPhone(a.phone) === normPhone(acc.phone);
       return !(sameEmail || samePhone);
     });
     keep.push(acc);
     writeJSON(ACCOUNTS, keep);
+  }
+  function removeAccount(acc){
+    var list = accounts().filter(function(a){
+      var sameEmail = acc.email && a.email && normId(a.email) === normId(acc.email);
+      var samePhone = acc.phone && a.phone && normPhone(a.phone) === normPhone(acc.phone);
+      return !(sameEmail || samePhone);
+    });
+    writeJSON(ACCOUNTS, list);
+  }
+
+  function deniedList(){
+    var a = readJSON(DENIED);
+    return Array.isArray(a) ? a : [];
+  }
+  function isDenied(id){
+    var n = normId(id);
+    if(!n) return false;
+    return deniedList().indexOf(n) !== -1;
+  }
+  function addDenied(acc){
+    var list = deniedList();
+    function add(v){
+      var n = normId(v);
+      if(n && list.indexOf(n) === -1) list.push(n);
+    }
+    if(!acc) return;
+    if(typeof acc === "string") add(acc);
+    else {
+      if(acc.email) add(acc.email);
+      if(acc.phone) add(acc.phone);
+    }
+    writeJSON(DENIED, list);
+  }
+  function clearDenied(acc){
+    if(!acc) return;
+    var drop = {};
+    if(typeof acc === "string"){
+      var n = normId(acc);
+      if(n) drop[n] = 1;
+    }else{
+      if(acc.email) drop[normId(acc.email)] = 1;
+      if(acc.phone) drop[normId(acc.phone)] = 1;
+    }
+    writeJSON(DENIED, deniedList().filter(function(x){ return !drop[x]; }));
+  }
+  function sessionMatches(s, acc){
+    if(!s || !acc) return false;
+    if(acc.email && s.email && normId(acc.email) === normId(s.email)) return true;
+    if(acc.phone && s.phone && normPhone(acc.phone) === normPhone(s.phone)) return true;
+    return false;
+  }
+  function sessionDenied(){
+    var s = readJSON(SESSION);
+    if(!s || !s.signedIn) return false;
+    return isDenied(s.email) || (s.phone && isDenied(s.phone));
   }
 
   function session(){
@@ -86,21 +142,63 @@
     remove(CUSTOMER);
   }
 
+  function newId(prefix){
+    return (prefix || "id") + "-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1000).toString(36);
+  }
   function requests(){
     var a = readJSON(REQUESTS);
     return Array.isArray(a) ? a : [];
   }
   function saveRequest(req){
     var list = requests();
-    list.push(req);
-    writeJSON(REQUESTS, list);
+    if(!req.id) req.id = newId("req");
+    var keep = list.filter(function(r){
+      if(req.id && r.id === req.id) return false;
+      var sameEmail = req.email && r.email && String(r.email).toLowerCase() === String(req.email).toLowerCase();
+      return !sameEmail;
+    });
+    keep.push(req);
+    writeJSON(REQUESTS, keep);
     return req;
+  }
+  function updateRequest(id, patch){
+    var list = requests();
+    var found = null;
+    list.forEach(function(r){
+      if(r.id === id || (id && r.email && r.email.toLowerCase() === String(id).toLowerCase())){
+        for(var k in patch) r[k] = patch[k];
+        found = r;
+      }
+    });
+    if(found) writeJSON(REQUESTS, list);
+    return found;
+  }
+
+  function denyAccess(acc){
+    if(!acc) return;
+    addDenied(acc);
+    var existing = acc.email ? findAccount(acc.email) : (acc.phone ? findAccount(acc.phone) : null);
+    if(existing) removeAccount(existing);
+    if(acc.email || acc.id) updateRequest(acc.id || acc.email, {review:"denied", status:"denied", decidedAt:new Date().toISOString()});
+    /* Leave any open session in place so the next page load can bounce them
+       to the front door with the denied notice. */
+  }
+  function keepReview(acc){
+    if(!acc) return;
+    clearDenied(acc);
+    var existing = acc.email ? findAccount(acc.email) : (acc.phone ? findAccount(acc.phone) : null);
+    if(existing){
+      existing.review = "kept";
+      saveAccount(existing);
+    }
+    if(acc.email || acc.id) updateRequest(acc.id || acc.email, {review:"kept", status:"kept", decidedAt:new Date().toISOString()});
   }
 
   w.APEX_GATE = {
     session: session, signIn: signIn, signOut: signOut,
-    accounts: accounts, findAccount: findAccount, saveAccount: saveAccount,
-    requests: requests, saveRequest: saveRequest,
-    idKind: idKind, isEmail: isEmail, isPhone: isPhone, digits: digits
+    accounts: accounts, findAccount: findAccount, saveAccount: saveAccount, removeAccount: removeAccount,
+    requests: requests, saveRequest: saveRequest, updateRequest: updateRequest,
+    isDenied: isDenied, sessionDenied: sessionDenied, denyAccess: denyAccess, keepReview: keepReview, clearDenied: clearDenied,
+    idKind: idKind, isEmail: isEmail, isPhone: isPhone, digits: digits, normId: normId, newId: newId
   };
 })(window);
