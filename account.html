@@ -16,7 +16,7 @@
 <script src="assets/gate-guard.js"></script>
 </head>
 <body class="is-account">
-<!-- Preview mockup only. Public customer page. No prices. Nothing is sent or charged. localStorage may keep a sign-in flag, addresses and chat drafts on this device. Demo hashes skip persist. -->
+<!-- Preview mockup only. Customer account. No prices on public pages. Sample amounts only on the private Your pricing tab. Nothing is sent or charged. localStorage may keep a sign-in flag, addresses and chat drafts on this device. Demo hashes skip persist. -->
 <header class="top acct-top">
   <div class="top-inner">
     <a class="logo" href="home.html"><img id="brand-logo" src="assets/logo-dark.png" alt="Apex Aminos"></a>
@@ -31,12 +31,13 @@
 <nav class="acct-nav" aria-label="Account" id="acct-nav" hidden>
   <a href="#orders" data-go="orders">Orders</a>
   <a href="#addresses" data-go="addresses">Addresses</a>
+  <a href="#pricing" data-go="pricing">Your pricing</a>
   <a href="#chat" data-go="chat">Message the team</a>
 </nav>
 <main class="acct-main" id="acct-main">
-  <p class="acct-ruo">For research use only. Not for human consumption. This page does not show prices.</p>
+  <p class="acct-ruo">For research use only. Not for human consumption. Order pages do not show prices.</p>
 </main>
-<p class="legal acct-legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This customer portal is a design mockup. Order status, tracking numbers and lot numbers are example data. Public customer pages do not show prices. Totals appear only on the private quote card in chat. Nothing is sent or charged from this preview. WhatsApp, if mentioned, is a placeholder only.</p>
+<p class="legal acct-legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This customer portal is a design mockup. Order status, tracking numbers and lot numbers are example data. Public pages never show prices. The Your pricing tab is private to your signed-in account and uses sample amounts only. Real totals appear only on the private quote card in chat. Nothing is sent or charged from this preview. WhatsApp, if mentioned, is a placeholder only.</p>
 
 <div class="acct-modal" id="acct-modal" hidden>
   <div class="acct-modal-card" role="dialog" aria-modal="true" aria-labelledby="acct-modal-title">
@@ -45,6 +46,7 @@
     <button type="button" class="btn sm" id="acct-modal-close">Close</button>
   </div>
 </div>
+<script src="assets/dist-tiers.js"></script>
 <script src="assets/brand.js"></script>
 <script src="assets/account.js"></script>
 </body>

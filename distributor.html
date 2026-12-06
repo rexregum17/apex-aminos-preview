@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/platform.css">
+<script src="assets/dist-tiers.js"></script>
+<script src="assets/dist-codes.js"></script>
 </head>
 <body class="is-distributor">
 <!-- Preview mockup only. Example data. Single-tier, not an MLM. Nothing is sent. localStorage is used only for the copy confirmation. -->
@@ -30,6 +32,7 @@
   <nav class="side" aria-label="Distributor">
     <a href="#overview" data-nav="overview" class="is-on">Overview</a>
     <a href="#link" data-nav="link">Share link</a>
+    <a href="#codes" data-nav="codes">My codes</a>
     <a href="#earnings" data-nav="earnings">Earnings</a>
     <a href="#toolkit" data-nav="toolkit">Toolkit</a>
     <a href="#payouts" data-nav="payouts">Payouts</a>
@@ -99,6 +102,12 @@
       </div>
     </section>
 
+    <section id="codes" class="card">
+      <h2>My codes</h2>
+      <p class="muted" style="margin-bottom:14px">Give each group its own code. Each code has its own markup, and it applies to customers who sign up with it. <span class="ex">Example data</span></p>
+      <div id="codes-root"></div>
+    </section>
+
     <section id="toolkit">
       <div id="toolkit-dist"></div>
     </section>
@@ -166,6 +175,7 @@
     if(demoParam==="link" || demoParam==="share") h = "link";
     if(demoParam==="earnings") h = "earnings";
     if(demoParam==="payouts") h = "payouts";
+    if(demoParam==="codes") h = "codes";
     if(demoParam==="overview") h = "overview";
     if(demoParam==="toolkit" || demoParam==="promo") h = "toolkit";
     return aliases[h] || h || "overview";
@@ -212,6 +222,7 @@
   if(location.hash || new URLSearchParams(location.search).get("demo")) applyHash();
 })();
 </script>
+<script src="assets/distributor-codes.js"></script>
 <script src="assets/admin-toolkit.js"></script>
 </body>
 </html>

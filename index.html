@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="assets/ref.js"></script>
 <script src="assets/gate-core.js"></script>
+<script src="assets/dist-tiers.js"></script>
 <script src="assets/dist-codes.js"></script>
 <script>
 /* Preview mockup only. If this browser already passed the gate, go straight to the homepage.
@@ -594,7 +595,8 @@ body.is-checking{overflow:hidden}
 
     if(window.APEX_REF) APEX_REF.save(code);
     codeInput.value = code;
-    G.saveAccount({name: name, email: email.toLowerCase(), phone: phone, pin: newPin, code: code, source:"join", review:"kept", at: new Date().toISOString()});
+    var tier = window.APEX_TIERS ? APEX_TIERS.resolve(code) : null;
+    G.saveAccount({name: name, email: email.toLowerCase(), phone: phone, pin: newPin, code: tier ? tier.dist : code, codeUsed: code, codeId: tier ? tier.id : "", codeLabel: tier ? tier.label : "", markup: tier ? tier.markup : 0, source:"join", review:"kept", at: new Date().toISOString()});
     G.signIn({name: name, email: email.toLowerCase(), phone: phone});
     setStatus(jStatus, "You're all set. Opening the site.", "ok");
     setTimeout(function(){ location.href = nextUrl(); }, 650);
@@ -849,6 +851,10 @@ body.is-checking{overflow:hidden}
       phone: req.phone,
       pin: aPin,
       code: "APX-KING",
+      codeUsed: "APX-KING",
+      codeId: "tc-king-house",
+      codeLabel: "House",
+      markup: 0,
       source: "request",
       review: "needs-look",
       hear: req.hear,

@@ -68,3 +68,7 @@ body.is-account{background:#f6f6f5}
   .acct-track,.acct-items{margin:10px 0}
   .acct-item{padding:12px 14px}
 }
+.acct-price-table{width:100%;border-collapse:collapse;font-size:14px}
+.acct-price-table th,.acct-price-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.acct-price-table th{font-weight:500;color:var(--muted,#666);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:560px){.acct-price-table th,.acct-price-table td{padding:8px 4px;font-size:13px}}

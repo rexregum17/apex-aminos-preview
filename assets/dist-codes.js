@@ -43,6 +43,13 @@
         if(!map[c]) map[c] = {code:c, name:a.name || c, status:"Active", application:true};
       }
     });
+    if(w.APEX_TIERS){
+      w.APEX_TIERS.rawCodes().forEach(function(t){
+        var base = map[t.dist];
+        var paused = t.status === "paused" || (base && /^paused$/i.test(base.status));
+        map[t.code] = {code:t.code, name:(base && base.name) || t.distName || t.code, status:paused ? "Paused" : "Active", tier:true};
+      });
+    }
     return map;
   }
   function heldCodes(exceptId){

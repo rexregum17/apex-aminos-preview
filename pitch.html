@@ -88,6 +88,21 @@ section p,section li{color:var(--ink)}
 .brand p{font-size:15px;color:#3a3c3f;margin:0}
 .badge-concept{position:absolute;top:16px;right:16px;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);padding:3px 7px;background:#fff}
 .launch-note{margin-top:16px;font-size:14px;color:var(--mut);max-width:46em}
+.growth{padding-top:56px;scroll-margin-top:72px}
+.growth-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 0;list-style:none}
+.growth-grid figure{margin:0}
+.growth-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);background:#fff}
+.growth-grid figcaption{font-size:14px;line-height:1.4;margin-top:10px;color:var(--ink)}
+.growth-grid .gstep{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.growth-note{margin-top:18px;font-size:15px;color:var(--ink);max-width:40em}
+.js .growth-grid li{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .growth-grid li.is-in{opacity:1;transform:none}
+.js .growth-grid li:nth-child(2){transition-delay:.12s}
+.js .growth-grid li:nth-child(3){transition-delay:.24s}
+.js .growth-grid li:nth-child(4){transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){.js .growth-grid li{opacity:1;transform:none;transition:none}}
+@media (max-width:860px){.growth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.growth-grid{grid-template-columns:1fr}}
 @media (max-width:860px){
   .grid,.shots,.flow,.problems,.figures,.research-grid,.brands{grid-template-columns:1fr}
   .wrap{padding-top:36px}
@@ -96,6 +111,7 @@ section p,section li{color:var(--ink)}
   .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 <!-- Preview mockup only. Pitch page for the supplier. No live payments. Example data only. -->
@@ -123,6 +139,17 @@ section p,section li{color:var(--ink)}
       <a class="chip" href="deck.html">Pitch deck</a>
     </div>
   </div>
+
+  <section class="growth" id="growth" aria-labelledby="growth-h">
+    <h2 id="growth-h">How your reach grows</h2>
+    <ol class="growth-grid">
+      <li><figure><img src="assets/growth-1.jpg" width="960" height="540" loading="lazy" alt="A single person in the middle of a faint street map, ringed by blue dots."><figcaption><span class="gstep">Step 1</span>One distributor shares their code</figcaption></figure></li>
+      <li><figure><img src="assets/growth-2.jpg" width="960" height="540" loading="lazy" alt="One person in the center linked by blue lines to four people around them."><figcaption><span class="gstep">Step 2</span>A few people sign up with it</figcaption></figure></li>
+      <li><figure><img src="assets/growth-3.jpg" width="960" height="540" loading="lazy" alt="One person in the center linked by blue lines to ten people around them."><figcaption><span class="gstep">Step 3</span>Ten customers ordering from you</figcaption></figure></li>
+      <li><figure><img src="assets/growth-4.jpg" width="960" height="540" loading="lazy" alt="One person in the center linked to ten people, with more people joining through some of them."><figcaption><span class="gstep">Step 4</span>Word spreads. More people find you through them.</figcaption></figure></li>
+    </ol>
+    <p class="growth-note">Every distributor earns only on their own codes. One tier, no recruiting levels.</p>
+  </section>
 
   <section id="problem">
     <h2>The problem</h2>
@@ -462,5 +489,16 @@ section p,section li{color:var(--ink)}
 
   <p class="legal">For research use only. Not for human consumption. Nothing on this page is medical, treatment or dosage guidance. This page is a design preview. All figures are example data. It is not indexed for search. No live payments, messages or payouts are sent from these pages.</p>
 </main>
+<script>
+(function(){
+  var items = document.querySelectorAll(".growth-grid li");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce || !("IntersectionObserver" in window)){ items.forEach(function(el){ el.classList.add("is-in"); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, {threshold:.2});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>

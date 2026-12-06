@@ -1,4 +1,5 @@
-/* Preview mockup only. Customer portal. No prices. Nothing is sent or charged.
+/* Preview mockup only. Customer portal. Prices appear only on the private Your pricing tab, as clearly labeled
+   sample amounts, and never as a percentage. Nothing is sent or charged.
    Order status syncs from warehouse data in localStorage when present. Demo hashes skip persist. */
 (function(){
   var AUTH_KEY = "apexCustomerSession";
@@ -36,6 +37,7 @@
     if(demoParam==="reorder") hash = hash || "reorder";
     if(demoParam==="chat") hash = hash || "chat";
     if(demoParam==="addresses") hash = hash || "addresses";
+    if(demoParam==="pricing") hash = hash || "pricing";
     demo = !!demoParam || params.get("freeze")==="1";
     if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
     return demo;
@@ -243,8 +245,44 @@
         '<h1>Sign in to see your orders</h1>'+
         '<p class="lead">Use the email and 4-digit passcode on your account. This preview does not store a real account.</p>'+
         '<p><a class="btn" href="signin.html">Sign in</a></p>'+
-        '<p class="note">For research use only. Not for human consumption. This page does not show prices.</p>'+
+        '<p class="note">For research use only. Not for human consumption. Order pages do not show prices.</p>'+
       '</div>';
+  }
+
+  function sampleMarkup(){
+    var T = window.APEX_TIERS;
+    if(demo) return T && T.byCode("APX-J11-PAL") ? T.byCode("APX-J11-PAL").markup : 10;
+    var email = String(session && session.email || "").toLowerCase();
+    var found = null;
+    try{
+      var list = JSON.parse(localStorage.getItem("apexGateAccounts") || "[]");
+      if(Array.isArray(list)) list.forEach(function(a){ if(a && String(a.email||"").toLowerCase()===email) found = a; });
+    }catch(e){}
+    if(!found) return 0;
+    return T ? T.lockedFor(found) : (isFinite(found.markup) ? +found.markup : 0);
+  }
+  function money(n){
+    return "$" + (Math.round(n*100)/100).toFixed(2);
+  }
+  function renderPricing(){
+    var T = window.APEX_TIERS;
+    var m = sampleMarkup();
+    var items = [
+      {name:"Sample item A", base:48},
+      {name:"Sample item B", base:135},
+      {name:"Sample item C", base:260}
+    ];
+    var rows = items.map(function(it){
+      var p = T ? T.priced(it.base, m) : {base:it.base, add:0, total:it.base};
+      return '<tr><td>'+esc(it.name)+'</td><td>'+esc(money(p.base))+'</td><td>+ '+esc(money(p.add))+'</td><td><strong>'+esc(money(p.total))+'</strong></td></tr>';
+    }).join("");
+    document.getElementById("acct-main").innerHTML =
+      '<div class="acct-head"><div><h1>Your pricing</h1>'+
+      '<p class="lead">Your price is the base price plus your distributor\'s markup. Your markup was set when you joined and stays the same on every order. <span class="ex">Example data</span></p></div></div>'+
+      '<div class="acct-items" id="acct-pricing"><div class="acct-item">'+
+        '<table class="acct-price-table"><thead><tr><th>Item</th><th>Sample base price</th><th>Your markup</th><th>Your price</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+        '<p class="note">These are sample amounts only, to show how the math works. They are not a quote and not an offer. Real totals come on the private quote card in chat. Nothing is sent or charged from this preview.</p>'+
+      '</div></div>';
   }
 
   function renderOrders(){
@@ -258,7 +296,7 @@
     }).join("") || '<p class="acct-note">No orders on this account yet.</p>';
     document.getElementById("acct-main").innerHTML =
       '<div class="acct-head"><div><h1>Your orders</h1>'+
-      '<p class="lead">Status comes from the warehouse record on this device. This page does not show prices. <span class="ex">Example data</span></p></div></div>'+
+      '<p class="lead">Status comes from the warehouse record on this device. Order pages do not show prices. <span class="ex">Example data</span></p></div></div>'+
       '<div class="acct-list">'+rows+'</div>';
   }
 
@@ -306,7 +344,7 @@
         '<button type="button" class="btn sm" data-reorder="'+esc(o.id)+'">Reorder</button>'+
         '<button type="button" class="btn ghost sm" data-go="chat">Message the team</button>'+
       '</div>'+
-      '<p class="note">Reorder opens a chat with a prefilled request. The team will follow up with a quote. This page does not show prices. Nothing is sent from this preview.</p>';
+      '<p class="note">Reorder opens a chat with a prefilled request. The team will follow up with a quote. Order pages do not show prices. Nothing is sent from this preview.</p>';
   }
 
   function renderChat(opts){
@@ -369,6 +407,7 @@
       var go = a.getAttribute("data-go");
       var on = (view==="orders"||view==="order") && go==="orders";
       if(view==="addresses" && go==="addresses") on = true;
+      if(view==="pricing" && go==="pricing") on = true;
       if((view==="chat"||view==="reorder") && go==="chat") on = true;
       a.classList.toggle("is-on", !!on);
     });
@@ -383,6 +422,7 @@
     else if(currentView==="chat") renderChat({});
     else if(currentView==="reorder") renderChat({reordered:true});
     else if(currentView==="addresses") renderAddresses();
+    else if(currentView==="pricing") renderPricing();
     else if(currentView==="addr-edit") renderAddrEdit(currentOrderId);
     else renderOrders();
   }
@@ -396,6 +436,7 @@
       else if(view==="reorder") h = "reorder";
       else if(view==="chat") h = "chat";
       else if(view==="addresses" || view==="addr-edit") h = "addresses";
+      else if(view==="pricing") h = "pricing";
       if(location.hash.replace(/^#/,"")!==h) history.replaceState(null,"","#"+h);
     }
     render();
@@ -423,6 +464,7 @@
     if(demoParam==="reorder") hash = hash || "reorder";
     if(demoParam==="chat") hash = hash || "chat";
     if(demoParam==="addresses") hash = hash || "addresses";
+    if(demoParam==="pricing") hash = hash || "pricing";
     if(demoParam==="account" || demoParam==="orders") hash = hash || "orders";
     var base = hash.split(/[=\/]/)[0];
     if(base==="order"){
@@ -443,6 +485,7 @@
       }
     }else if(base==="chat") currentView = "chat";
     else if(base==="addresses") currentView = "addresses";
+    else if(base==="pricing") currentView = "pricing";
     else currentView = "orders";
     render();
   }

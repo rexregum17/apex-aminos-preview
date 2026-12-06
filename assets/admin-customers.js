@@ -127,12 +127,24 @@
     return d.name + " (" + d.code + ")";
   }
 
+  function codeRows(c){
+    var T = window.APEX_TIERS;
+    var used = c.codeUsed || "";
+    if(!used){
+      return '<dt>Code used</dt><dd>No code used</dd>'+
+        '<dt>Locked markup</dt><dd id="cust-locked-markup">0%<div class="muted">Default customer of King. No distributor markup.</div></dd>';
+    }
+    var tier = T ? T.byCode(used) : null;
+    var m = T ? T.lockedFor(c) : 0;
+    return '<dt>Code used</dt><dd id="cust-code-used"><strong>'+esc(used)+'</strong>'+(tier?' <span class="muted">('+esc(tier.label)+')</span>':'')+'</dd>'+
+      '<dt>Locked markup</dt><dd id="cust-locked-markup"><strong>'+esc(m)+'%</strong><div class="muted">Locked when they joined. The customer never sees this percentage.</div></dd>';
+  }
   function seedCustomers(){
     return [
       {id:"demo-sam", name:"Sam Rivera", email:"sam.rivera@example.com", phone:"", at:"2026-12-02T16:40:00-05:00", code:"", demo:true},
-      {id:"demo-jordan", name:"Jordan Hale", email:"jordan@example.com", phone:"", at:"2026-11-20T11:00:00-05:00", code:"APX-JOHN", demo:true},
+      {id:"demo-jordan", name:"Jordan Hale", email:"jordan@example.com", phone:"", at:"2026-11-20T11:00:00-05:00", code:"APX-JOHN", codeUsed:"APX-J11-PAL", demo:true},
       {id:"demo-tess", name:"Tess Nguyen", email:"tess@example.com", phone:"", at:"2026-11-28T09:15:00-05:00", code:"", demo:true},
-      {id:"demo-luis", name:"Luis Ortega", email:"luis@example.com", phone:"", at:"2026-12-01T14:22:00-05:00", code:"APX-MAYA", demo:true},
+      {id:"demo-luis", name:"Luis Ortega", email:"luis@example.com", phone:"", at:"2026-12-01T14:22:00-05:00", code:"APX-MAYA", codeUsed:"APX-MAYA", demo:true},
       {id:"demo-priya", name:"Priya Walsh", email:"priya.walsh@example.com", phone:"", at:"2026-12-03T09:14:00-05:00", code:"", source:"request", review:"needs-look", hear:"friend", hearLabel:"Friend or family", demo:true},
       {id:"demo-chris", name:"Chris Hale", email:"chris.hale@example.com", phone:"", at:"2026-12-02T18:05:00-05:00", code:"", source:"request", review:"needs-look", hear:"social", hearLabel:"Social media", demo:true}
     ];
@@ -157,6 +169,8 @@
           phone: acc.phone || "",
           at: acc.at || "",
           code: acc.code || "",
+          codeUsed: acc.codeUsed || acc.code || "",
+          markup: (acc.markup===0 || isFinite(acc.markup)) && acc.markup!=="" && acc.markup!==null ? +acc.markup : undefined,
           gate: true,
           raw: acc
         });
@@ -513,6 +527,7 @@
           (c.phone ? ('<dt>Phone</dt><dd>'+esc(c.phone)+'</dd>') : '')+
           '<dt>Signed up</dt><dd>'+esc(clockTime(c.at) || "Date not saved")+'</dd>'+
           '<dt>Current distributor</dt><dd id="cust-current-dist"><strong>'+esc(distLabel(code))+'</strong>'+(code===HOUSE.code?'<div class="muted">Default when no distributor code was used.</div>':'')+'</dd>'+
+          codeRows(c)+
           '<dt>Source</dt><dd>'+(c.gate?"Gate account in this browser":(c.demo?"Sample customer":"Customer"))+'</dd>'+
         '</dl>'+
         changeBtn+
