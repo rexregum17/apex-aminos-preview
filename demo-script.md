@@ -4,7 +4,7 @@ A 10 to 12 minute walkthrough of the Apex Aminos concept preview, in the same or
 
 This is a concept preview. Figures are example data. Nothing is sent or charged. WhatsApp is a placeholder. Public customer pages do not show prices. Keep language to time-to-reorder and research-use-only. Do not make health, treatment or dosage claims.
 
-**Base URL:** https://relay-gate-preview.onrender.com/
+**Base URL:** https://relay.nulimitz.com/
 
 **If a screen does not load:** add `?demo=1&freeze=1` to the URL (or keep the `?demo=` value in the step) and refresh. Open links in a new tab so you can return to this script or the deck. If the wrong chat is open, use the Inbox list and click the customer name named in the step.
 
@@ -12,20 +12,20 @@ This is a concept preview. Figures are example data. Nothing is sent or charged.
 
 ## 1. Title (about 30 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/deck.html#1](https://relay-gate-preview.onrender.com/deck.html#1)
+**Open:** [https://relay.nulimitz.com/deck.html#1](https://relay.nulimitz.com/deck.html#1)
 
 **Click:** Leave the deck on the title, or open the store preview from the Apex Aminos logo if you want a brief look at the public site. Do not linger on public pages, and do not point at prices there. There are none on the customer store.
 
 **Say:**
 Relay is a working name for this preview. It is sales, quotes and shipping in one place. What you are about to see is a concept, with example data. Nothing is sent or charged.
 
-**If it does not load:** Open [pitch.html](https://relay-gate-preview.onrender.com/pitch.html) and start from the Pitch deck link.
+**If it does not load:** Open [pitch.html](https://relay.nulimitz.com/pitch.html) and start from the Pitch deck link.
 
 ## 2. The problem (about 45 seconds)
 
-**Open:** Stay on [deck.html#2](https://relay-gate-preview.onrender.com/deck.html#2), or keep this as a spoken step only.
+**Open:** Stay on [deck.html#2](https://relay.nulimitz.com/deck.html#2), or keep this as a spoken step only.
 
-**Click:** Nothing required. If you want the longer written version, open [pitch.html#problem](https://relay-gate-preview.onrender.com/pitch.html#problem).
+**Click:** Nothing required. If you want the longer written version, open [pitch.html#problem](https://relay.nulimitz.com/pitch.html#problem).
 
 **Say:**
 Orders get lost across WhatsApp, the website and spreadsheets. The same customer can have two chats, a quote in a file, and a shipment nobody posted. Relay keeps that work in one window.
@@ -34,25 +34,25 @@ Orders get lost across WhatsApp, the website and spreadsheets. The same customer
 
 ## 3. One inbox (about 1 minute 15 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/admin.html?demo=open#chats-open](https://relay-gate-preview.onrender.com/admin.html?demo=open#chats-open)
+**Open:** [https://relay.nulimitz.com/admin.html?demo=open#chats-open](https://relay.nulimitz.com/admin.html?demo=open#chats-open)
 
 **Click:**
 1. Confirm Maya's WhatsApp thread is open.
 2. Use the Website and WhatsApp filters above the list.
-3. Click Colors and point out the WhatsApp row color. This is also at [admin.html?demo=colors#chats-colors](https://relay-gate-preview.onrender.com/admin.html?demo=colors#chats-colors).
+3. Click Colors and point out the WhatsApp row color. This is also at [admin.html?demo=colors#chats-colors](https://relay.nulimitz.com/admin.html?demo=colors#chats-colors).
 
 **Say:**
 Website and WhatsApp chats live in one inbox, color coded so you can tell them apart. WhatsApp is a placeholder here. Nothing leaves this preview.
 
-**If it does not load:** Open [admin.html#chats](https://relay-gate-preview.onrender.com/admin.html#chats) and click Maya in the list. If Colors is missing, stay on the channel filters.
+**If it does not load:** Open [admin.html#chats](https://relay.nulimitz.com/admin.html#chats) and click Maya in the list. If Colors is missing, stay on the channel filters.
 
 ## 4. Quotes in the chat (about 1 minute 30 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/admin.html?demo=quote#chats-quote](https://relay-gate-preview.onrender.com/admin.html?demo=quote#chats-quote)
+**Open:** [https://relay.nulimitz.com/admin.html?demo=quote#chats-quote](https://relay.nulimitz.com/admin.html?demo=quote#chats-quote)
 
 **Click:**
 1. Point to the Markup and Shipping boxes. Change a markup or a shipping method if you want, then point at the customer preview. The preview should not show markup, cost or the method name.
-2. Then open the locked card already in a chat: [admin.html?demo=quoted#chats-quoted](https://relay-gate-preview.onrender.com/admin.html?demo=quoted#chats-quoted).
+2. Then open the locked card already in a chat: [admin.html?demo=quoted#chats-quoted](https://relay.nulimitz.com/admin.html?demo=quoted#chats-quoted).
 3. Point to "Quote locked" and the research-use-only line. Do not click Accept as if a payment will run. Nothing is charged.
 
 **Say:**
@@ -62,11 +62,11 @@ Sales set markup and shipping on their side. The customer gets a locked, branded
 
 ## 5. Warehouse flow (about 1 minute 15 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/admin.html?demo=warehouse#warehouse](https://relay-gate-preview.onrender.com/admin.html?demo=warehouse#warehouse)
+**Open:** [https://relay.nulimitz.com/admin.html?demo=warehouse#warehouse](https://relay.nulimitz.com/admin.html?demo=warehouse#warehouse)
 
 **Click:**
 1. Walk the columns: New (paid), stock checked, picking, packed, label, shipped.
-2. Open the sales-to-warehouse chat: [admin.html?demo=wh-chat#warehouse-chat](https://relay-gate-preview.onrender.com/admin.html?demo=wh-chat#warehouse-chat). Point at the internal thread. Do not treat the Send button as a live message.
+2. Open the sales-to-warehouse chat: [admin.html?demo=wh-chat#warehouse-chat](https://relay.nulimitz.com/admin.html?demo=wh-chat#warehouse-chat). Point at the internal thread. Do not treat the Send button as a live message.
 
 **Say:**
 When an order is marked paid, it shows up for the warehouse. They check stock, pick, pack, label and ship. Sales can ask the warehouse about that order in an internal chat. Nothing is sent from this preview.
@@ -75,7 +75,7 @@ When an order is marked paid, it shows up for the warehouse. They check stock, p
 
 ## 6. Tracking (about 1 minute)
 
-**Open:** [https://relay-gate-preview.onrender.com/admin.html?demo=track#chats-track](https://relay-gate-preview.onrender.com/admin.html?demo=track#chats-track)
+**Open:** [https://relay.nulimitz.com/admin.html?demo=track#chats-track](https://relay.nulimitz.com/admin.html?demo=track#chats-track)
 
 **Click:** Open Tess's website chat if it is not already open. Point to the tracking number in the thread and the Track this shipment link. You can also click View warehouse order to show that the same number is tied to the order.
 
@@ -86,11 +86,11 @@ When a tracking number is saved, it is linked to the customer and a message is a
 
 ## 7. Customer portal and reorder reminders (about 1 minute 15 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/account.html?demo=orders#orders](https://relay-gate-preview.onrender.com/account.html?demo=orders#orders)
+**Open:** [https://relay.nulimitz.com/account.html?demo=orders#orders](https://relay.nulimitz.com/account.html?demo=orders#orders)
 
 **Click:**
 1. Show Jordan's orders. Point out that this page does not show prices.
-2. Then open reminders: [admin.html?demo=reminders-preview#reminders-preview](https://relay-gate-preview.onrender.com/admin.html?demo=reminders-preview#reminders-preview).
+2. Then open reminders: [admin.html?demo=reminders-preview#reminders-preview](https://relay.nulimitz.com/admin.html?demo=reminders-preview#reminders-preview).
 3. Point at Preview and Approve. Do not present this as a use or dosage reminder. If you click Approve, say clearly that this only adds a mock message to the chat.
 
 **Say:**
@@ -100,27 +100,27 @@ Customers can check status in their account, with no prices on that page. Sales 
 
 ## 8. Distributor program (about 1 minute 15 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/distributor.html?demo=overview#overview](https://relay-gate-preview.onrender.com/distributor.html?demo=overview#overview)
+**Open:** [https://relay.nulimitz.com/distributor.html?demo=overview#overview](https://relay.nulimitz.com/distributor.html?demo=overview#overview)
 
 **Click:**
 1. Point at the referral activity, example earnings and the next payout date. You can open Share link if you want to show the code.
-2. Then open supplier payouts: [admin.html?demo=payouts#payouts](https://relay-gate-preview.onrender.com/admin.html?demo=payouts#payouts).
-3. Point at John's hold and how it reduces the Dec 15 payout. Optional: open [admin.html?demo=payouts-statement#payouts-statement](https://relay-gate-preview.onrender.com/admin.html?demo=payouts-statement#payouts-statement).
+2. Then open supplier payouts: [admin.html?demo=payouts#payouts](https://relay.nulimitz.com/admin.html?demo=payouts#payouts).
+3. Point at John's hold and how it reduces the Dec 15 payout. Optional: open [admin.html?demo=payouts-statement#payouts-statement](https://relay.nulimitz.com/admin.html?demo=payouts-statement#payouts-statement).
 
 **Say:**
 This is a single-tier affiliate program. Distributors share a link and earn only on their own customers' orders. There is no downline. It is not an MLM. A hold for a return or a reship comes off the next payout. The amounts are example data. Nothing is transferred.
 
-**If it does not load:** Open [distributor.html#overview](https://relay-gate-preview.onrender.com/distributor.html#overview) directly. If payouts look empty, use the Payouts tab in supplier admin and stay on Upcoming.
+**If it does not load:** Open [distributor.html#overview](https://relay.nulimitz.com/distributor.html#overview) directly. If payouts look empty, use the Payouts tab in supplier admin and stay on Upcoming.
 
 ## 9. Safety built in (about 1 minute 30 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/admin.html?demo=compliance#compliance](https://relay-gate-preview.onrender.com/admin.html?demo=compliance#compliance)
+**Open:** [https://relay.nulimitz.com/admin.html?demo=compliance#compliance](https://relay.nulimitz.com/admin.html?demo=compliance#compliance)
 
 **Click:**
-1. Point at a flagged phrase, where it appeared, and the suggested research-use-only rewrite. Optional warning: [admin.html?demo=compliance-warn#compliance-warn](https://relay-gate-preview.onrender.com/admin.html?demo=compliance-warn#compliance-warn).
-2. Lots: [admin.html?demo=lots#lots](https://relay-gate-preview.onrender.com/admin.html?demo=lots#lots). Optional: [admin.html?demo=lots-recall#lots-recall](https://relay-gate-preview.onrender.com/admin.html?demo=lots-recall#lots-recall). Say that a recall notice is a preview and is not sent.
-3. Team: [admin.html#team](https://relay-gate-preview.onrender.com/admin.html#team). Switch View as to Warehouse, then back to Owner.
-4. Activity: [admin.html?demo=activity-90#activity](https://relay-gate-preview.onrender.com/admin.html?demo=activity-90#activity). Click a row to jump to the related screen if you have a few seconds.
+1. Point at a flagged phrase, where it appeared, and the suggested research-use-only rewrite. Optional warning: [admin.html?demo=compliance-warn#compliance-warn](https://relay.nulimitz.com/admin.html?demo=compliance-warn#compliance-warn).
+2. Lots: [admin.html?demo=lots#lots](https://relay.nulimitz.com/admin.html?demo=lots#lots). Optional: [admin.html?demo=lots-recall#lots-recall](https://relay.nulimitz.com/admin.html?demo=lots-recall#lots-recall). Say that a recall notice is a preview and is not sent.
+3. Team: [admin.html#team](https://relay.nulimitz.com/admin.html#team). Switch View as to Warehouse, then back to Owner.
+4. Activity: [admin.html?demo=activity-90#activity](https://relay.nulimitz.com/admin.html?demo=activity-90#activity). Click a row to jump to the related screen if you have a few seconds.
 
 **Say:**
 There is a writing check for risky copy, a lot and recall center, team roles, and an activity log of who changed what. The writing check is not legal advice and does not replace a real review. Nothing in these flows is sent.
@@ -129,11 +129,11 @@ There is a writing check for risky copy, a lot and recall center, team roles, an
 
 ## 10. Your brand (about 1 minute)
 
-**Open:** [https://relay-gate-preview.onrender.com/admin.html?demo=brands#brands](https://relay-gate-preview.onrender.com/admin.html?demo=brands#brands)
+**Open:** [https://relay.nulimitz.com/admin.html?demo=brands#brands](https://relay.nulimitz.com/admin.html?demo=brands#brands)
 
 **Click:**
 1. Point at the brand switcher in the top bar and at the Apex Aminos and Wagwell Bio cards.
-2. Open Wagwell settings: [admin.html?demo=brands-edit-wagwell#brands-edit-wagwell](https://relay-gate-preview.onrender.com/admin.html?demo=brands-edit-wagwell#brands-edit-wagwell).
+2. Open Wagwell settings: [admin.html?demo=brands-edit-wagwell#brands-edit-wagwell](https://relay.nulimitz.com/admin.html?demo=brands-edit-wagwell#brands-edit-wagwell).
 3. Point at logo, colors and the domain placeholder. Switch the top-bar control back to Apex Aminos before you finish.
 
 **Say:**
@@ -143,14 +143,14 @@ The same tools can wear your logo, colors and a domain placeholder. Wagwell Bio 
 
 ## 11. Next step (about 30 to 45 seconds)
 
-**Open:** [https://relay-gate-preview.onrender.com/deck.html#11](https://relay-gate-preview.onrender.com/deck.html#11)
+**Open:** [https://relay.nulimitz.com/deck.html#11](https://relay.nulimitz.com/deck.html#11)
 
 **Click:** Use Book a live demo on the last slide if you want to show that the page does not collect a phone number. Offer to stay on the preview for questions.
 
 **Say:**
 If this is useful, we can book a live walkthrough and click through these screens together. This preview does not take a phone number, and nothing on these pages is sent or charged.
 
-**If it does not load:** End on [pitch.html](https://relay-gate-preview.onrender.com/pitch.html) and point to the Pitch deck and Supplier admin links.
+**If it does not load:** End on [pitch.html](https://relay.nulimitz.com/pitch.html) and point to the Pitch deck and Supplier admin links.
 
 ---
 

@@ -2,7 +2,7 @@
    Demo and ?freeze=1 skip persist. Captions stay claim-free. */
 (function(){
   var STORE = "apexAdminToolkit";
-  var LIVE = "https://relay-gate-preview.onrender.com/";
+  var LIVE = "https://relay.nulimitz.com/";
   var demo = false;
   var assets = [];
   var editId = "";
