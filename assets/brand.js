@@ -11,7 +11,7 @@
       brands: {
         apex: {
           id:"apex",
-          name:"Apex Aminos",
+          name:"Relay",
           status:"active",
           note:"",
           logo:"assets/logo-dark.png",
@@ -51,7 +51,10 @@
       ["apex","wagwell"].forEach(function(id){
         if(saved.brands[id]){
           Object.keys(state.brands[id]).forEach(function(k){
-            if(saved.brands[id][k]!=null && saved.brands[id][k]!=="") state.brands[id][k]=saved.brands[id][k];
+            var v = saved.brands[id][k];
+            if(id==="apex" && k==="name" && v==="Apex Aminos") return;
+            if(id==="apex" && k==="logo" && /apex/i.test(String(v)) && !/^data:/.test(String(v))) return;
+            if(v!=null && v!=="") state.brands[id][k]=v;
           });
         }
       });

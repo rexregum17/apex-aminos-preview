@@ -709,7 +709,7 @@
           return;
         }
       }
-      var who = m.who==="supplier" ? (m.by || "Apex") : c.firstName;
+      var who = m.who==="supplier" ? (m.by || "Relay") : c.firstName;
       var cls = "chat-msg" + (m.who==="supplier" ? " out" : "") + (m.fresh ? " is-new" : "") + (m.kind==="tracking" ? " is-track" : "");
       var body = esc(m.text);
       if(m.kind==="tracking"){

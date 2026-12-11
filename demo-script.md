@@ -1,6 +1,6 @@
 # Relay live demo script
 
-A 10 to 12 minute walkthrough of the Apex Aminos concept preview, in the same order as [deck.html](deck.html). Open this as [demo-script.html](demo-script.html) if you want a printable page.
+A 10 to 12 minute walkthrough of the Relay concept preview, in the same order as [deck.html](deck.html). Open this as [demo-script.html](demo-script.html) if you want a printable page.
 
 This is a concept preview. Figures are example data. Nothing is sent or charged. WhatsApp is a placeholder. Public customer pages do not show prices. Keep language to time-to-reorder and research-use-only. Do not make health, treatment or dosage claims.
 
@@ -14,7 +14,7 @@ This is a concept preview. Figures are example data. Nothing is sent or charged.
 
 **Open:** [https://relay.nulimitz.com/deck.html#1](https://relay.nulimitz.com/deck.html#1)
 
-**Click:** Leave the deck on the title, or open the store preview from the Apex Aminos logo if you want a brief look at the public site. Do not linger on public pages, and do not point at prices there. There are none on the customer store.
+**Click:** Leave the deck on the title, or open the store preview from the Relay logo if you want a brief look at the public site. Do not linger on public pages, and do not point at prices there. There are none on the customer store.
 
 **Say:**
 Relay is a working name for this preview. It is sales, quotes and shipping in one place. What you are about to see is a concept, with example data. Nothing is sent or charged.
@@ -132,9 +132,9 @@ There is a writing check for risky copy, a lot and recall center, team roles, an
 **Open:** [https://relay.nulimitz.com/admin.html?demo=brands#brands](https://relay.nulimitz.com/admin.html?demo=brands#brands)
 
 **Click:**
-1. Point at the brand switcher in the top bar and at the Apex Aminos and Wagwell Bio cards.
+1. Point at the brand switcher in the top bar and at the Relay and Wagwell Bio cards.
 2. Open Wagwell settings: [admin.html?demo=brands-edit-wagwell#brands-edit-wagwell](https://relay.nulimitz.com/admin.html?demo=brands-edit-wagwell#brands-edit-wagwell).
-3. Point at logo, colors and the domain placeholder. Switch the top-bar control back to Apex Aminos before you finish.
+3. Point at logo, colors and the domain placeholder. Switch the top-bar control back to Relay before you finish.
 
 **Say:**
 The same tools can wear your logo, colors and a domain placeholder. Wagwell Bio is concept only in this preview, and it launches only after the supplier's compliance review. No domain is purchased or hosted here.

@@ -350,7 +350,7 @@
   function renderChat(opts){
     opts = opts || {};
     var thread = messages.map(function(m){
-      var who = m.who==="customer" ? "You" : (m.by||"Apex Aminos");
+      var who = m.who==="customer" ? "You" : (m.by||"Relay");
       return '<div class="acct-msg '+(m.who==="customer"?"out":"")+'"><span class="by">'+esc(who)+' · '+esc(clockTime(m.at))+'</span>'+esc(m.text)+'</div>';
     }).join("");
     var note = opts.reordered

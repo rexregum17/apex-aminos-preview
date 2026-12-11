@@ -585,7 +585,7 @@
     var canAccept = st==="sent" && !opts.preview;
     var cls = "chat-quote" + (opts.preview?" is-preview":"") + (st==="replaced"?" is-replaced":"");
     return '<div class="'+cls+'" data-quote-card="'+esc(q.id)+'">'+
-      '<div class="q-brand"><img src="assets/logo-dark.png" alt="Apex Aminos"></div>'+
+      '<div class="q-brand"><img src="assets/logo-dark.png" alt="Relay"></div>'+
       '<div class="q-card-body">'+
         (st==="replaced"?'<div class="q-replaced-banner">Replaced'+(q.version?' · Quote v'+q.version:'')+'</div>':'')+
         '<div class="q-card-kicker">'+esc(quoteTitle(q))+'</div>'+

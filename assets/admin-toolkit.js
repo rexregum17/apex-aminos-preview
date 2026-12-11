@@ -29,12 +29,12 @@
       {
         id:"tk-join", title:"Join by request", kind:"graphic", status:"active", tone:"a",
         graphicLabel:"Square share graphic",
-        caption:"I refer research peptides through Apex Aminos. Join by request with my code {{code}}:\n\n{{link}}\n\nFor research use only. Not for human consumption."
+        caption:"I refer research peptides through Relay. Join by request with my code {{code}}:\n\n{{link}}\n\nFor research use only. Not for human consumption."
       },
       {
         id:"tk-quote", title:"Ask for a research quote", kind:"graphic", status:"active", tone:"b",
         graphicLabel:"Quote request graphic",
-        caption:"Need a research quote? Start on the Apex Aminos site and use code {{code}} so your request is linked to me. Quotes, payment, shipping and support are handled by the supplier.\n\n{{link}}\n\nFor research use only. Not for human consumption."
+        caption:"Need a research quote? Start on the Relay site and use code {{code}} so your request is linked to me. Quotes, payment, shipping and support are handled by the supplier.\n\n{{link}}\n\nFor research use only. Not for human consumption."
       },
       {
         id:"tk-shipping", title:"Lab reports and shipping", kind:"caption", status:"active", tone:"c",
@@ -44,7 +44,7 @@
       {
         id:"tk-holiday", title:"Seasonal share card", kind:"graphic", status:"paused", tone:"d",
         graphicLabel:"Seasonal graphic placeholder",
-        caption:"Apex Aminos is open for research quote requests through the season. Join by request with my code {{code}}.\n\n{{link}}\n\nFor research use only. Not for human consumption."
+        caption:"Relay is open for research quote requests through the season. Join by request with my code {{code}}.\n\n{{link}}\n\nFor research use only. Not for human consumption."
       }
     ];
   }

@@ -59,7 +59,7 @@
         '<p class="muted">'+esc(a.email||"")+(a.phone?" · "+esc(a.phone):"")+'</p>'+
         (a.business?'<p class="muted">Business: '+esc(a.business)+'</p>':'')+
         '<p class="muted">'+esc([a.city, a.state].filter(Boolean).join(", "))+'</p>'+
-        '<p><strong>How they\'ll share Apex:</strong> '+esc((a.share||[]).join(", ") || "Not given")+'</p>'+
+        '<p><strong>How they\'ll share Relay:</strong> '+esc((a.share||[]).join(", ") || "Not given")+'</p>'+
         (a.link?'<p class="muted">Link: '+esc(a.link)+'</p>':'')+
         '<p class="muted">Applied '+esc(when(a.at))+'</p>'+
         notes+
