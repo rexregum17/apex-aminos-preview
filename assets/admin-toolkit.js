@@ -29,7 +29,7 @@
       {
         id:"tk-join", title:"Join by request", kind:"graphic", status:"active", tone:"a",
         graphicLabel:"Square share graphic",
-        caption:"I refer research peptides through Relay. Join by request with my code {{code}}:\n\n{{link}}\n\nFor research use only. Not for human consumption."
+        caption:"I refer research compounds through Relay. Join by request with my code {{code}}:\n\n{{link}}\n\nFor research use only. Not for human consumption."
       },
       {
         id:"tk-quote", title:"Ask for a research quote", kind:"graphic", status:"active", tone:"b",

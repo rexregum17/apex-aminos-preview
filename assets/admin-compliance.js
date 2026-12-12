@@ -71,7 +71,7 @@
       },
       {
         id:"cf-caption", source:"toolkit caption", title:"Held caption, seasonal share card",
-        href:"#toolkit", text:"These research peptides are safe for human consumption and support weight loss. Join with my code {{code}}.",
+        href:"#toolkit", text:"These research compounds are safe for human consumption and support weight loss. Join with my code {{code}}.",
         status:"held"
       },
       {
