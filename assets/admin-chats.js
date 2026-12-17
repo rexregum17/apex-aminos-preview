@@ -28,11 +28,20 @@
     ["#f3e8e4","#6a3a30"]
   ];
   var QUICK = [
-    {id:"status", label:"Order status", text:"Your order is in progress. I'll update you here when the status changes."},
-    {id:"shipping", label:"Shipping times", text:"We usually ship within two business days of payment. Tracking is added in this chat once it goes out."},
-    {id:"lab", label:"Lab report", text:"If a report is on file for this lot, I can send it in this chat."},
-    {id:"pay", label:"Payment link", text:"Here's your payment link. You can pay from this conversation.", action:"link"}
+    {id:"supplier", label:"Request supplier quote", text:"Thanks for your request. I'll check with our vetted supplier and send your quote back here."},
+    {id:"approved", label:"Send approved quote", text:"Your approved quote is ready in this chat. Reply here if you have any questions before you go ahead."},
+    {id:"tracking", label:"Share tracking", text:"Your order is on its way from the supplier. I'll share the tracking number here as soon as the supplier posts it."},
+    {id:"lab", label:"Send lab report", text:"If a lab report is on file for this lot from the supplier, I can share it here."}
   ];
+  var DESK_STEPS = [
+    {id:"new", label:"New"},
+    {id:"waiting", label:"Waiting on supplier"},
+    {id:"approved", label:"Quote approved"},
+    {id:"link", label:"Link sent"},
+    {id:"paid", label:"Paid"},
+    {id:"shipped", label:"Shipped"}
+  ];
+  var DESK_IDS = DESK_STEPS.map(function(s){ return s.id; });
 
   function team(id){
     for(var i=0;i<TEAM.length;i++) if(TEAM[i].id===id) return TEAM[i];
@@ -403,6 +412,9 @@
   var tagFilter = "";
   var PRESET_TAGS = ["VIP","Wholesale","Follow up","New","Repeat"];
   var waTint = "green";
+  var gearOpen = false;
+  var ticketMobileOpen = false;
+  var deskTicketClosed = false;
   var colorsOpen = false;
   var filters = {q:"", stage:"", code:"", tag:""};
   var chats = [];
@@ -485,6 +497,8 @@
         if(typeof s.assignee === "string") c.assignee = s.assignee;
         if(typeof s.unread === "number") c.unread = s.unread;
         if(typeof s.notes === "string") c.notes = s.notes;
+        if(typeof s.deskStep === "string" && DESK_IDS.indexOf(s.deskStep)!==-1) c.deskStep = s.deskStep;
+        if(typeof s.deskLog === "string") c.deskLog = s.deskLog;
         if(typeof s.tracking === "string") c.tracking = s.tracking;
         if(typeof s.carrier === "string") c.carrier = s.carrier;
         if(typeof s.whId === "string") c.whId = s.whId;
@@ -502,6 +516,124 @@
     try{
       localStorage.setItem(STORE, JSON.stringify({chats:chats}));
     }catch(e){}
+  }
+
+  function deskStep(c){
+    if(!c) return "new";
+    if(c.stage==="shipped" || c.stage==="closed") return "shipped";
+    if(c.stage==="paid") return "paid";
+    if(c.stage==="link") return "link";
+    if(c.deskStep && (c.deskStep==="waiting" || c.deskStep==="approved")) return c.deskStep;
+    if(c.stage==="quoting") return "approved";
+    return "new";
+  }
+  function deskLabel(id){
+    for(var i=0;i<DESK_STEPS.length;i++) if(DESK_STEPS[i].id===id) return DESK_STEPS[i].label;
+    return id;
+  }
+  function ticketId(c){
+    return String((c && c.order) || "").replace(/^APX-/, "RLY-");
+  }
+  function markupFor(code){
+    try{
+      var list = (window.apexAdmin && window.apexAdmin.getDistributors) ? window.apexAdmin.getDistributors() : [];
+      for(var i=0;i<list.length;i++){
+        if(String(list[i].code).toUpperCase() === String(code||"").toUpperCase()){
+          return (typeof list[i].markup === "number") ? list[i].markup + "%" : null;
+        }
+      }
+    }catch(e){}
+    return null;
+  }
+  function deskAction(c){
+    var step = deskStep(c);
+    if(step==="new") return {id:"supplier", label:"Send to supplier"};
+    if(step==="waiting") return {id:"approve", label:"Mark quote approved"};
+    if(step==="approved") return {id:"quote", label:"Send approved quote"};
+    if(step==="link") return {id:"paid", label:"Mark paid"};
+    if(step==="paid") return {id:"track", label:"Share tracking"};
+    return null;
+  }
+  function internalNote(chat, text){
+    chat.messages.push({who:"internal", text:text, at:isoNow(), by:"Desk"});
+  }
+  function runDeskAction(chat, action){
+    if(!chat || !action) return;
+    if(window.apexTeam && !window.apexTeam.can("chat.send")) return;
+    var tid = ticketId(chat);
+    if(action==="supplier"){
+      chat.deskStep = "waiting";
+      if(chat.stage==="new"){ chat.stage = "quoting"; pushHistory(chat, "quoting"); }
+      internalNote(chat, "Ticket " + tid + " sent to the vetted supplier for a quote. Preview only, nothing was sent.");
+      chat.deskLog = "Sent to supplier";
+    } else if(action==="approve"){
+      chat.deskStep = "approved";
+      internalNote(chat, "Supplier quote for " + tid + " approved by the desk. Preview only.");
+      chat.deskLog = "Quote approved";
+    } else if(action==="quote"){
+      chat.deskStep = "";
+      moveStage(chat, "link", {message:"Your approved quote for " + (chat.product || "your request") + " is ready in this chat, with the payment link. You can pay from this conversation."});
+      chat.deskLog = "Approved quote sent";
+      persist();
+      render();
+      return;
+    } else if(action==="paid"){
+      moveStage(chat, "paid", {message:"Payment is confirmed. I'll pass this order to the supplier to prepare."});
+      chat.deskLog = "Marked paid";
+      return;
+    } else if(action==="track"){
+      if(!chat.tracking) chat.tracking = "9400 1000 0000 0000 0000 22";
+      moveStage(chat, "shipped", {message:"Your order shipped from the supplier. Tracking number " + chat.tracking + "."});
+      chat.deskLog = "Tracking shared";
+      return;
+    }
+    persist();
+    render();
+  }
+  function renderTicket(){
+    var root = document.getElementById("ticket-panel");
+    var inbox = document.getElementById("chats-inbox");
+    if(!root || !inbox) return;
+    var id = (focusId && openIds.indexOf(focusId)!==-1) ? focusId : openIds[openIds.length-1];
+    var c = id ? byId(id) : null;
+    var quoteOpen = document.body.classList.contains("quote-drawer-open");
+    var show = mode==="inbox" && !!c && !quoteOpen;
+    root.hidden = !show;
+    inbox.classList.toggle("has-ticket", show);
+    inbox.classList.toggle("ticket-mobile-open", show && ticketMobileOpen);
+    if(!show){ root.innerHTML = ""; return; }
+    var step = deskStep(c);
+    var idx = DESK_IDS.indexOf(step);
+    var act = deskAction(c);
+    var mk = markupFor(c.code);
+    var steps = DESK_STEPS.map(function(s, i){
+      var cls = i < idx ? " is-done" : (i===idx ? " is-now" : "");
+      return '<li class="ticket-step'+cls+'"><span class="dot"></span><span>'+esc(s.label)+'</span></li>';
+    }).join("");
+    var parts = String(c.product||"").split(",").map(function(x){ return x.trim(); });
+    var prod = parts[0] || "";
+    var sizeQty = parts.slice(1).join(" · ");
+    root.innerHTML =
+      '<div class="ticket-head"><h2>Ticket &amp; quote</h2><span class="ticket-id">'+esc(ticketId(c))+'</span>'+
+        '<button type="button" class="chat-iconbtn ticket-close" data-ticket-close aria-label="Close ticket panel">×</button></div>'+
+      '<dl class="ticket-facts">'+
+        '<div><dt>Product</dt><dd>'+esc(prod)+'</dd></div>'+
+        '<div><dt>Size and qty</dt><dd>'+esc(sizeQty || "-")+'</dd></div>'+
+        '<div><dt>Distributor</dt><dd>'+esc(c.code)+(c.distributor ? ' · '+esc(c.distributor) : '')+'</dd></div>'+
+        '<div><dt>Markup</dt><dd>'+(mk ? esc(mk) : "Not set")+'</dd></div>'+
+      '</dl>'+
+      '<h3>Supplier status</h3>'+
+      '<ol class="ticket-steps">'+steps+'</ol>'+
+      (c.tracking ? '<p class="ticket-track">Tracking '+esc(c.tracking)+'</p>' : '')+
+      (act ? '<button type="button" class="btn ticket-primary" data-desk-action="'+act.id+'" data-desk-chat="'+esc(c.id)+'">'+esc(act.label)+'</button>'
+           : '<p class="ticket-done">Shipped. Nothing more to do on this ticket.</p>')+
+      (c.deskLog ? '<p class="ticket-log">Last desk action: '+esc(c.deskLog)+'</p>' : '')+
+      '<p class="chat-hint">Preview only. Nothing is sent or charged.</p>'+
+      '<h3>Private desk notes</h3>'+
+      '<p class="note ticket-note">Only the desk sees these. Never sent to the customer.</p>'+
+      '<textarea data-desk-notes="'+esc(c.id)+'" placeholder="Notes only the desk can see">'+esc(c.notes)+'</textarea>'+
+      '<button type="button" class="btn ghost sm" data-desk-save="'+esc(c.id)+'">Save note</button>'+
+      '<button type="button" class="ticket-more" data-details="'+esc(c.id)+'" aria-expanded="'+(detailsOn && focusId===c.id ? "true" : "false")+'">'+(detailsOn && focusId===c.id ? "Hide" : "Show")+' customer details</button>';
   }
 
   function byId(id){
@@ -565,6 +697,8 @@
     } else {
       if(listTab === "unread" && !chat.unread) return false;
       if(listTab === "mine" && chat.assignee !== ME) return false;
+      if(listTab === "needs" && !waitingOnUs(chat)) return false;
+      if(listTab === "supplier" && deskStep(chat) !== "waiting") return false;
       if(channelFilter === "whatsapp" && channelOf(chat) !== "whatsapp") return false;
       if(channelFilter === "website" && channelOf(chat) !== "website") return false;
     }
@@ -613,16 +747,12 @@
   }
 
   function renderStats(){
-    var root = document.getElementById("chats-stats");
+    var root = document.getElementById("chats-counts");
     if(!root) return;
-    var items = [
-      {l:"Unread", v:String(unreadCount())},
-      {l:"Waiting on us", v:String(waitingCount())},
-      {l:"Avg first reply", v:"8 min"}
-    ];
-    root.innerHTML = items.map(function(it){
-      return '<div class="chats-stat"><div class="l">'+esc(it.l)+'</div><div class="v">'+esc(it.v)+'</div><div class="s"><span class="ex">Example data</span></div></div>';
-    }).join("");
+    var u = unreadCount();
+    var w = waitingCount();
+    root.textContent = u + " unread · " + w + " waiting";
+    root.hidden = mode === "connect";
   }
 
   function renderBoard(){
@@ -665,14 +795,15 @@
     root.innerHTML = list.map(function(c){
       var unread = c.unread ? '<span class="chats-unread" aria-label="'+c.unread+' unread">'+c.unread+'</span>' : "";
       var ch = channelOf(c);
-      var cls = "chats-row" + (ch==="whatsapp" ? " is-wa" : " is-web") + (openIds.indexOf(c.id)!==-1 ? " is-open" : "");
+      var step = deskStep(c);
+      var cls = "chats-row chats-row-calm" + (ch==="whatsapp" ? " is-wa" : " is-web") + (openIds.indexOf(c.id)!==-1 ? " is-open" : "") + (c.unread ? " is-unread" : "");
       return '<button type="button" class="'+cls+'" data-id="'+esc(c.id)+'">'+
         custAvatar(c.firstName)+
-        '<div class="who">'+esc(c.firstName)+'</div>'+
+        '<div class="who">'+esc(c.firstName)+'<span class="ch-mini ch-mini-'+ch+'" title="'+esc(channelLabel(ch))+'"><span class="visually-hidden">'+esc(channelLabel(ch))+'</span>'+(ch==="whatsapp"?"WA":"Web")+'</span></div>'+
         '<span class="when">'+esc(relTime(c.messages[c.messages.length-1].at))+'</span>'+
         '<div class="preview">'+esc(lastText(c))+'</div>'+
         '<div class="badge-cell">'+unread+'</div>'+
-        '<div class="tags">'+channelChip(ch)+'<span class="chats-tag">'+esc(displayStage(c))+'</span>'+tagChips(c.tags)+'</div>'+
+        '<div class="tags"><span class="desk-pill desk-'+step+'">'+esc(deskLabel(step))+'</span></div>'+
         '</button>';
     }).join("");
   }
@@ -750,6 +881,7 @@
         '<div class="id"><h2>'+esc(c.firstName)+'</h2><p>'+channelChip(ch)+(c.whStage?'<span class="chats-tag">'+esc(displayStage(c))+'</span>':'')+'<span>'+esc(c.code)+' · '+esc(c.order)+'</span>'+tagChips(c.tags)+'</p></div>'+
         '<label class="visually-hidden" for="stage-'+esc(id)+'">Stage</label>'+
         '<select id="stage-'+esc(id)+'" data-stage-for="'+esc(id)+'">'+opts+'</select>'+
+        '<button type="button" class="chat-iconbtn chat-ticket-btn" data-ticket-toggle="'+esc(id)+'" aria-expanded="'+(ticketMobileOpen?"true":"false")+'" title="Ticket and quote">Ticket</button>'+
         '<button type="button" class="chat-iconbtn" data-details="'+esc(id)+'" aria-expanded="'+(det?"true":"false")+'" title="Details">i</button>'+
         '<button type="button" class="chat-iconbtn" data-close="'+esc(id)+'" title="Close">×</button>'+
       '</header>'+
@@ -846,8 +978,11 @@
     if(tools) tools.classList.toggle("hidden", mode!=="pipeline");
     if(inbox) inbox.classList.toggle("hidden", mode!=="inbox");
     if(connect) connect.classList.toggle("hidden", mode!=="connect");
-    var stats = document.getElementById("chats-stats");
-    if(stats) stats.classList.toggle("hidden", mode==="connect");
+    var gearBtn = document.getElementById("chats-gear-btn");
+    var gearMenu = document.getElementById("chats-gear-menu");
+    if(gearBtn) gearBtn.setAttribute("aria-expanded", gearOpen ? "true" : "false");
+    if(gearMenu) gearMenu.hidden = !gearOpen;
+    if(split) split.classList.toggle("is-on", splitMode);
     if(split) split.hidden = mode !== "inbox";
     var colorsWrap = document.querySelector(".chats-colors");
     if(colorsWrap) colorsWrap.hidden = mode === "connect";
@@ -860,11 +995,11 @@
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
-    document.querySelectorAll(".chats-chfilters [data-channel]").forEach(function(btn){
-      var on = btn.getAttribute("data-channel") === channelFilter;
-      btn.classList.toggle("is-on", on);
-      btn.setAttribute("aria-selected", on ? "true" : "false");
-    });
+    var chSel = document.getElementById("chats-channel");
+    if(chSel){
+      if(chSel.value !== channelFilter) chSel.value = channelFilter;
+      chSel.classList.toggle("is-filtered", channelFilter !== "all");
+    }
     applyTint();
     var stage = document.getElementById("chats-stage");
     var code = document.getElementById("chats-code");
@@ -889,6 +1024,7 @@
     renderBoard();
     renderList();
     renderPanes();
+    renderTicket();
     renderBadge();
     if(window.apexQuotes && window.apexQuotes.onChatsRender) window.apexQuotes.onChatsRender();
   }
@@ -1021,12 +1157,56 @@
         render();
       });
     });
-    document.querySelectorAll(".chats-chfilters [data-channel]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        channelFilter = btn.getAttribute("data-channel");
+    var chSel = document.getElementById("chats-channel");
+    if(chSel) chSel.addEventListener("change", function(){ channelFilter = chSel.value || "all"; render(); });
+    var gearBtn = document.getElementById("chats-gear-btn");
+    var gearMenu = document.getElementById("chats-gear-menu");
+    if(gearBtn && gearMenu){
+      gearBtn.addEventListener("click", function(e){
+        e.stopPropagation();
+        gearOpen = !gearOpen;
+        if(!gearOpen) colorsOpen = false;
         render();
       });
-    });
+      gearMenu.addEventListener("click", function(e){
+        e.stopPropagation();
+        var link = e.target.closest(".chats-connect-link");
+        if(link){ gearOpen = false; colorsOpen = false; }
+      });
+      document.addEventListener("click", function(){
+        if(!gearOpen) return;
+        gearOpen = false;
+        render();
+      });
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape" && gearOpen){ gearOpen = false; colorsOpen = false; render(); }
+      });
+    }
+    var ticket = document.getElementById("ticket-panel");
+    if(ticket){
+      ticket.addEventListener("click", function(e){
+        var close = e.target.closest("[data-ticket-close]");
+        if(close){ ticketMobileOpen = false; render(); return; }
+        var act = e.target.closest("[data-desk-action]");
+        if(act){ runDeskAction(byId(act.getAttribute("data-desk-chat")), act.getAttribute("data-desk-action")); return; }
+        var save = e.target.closest("[data-desk-save]");
+        if(save){
+          var sid = save.getAttribute("data-desk-save");
+          var c = byId(sid);
+          var area = ticket.querySelector('[data-desk-notes="'+sid+'"]');
+          if(c && area){ c.notes = area.value; persist(); render(); }
+          return;
+        }
+        var det = e.target.closest("[data-details]");
+        if(det){
+          var did = det.getAttribute("data-details");
+          detailsOn = !(detailsOn && focusId===did);
+          focusId = did;
+          ticketMobileOpen = false;
+          render();
+        }
+      });
+    }
     var tagSel = document.getElementById("chats-tag");
     if(tagSel) tagSel.addEventListener("change", function(){ tagFilter = tagSel.value; render(); });
     var colorsBtn = document.getElementById("chats-colors-btn");
@@ -1125,6 +1305,13 @@
       if(back){ mobileThread = false; openIds = []; focusId = null; render(); return; }
       var close = e.target.closest("[data-close]");
       if(close){ closeChat(close.getAttribute("data-close")); return; }
+      var tgl = e.target.closest("[data-ticket-toggle]");
+      if(tgl){
+        focusId = tgl.getAttribute("data-ticket-toggle");
+        ticketMobileOpen = !ticketMobileOpen;
+        render();
+        return;
+      }
       var details = e.target.closest("[data-details]");
       if(details){
         var id = details.getAttribute("data-details");
@@ -1170,8 +1357,12 @@
         var chat = byId(pane && pane.getAttribute("data-pane"));
         var q = QUICK.filter(function(x){ return x.id===quick.getAttribute("data-quick"); })[0];
         if(!chat || !q) return;
-        if(q.action==="link") sendPayment(chat);
-        else sendReply(chat, q.text);
+        var box = pane.querySelector(".chat-form textarea");
+        if(box){
+          box.value = q.text;
+          box.focus();
+          try{ box.setSelectionRange(box.value.length, box.value.length); }catch(err){}
+        }
         return;
       }
       var save = e.target.closest("[data-save-notes]");
