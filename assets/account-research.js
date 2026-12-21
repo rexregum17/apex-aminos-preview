@@ -196,6 +196,226 @@
     '</section>';
   }
 
+  /* Compound log: dots per compound along a Week / Month / Year timeline. Example data. */
+  var range = "month";
+  var tipId = null;
+  var DAY = 86400000;
+  var COMPOUNDS = [
+    {name:"BPC-157", spec:"5 mg", lot:"LOT-BPC-2517", color:"#0EA5E9"},
+    {name:"Retatrutide", spec:"10 mg", lot:"LOT-RET-2501", color:"#1E3A8A"},
+    {name:"NAD+", spec:"500 mg", lot:"LOT-NAD-2540", color:"#0F9D8A"}
+  ];
+  var HISTORY = [
+    ["2026-01-14","BPC-157","Received, checked against lab report","Lot label matches order"],
+    ["2026-02-10","NAD+","Stored at 2 to 8 C, sealed","Seal intact"],
+    ["2026-03-05","Retatrutide","Received, checked against lab report","Vials counted: 10 of 10"],
+    ["2026-03-24","BPC-157","Moved to lab freezer, kept dry","Label matches lot"],
+    ["2026-04-16","NAD+","Storage check, kept sealed","Seal intact"],
+    ["2026-05-12","BPC-157","Stored at -20 C, sealed","Label matches lot, seal intact"],
+    ["2026-06-03","Retatrutide","Checked outer box on arrival","Box sealed"],
+    ["2026-06-25","NAD+","Stored at 2 to 8 C, sealed","Vials counted: 10 of 10"],
+    ["2026-07-15","BPC-157","Stability check, stored at -20 C, sealed","Seal intact"],
+    ["2026-08-06","Retatrutide","Received, checked against lab report","Lot label matches order"],
+    ["2026-08-27","NAD+","Storage check, kept sealed","Label matches lot"],
+    ["2026-09-17","BPC-157","Stored at -20 C, sealed","Vials counted: 10 of 10"],
+    ["2026-10-08","Retatrutide","Checked seal and lot label on arrival","Seal intact"],
+    ["2026-10-29","NAD+","Stored at 2 to 8 C, sealed","Seal intact"],
+    ["2026-11-12","BPC-157","Moved to lab freezer, kept dry","Label matches lot"],
+    ["2026-12-03","Retatrutide","Shipped by supplier","Lot assigned at packing"]
+  ];
+  function dayNum(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||""));
+    if(!m) return NaN;
+    return Date.UTC(+m[1], +m[2]-1, +m[3]) / DAY;
+  }
+  function isoOf(n){ return new Date(n*DAY).toISOString().slice(0,10); }
+  function fmtDayN(n, withYear){
+    return new Date(n*DAY).toLocaleDateString("en-US", withYear ? {month:"short", day:"numeric", year:"numeric", timeZone:"UTC"} : {month:"short", day:"numeric", timeZone:"UTC"});
+  }
+  function compIndex(item, lot){
+    for(var i=0;i<COMPOUNDS.length;i++) if(COMPOUNDS[i].name===item || COMPOUNDS[i].lot===lot) return i;
+    return -1;
+  }
+  function compoundPoints(){
+    var pts = [];
+    HISTORY.forEach(function(h, i){
+      var ci = compIndex(h[1], "");
+      pts.push({id:"h"+i, day:dayNum(h[0]), ci:ci, lot:COMPOUNDS[ci].lot, note:h[2], obs:h[3], status:"Logged", history:true});
+    });
+    state.logs.forEach(function(l){
+      if(l.status==="Due") return;
+      var ci = compIndex(l.item, l.lot);
+      if(ci < 0) return;
+      var d = dayNum(l.date);
+      if(!isFinite(d)) return;
+      pts.push({id:String(l.id), day:d, ci:ci, lot:l.lot, note:l.note, obs:l.obs, status:l.status, history:false});
+    });
+    return pts;
+  }
+  function latestDay(pts){
+    var end = dayNum("2026-12-21");
+    pts.forEach(function(p){ if(!p.history && p.day > end) end = p.day; });
+    return end;
+  }
+  function rangeInfo(pts){
+    var end = latestDay(pts);
+    if(range==="week"){
+      var s = end - 6;
+      var ticks = [];
+      for(var d=s; d<=end; d++) ticks.push([d, fmtDayN(d)]);
+      return {start:s-0.5, end:end+0.5, ticks:ticks, label:fmtDayN(s)+" to "+fmtDayN(end, true)};
+    }
+    if(range==="year"){
+      var t = [];
+      for(var m=0;m<12;m++) t.push([Date.UTC(2026,m,1)/DAY, new Date(Date.UTC(2026,m,1)).toLocaleDateString("en-US",{month:"short", timeZone:"UTC"})]);
+      return {start:Date.UTC(2026,0,1)/DAY - 4, end:Math.max(Date.UTC(2026,11,31)/DAY, end) + 4, ticks:t, label:"Jan to Dec 2026", monthStart:true};
+    }
+    var ms = dayNum("2026-11-28"), me = Math.max(dayNum("2026-12-21"), end);
+    var tk = [[ms,"Nov 28"],[dayNum("2026-12-05"),"Dec 5"],[dayNum("2026-12-12"),"Dec 12"],[dayNum("2026-12-19"),"Dec 19"]];
+    if(me > dayNum("2026-12-21")) tk.push([me, fmtDayN(me)]);
+    return {start:ms-1.5, end:me+1.5, ticks:tk, label:fmtDayN(ms)+" to "+fmtDayN(me, true)};
+  }
+  function compoundChart(w, h, small){
+    var pts = compoundPoints();
+    var ri = rangeInfo(pts);
+    var L = small ? 78 : 92, R = small ? 12 : 18, T = 14, B = 30;
+    var lanes = COMPOUNDS.length;
+    function X(d){ return L + (w-L-R) * (d - ri.start) / (ri.end - ri.start); }
+    var laneH = (h-T-B)/lanes;
+    function LY(i){ return T + laneH*i + laneH/2; }
+    var g = "";
+    COMPOUNDS.forEach(function(c, i){
+      var y = LY(i);
+      g += '<rect x="'+L+'" y="'+(T+laneH*i+3).toFixed(1)+'" width="'+(w-L-R)+'" height="'+(laneH-6).toFixed(1)+'" rx="8" fill="'+(i%2?'#fafafa':'#f6f8f9')+'"/>'+
+        '<circle cx="12" cy="'+y.toFixed(1)+'" r="5" fill="'+c.color+'"/>'+
+        '<text x="24" y="'+(y+4).toFixed(1)+'" font-size="'+(small?11:12)+'" fill="#3d4043">'+esc(c.name)+'</text>';
+    });
+    var xl = "";
+    ri.ticks.forEach(function(t, i){
+      var x = X(ri.monthStart ? t[0] + 14 : t[0]);
+      if(ri.monthStart && small && i%2===1) return;
+      xl += '<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+T+'" y2="'+(h-B)+'" stroke="#e6e6e4" stroke-dasharray="2 4"/>'+
+        '<text x="'+x.toFixed(1)+'" y="'+(h-9)+'" text-anchor="middle" font-size="'+(small?10:11)+'" fill="#6b6e72">'+esc(t[1])+'</text>';
+    });
+    var vis = pts.filter(function(p){ return p.day >= ri.start && p.day <= ri.end; });
+    var groups = {};
+    vis.forEach(function(p){ var k = p.ci+"|"+p.day; (groups[k] = groups[k] || []).push(p); });
+    var dots = "";
+    vis.forEach(function(p){
+      var c = COMPOUNDS[p.ci];
+      var grp = groups[p.ci+"|"+p.day];
+      var off = (grp.indexOf(p) - (grp.length-1)/2) * 13;
+      var x = X(p.day) + off, y = LY(p.ci);
+      var r = small ? 6.5 : 7;
+      dots += '<g class="rl-cl-dot" tabindex="0" role="button" data-cl-dot="'+esc(p.id)+'" aria-label="'+esc(c.name+' '+c.spec+', '+p.lot+', '+fmtDayN(p.day, true)+', '+p.note)+'">'+
+        '<circle class="hit" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r+9)+'" fill="transparent"/>'+
+        '<circle class="dot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c.color+'" stroke="#fff" stroke-width="2.5"/>'+
+        '</g>';
+    });
+    return {svg:'<svg class="rl-chart rl-cl-svg" viewBox="0 0 '+w+' '+h+'" role="group" aria-label="Compound log chart, '+esc(range)+' view, example data" font-family="Inter Tight, sans-serif">'+
+      g + xl + '<line x1="'+L+'" x2="'+(w-R)+'" y1="'+(h-B)+'" y2="'+(h-B)+'" stroke="#dcdcd9"/>' + dots + '</svg>',
+      count: vis.length, label: ri.label};
+  }
+  function tipHtml(id){
+    var p = null;
+    compoundPoints().forEach(function(q){ if(q.id===id) p = q; });
+    if(!p) return "";
+    var c = COMPOUNDS[p.ci];
+    var what = p.note + (p.obs ? " · " + p.obs : "");
+    return '<div class="t-hd"><i style="background:'+c.color+'"></i><b>'+esc(c.name)+' · '+esc(c.spec)+'</b></div>'+
+      '<div class="t-row"><span>'+esc(p.lot)+'</span><span>'+esc(fmtDayN(p.day, true))+'</span></div>'+
+      '<div class="t-note">'+esc(what)+'</div>'+
+      (p.status && p.status!=="Logged" ? '<div class="t-st">'+esc(p.status)+'</div>' : '');
+  }
+  function compoundCard(small){
+    var ch = small ? compoundChart(330, 236, true) : compoundChart(520, 262, false);
+    var seg = [["week","Week"],["month","Month"],["year","Year"]].map(function(s){
+      return '<button type="button" class="rl-seg-b'+(range===s[0]?' on':'')+'" data-rl-range="'+s[0]+'" aria-pressed="'+(range===s[0])+'">'+s[1]+'</button>';
+    }).join("");
+    var legend = COMPOUNDS.map(function(c){ return '<span><i style="background:'+c.color+'"></i>'+esc(c.name)+'</span>'; }).join("");
+    return '<section class="rl-card rl-compound" id="rl-compound">'+
+      '<div class="rl-hd"><div><h2>Compound log</h2><div class="rl-sub">Logged entries by timeframe. <span class="ex">Example data</span></div></div>'+
+      '<div class="rl-seg" role="group" aria-label="Timeframe">'+seg+'</div></div>'+
+      '<div class="rl-cl-meta"><span id="rl-cl-range">'+esc(ch.label)+'</span><span>'+ch.count+' logged</span></div>'+
+      '<div class="rl-cl-plot" id="rl-cl-plot">'+ ch.svg + '<div class="rl-tip" id="rl-tip" role="status" hidden></div></div>'+
+      '<div class="rl-legend rl-cl-legend">'+legend+'<span class="hint">'+(small?'Tap a dot to see what it was':'Hover over a dot to see what it was')+'</span></div>'+
+    '</section>';
+  }
+  function placeTip(dot){
+    var plot = document.getElementById("rl-cl-plot");
+    var tip = document.getElementById("rl-tip");
+    if(!plot || !tip || !dot) return;
+    var id = dot.getAttribute("data-cl-dot");
+    tip.innerHTML = tipHtml(id);
+    tip.hidden = false;
+    var pr = plot.getBoundingClientRect();
+    var c = dot.querySelector(".dot");
+    var cr = c.getBoundingClientRect();
+    var cx = cr.left + cr.width/2 - pr.left, cy = cr.top + cr.height/2 - pr.top;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = Math.max(4, Math.min(pr.width - tw - 4, cx - tw/2));
+    var top = cy - th - 14;
+    var below = false;
+    if(top < 2){ top = cy + 14; below = true; }
+    if(top + th > pr.height + 24) top = Math.max(2, pr.height + 24 - th);
+    tip.style.left = left.toFixed(1)+"px";
+    tip.style.top = top.toFixed(1)+"px";
+    tip.classList.toggle("below", below);
+    plot.querySelectorAll(".rl-cl-dot.is-active").forEach(function(d){ d.classList.remove("is-active"); });
+    dot.classList.add("is-active");
+    tipId = id;
+  }
+  function hideTip(){
+    var tip = document.getElementById("rl-tip");
+    if(tip) tip.hidden = true;
+    var plot = document.getElementById("rl-cl-plot");
+    if(plot) plot.querySelectorAll(".rl-cl-dot.is-active").forEach(function(d){ d.classList.remove("is-active"); });
+    tipId = null;
+  }
+  var tipBound = false;
+  function bindTips(){
+    if(tipBound) return;
+    tipBound = true;
+    document.addEventListener("pointerover", function(e){
+      if(e.pointerType && e.pointerType!=="mouse") return;
+      var d = e.target.closest && e.target.closest(".rl-cl-dot");
+      if(d) placeTip(d);
+    });
+    document.addEventListener("pointerout", function(e){
+      if(e.pointerType && e.pointerType!=="mouse") return;
+      var d = e.target.closest && e.target.closest(".rl-cl-dot");
+      if(!d) return;
+      var to = e.relatedTarget;
+      if(to && to.closest && (to.closest(".rl-cl-dot")===d || to.closest("#rl-tip"))) return;
+      hideTip();
+    });
+    document.addEventListener("focusin", function(e){
+      var d = e.target.closest && e.target.closest(".rl-cl-dot");
+      if(d) placeTip(d);
+    });
+    document.addEventListener("focusout", function(e){
+      var d = e.target.closest && e.target.closest(".rl-cl-dot");
+      if(d) hideTip();
+    });
+    document.addEventListener("click", function(e){
+      var d = e.target.closest && e.target.closest(".rl-cl-dot");
+      if(d){
+        if(tipId === d.getAttribute("data-cl-dot")) hideTip(); else placeTip(d);
+        return;
+      }
+      if(tipId && !(e.target.closest && e.target.closest("#rl-tip"))) hideTip();
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key==="Escape" && tipId) hideTip();
+      if((e.key==="Enter" || e.key===" ") && e.target.closest && e.target.closest(".rl-cl-dot")){
+        e.preventDefault();
+        var d = e.target.closest(".rl-cl-dot");
+        if(tipId === d.getAttribute("data-cl-dot")) hideTip(); else placeTip(d);
+      }
+    });
+    window.addEventListener("scroll", function(){ if(tipId) hideTip(); }, {passive:true});
+  }
+
   function photoCard(){
     var extra = state.photos.map(function(p, i){
       return '<figure><img src="'+esc(p.src)+'" alt="Lot photo added in this preview"><span class="rl-tag">Added</span><figcaption><b>'+esc(p.label)+'</b><span>Preview only</span></figcaption></figure>';
@@ -297,16 +517,20 @@
 
   function render(main, c, small){
     ctx = c;
+    if(typeof small !== "boolean") small = ctx.small ? ctx.small() : window.innerWidth <= 720;
     if(!state) load();
     main.innerHTML =
       '<div class="rl" id="rl">'+
       '<div class="rl-ruo"><span>For research use only. Not for human consumption. Personal tracking only, not medical guidance.</span><span class="ex">Example data</span></div>'+
       hero() +
-      '<div class="rl-grid">'+ weightCard(small) + photoCard() +'</div>'+
+      '<div class="rl-grid rl-charts">'+ weightCard(small) + compoundCard(small) +'</div>'+
+      '<div class="rl-photorow">'+ photoCard() +'</div>'+
       schedule() +
       '<div class="rl-two">'+ timeline() + linked() +'</div>'+
       '<p class="rl-toast" id="rl-toast" role="status" aria-live="polite" hidden></p>'+
       '</div>';
+    tipId = null;
+    bindTips();
   }
   function rerender(keepScroll){
     var y = window.scrollY;
@@ -376,8 +600,13 @@
   }
 
   function onClick(e){
-    var t = e.target.closest("[data-rl], [data-rl-mark], [data-rl-filter], [data-rl-view]");
+    var t = e.target.closest("[data-rl], [data-rl-mark], [data-rl-filter], [data-rl-view], [data-rl-range]");
     if(!t || !ctx) return;
+    if(t.hasAttribute("data-rl-range")){
+      range = t.getAttribute("data-rl-range");
+      rerender();
+      return;
+    }
     if(t.hasAttribute("data-rl-filter")){
       filter = t.getAttribute("data-rl-filter");
       rerender();

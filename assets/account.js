@@ -525,7 +525,7 @@
       go(a.getAttribute("data-go"));
     });
     main.addEventListener("click", function(e){
-      if(currentView==="research" && window.RelayResearch && e.target.closest("[data-rl], [data-rl-mark], [data-rl-filter], [data-rl-view]")){ e.preventDefault(); window.RelayResearch.onClick(e); return; }
+      if(currentView==="research" && window.RelayResearch && e.target.closest("[data-rl], [data-rl-mark], [data-rl-filter], [data-rl-view], [data-rl-range]")){ e.preventDefault(); window.RelayResearch.onClick(e); return; }
       var back = e.target.closest("[data-go]");
       if(back){ e.preventDefault(); go(back.getAttribute("data-go")); return; }
       var open = e.target.closest("[data-open-order]");
