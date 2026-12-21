@@ -264,3 +264,31 @@ body.is-account.is-research .acct-nav,body.is-account.is-research .acct-main,bod
   .rl-vpic .rl-vlbl.sm{font-size:9.5px}
   .rl-vpic .rl-vlbl.xs{font-size:8px}
 }
+/* Long names wrap onto two lines on the label instead of being cut off */
+.rl-vlbl.fit,.rl-vlbl.fit2{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.05;max-width:30%}
+.rl-vlbl.fit{font-size:10px}
+.rl-vlbl.fit2{font-size:8.5px}
+.rl-pk-prev .rl-vlbl.fit,.rl-pk-prev .rl-vlbl.fit2{max-width:32%}
+.rl-pk-prev .rl-vlbl.fit{font-size:11px}
+.rl-pk-prev .rl-vlbl.fit2{font-size:9px}
+.rl-pk-prev .rl-vlbl.sm{font-size:11.5px}
+@media (max-width:720px){
+  .rl-vpic .rl-vlbl.fit{font-size:8.5px}
+  .rl-vpic .rl-vlbl.fit2{font-size:7.5px}
+  .rl-pk-prev .rl-vlbl{font-size:10px}
+  .rl-pk-prev .rl-vlbl.sm{font-size:8px}
+  .rl-pk-prev .rl-vlbl.xs{font-size:7px}
+  .rl-pk-prev .rl-vlbl.fit{font-size:7.5px}
+  .rl-pk-prev .rl-vlbl.fit2{font-size:6.5px}
+  /* Keep the whole picker, including Close, on one phone screen */
+  .rl-pickmodal h2{margin-bottom:4px}
+  .rl-picker .rl-form-note{margin-bottom:8px}
+  .rl-pk-top{margin-bottom:10px}
+  .rl-pk-h{margin-bottom:6px}
+  .rl-pick{padding:3px 3px 4px;gap:2px}
+  .rl-pick img{aspect-ratio:2/1}
+  .rl-chips{margin-bottom:7px}
+  .rl-pk-add{margin-top:10px;height:44px}
+  .rl-pk-foot{margin-top:8px !important}
+  .rl-pickmodal #acct-modal-close{margin-top:8px}
+}

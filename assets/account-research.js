@@ -444,7 +444,12 @@
     ];
   }
   function vialPic(color, name, cls){
-    var fs = name.length > 10 ? " xs" : name.length > 6 ? " sm" : "";
+    var fs = "";
+    if(name.length > 8){
+      fs = " fit";
+      var longest = name.split(/[\s\-\/+.]+/).reduce(function(m,w){ return Math.max(m,w.length); }, 0);
+      if(longest > 8) fs = " fit2";
+    }
     return '<div class="rl-vpic'+(cls?' '+cls:'')+'"><img src="assets/vials/vial-'+esc(capOf(color).id)+'.webp" alt="Blank label vial with a '+esc(capOf(color).name.toLowerCase())+' cap">'+
       '<span class="rl-vlbl'+fs+'">'+esc(name)+'</span></div>';
   }
