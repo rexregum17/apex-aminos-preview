@@ -1,5 +1,5 @@
 /* Preview mockup only. Customer portal Research log tab (free bonus).
-   Sample logs, weights and photos are example data. Entries are saved on this device only,
+   Sample logs, weights and vials are example data. Entries are saved on this device only,
    and demo links skip saving. Nothing is sent or uploaded. */
 (function(){
   var KEY = "apexCustomerResearch";
@@ -42,6 +42,8 @@
       ],
       marked: {},
       photos: [],
+      shelf: seedShelf(),
+      vseq: 1,
       seq: 1
     };
   }
@@ -58,6 +60,7 @@
         state.marked = s.marked || {};
         state.photos = Array.isArray(s.photos) ? s.photos : [];
         state.seq = s.seq || 1;
+        if(Array.isArray(s.shelf)){ state.shelf = s.shelf; state.vseq = s.vseq || 1; }
       }
     }catch(e){}
   }
@@ -416,21 +419,126 @@
     window.addEventListener("scroll", function(){ if(tipId) hideTip(); }, {passive:true});
   }
 
-  function photoCard(){
-    var extra = state.photos.map(function(p, i){
-      return '<figure><img src="'+esc(p.src)+'" alt="Lot photo added in this preview"><span class="rl-tag">Added</span><figcaption><b>'+esc(p.label)+'</b><span>Preview only</span></figcaption></figure>';
+  /* Vial shelf: pick a cap color and a name. No uploads. */
+  var CAPS = [
+    {id:"blue", name:"Blue", dot:"#3FB6DC"},
+    {id:"navy", name:"Navy", dot:"#23408E"},
+    {id:"teal", name:"Teal", dot:"#1FA39A"},
+    {id:"green", name:"Green", dot:"#4CAF50"},
+    {id:"purple", name:"Purple", dot:"#7E4BC4"},
+    {id:"red", name:"Red", dot:"#C8323C"},
+    {id:"orange", name:"Orange", dot:"#E07B2A"},
+    {id:"charcoal", name:"Charcoal", dot:"#3A3D40"}
+  ];
+  var PRESET_NAMES = ["BPC-157","Retatrutide","NAD+","TB-500","GHK-Cu","CJC-1295","Ipamorelin"];
+  var pick = {color:"purple", name:"", editId:null};
+  function capOf(id){
+    for(var i=0;i<CAPS.length;i++) if(CAPS[i].id===id) return CAPS[i];
+    return CAPS[0];
+  }
+  function seedShelf(){
+    return [
+      {id:"v1", color:"blue", name:"BPC-157", lot:"LOT-BPC-2517", date:"2026-11-28", note:"Received"},
+      {id:"v2", color:"navy", name:"Retatrutide", lot:"LOT-RET-2501", date:"", note:"In transit"},
+      {id:"v3", color:"teal", name:"NAD+", lot:"LOT-NAD-2540", date:"", note:"Packed"}
+    ];
+  }
+  function vialPic(color, name, cls){
+    var fs = name.length > 10 ? " xs" : name.length > 6 ? " sm" : "";
+    return '<div class="rl-vpic'+(cls?' '+cls:'')+'"><img src="assets/vials/vial-'+esc(capOf(color).id)+'.webp" alt="Blank label vial with a '+esc(capOf(color).name.toLowerCase())+' cap">'+
+      '<span class="rl-vlbl'+fs+'">'+esc(name)+'</span></div>';
+  }
+  function shelfCard(){
+    var shelf = state.shelf || [];
+    var cards = shelf.map(function(v){
+      var c = capOf(v.color);
+      var meta = (v.lot ? esc(v.lot) : "Added by you") + (v.date ? " · " + esc(fmtShort(v.date)) : "");
+      return '<article class="rl-vcard" data-vial-id="'+esc(v.id)+'">'+
+        vialPic(v.color, v.name) +
+        '<div class="rl-vbody"><b class="rl-vname">'+esc(v.name)+'</b>'+
+        '<span class="rl-vcap"><i style="background:'+c.dot+'"></i>'+esc(c.name)+' cap</span>'+
+        '<span class="rl-vmeta">'+meta+(v.note ? ' · '+esc(v.note) : '')+'</span>'+
+        '<div class="rl-vacts"><button type="button" class="rl-vbtn" data-vial-edit="'+esc(v.id)+'">Edit</button>'+
+        '<button type="button" class="rl-vbtn" data-vial-remove="'+esc(v.id)+'" aria-label="Remove '+esc(v.name)+'">Remove</button></div></div>'+
+      '</article>';
     }).join("");
-    return '<section class="rl-card rl-photo">'+
-      '<div class="rl-hd"><h2>Lot photo log</h2><span class="ex">Example data</span></div>'+
-      '<div class="rl-sub">Photo check-ins of LOT-BPC-2517 over time: label, seal and storage.</div>'+
-      '<div class="rl-ph">'+
-        '<figure><img src="assets/vial-bpc-157.webp" alt="BPC-157 vial at start"><span class="rl-tag">Start</span><figcaption><b>Nov 28</b><span>Received</span></figcaption></figure>'+
-        '<figure><img src="assets/lab.jpg" alt="Lab check at week 6" style="object-position:62% center"><span class="rl-tag">Week 6</span><figcaption><b>Dec 8</b><span>Lab check</span></figcaption></figure>'+
-        '<figure><img src="assets/hero-1.jpg" alt="BPC-157 vial, current" style="object-position:80% center"><span class="rl-tag">Current</span><figcaption><b>Dec 15</b><span>Seal intact</span></figcaption></figure>'+
-        extra +
-      '</div>'+
-      '<label class="rl-btn ghost sm rl-addphoto">+ Add photo<input type="file" accept="image/*" data-rl-photo hidden></label>'+
+    var add = '<button type="button" class="rl-vcard rl-vadd" data-rl="pick-vial"><span class="plus">+</span><span>Pick a vial</span></button>';
+    return '<section class="rl-card rl-shelf" id="rl-shelf">'+
+      '<div class="rl-hd"><div><h2>Vial shelf</h2><div class="rl-sub">Pick a cap color and name. No uploads needed. <span class="ex">Example data</span></div></div>'+
+      '<button type="button" class="rl-btn sm" data-rl="pick-vial">+ Pick a vial</button></div>'+
+      '<div class="rl-vgrid">'+ cards + add +'</div>'+
     '</section>';
+  }
+  function pickerHtml(){
+    var grid = CAPS.map(function(c){
+      var on = pick.color===c.id;
+      return '<button type="button" class="rl-pick'+(on?' on':'')+'" data-vial-color="'+c.id+'" aria-pressed="'+on+'">'+
+        '<img src="assets/vials/vial-'+c.id+'.webp" alt="'+esc(c.name)+' cap vial"><span><i style="background:'+c.dot+'"></i>'+esc(c.name)+'</span></button>';
+    }).join("");
+    var chips = PRESET_NAMES.map(function(n){
+      return '<button type="button" class="rl-chip'+(pick.name===n?' on':'')+'" data-vial-name="'+esc(n)+'">'+esc(n)+'</button>';
+    }).join("");
+    chips += '<button type="button" class="rl-chip rl-chip-custom'+(pick.name && PRESET_NAMES.indexOf(pick.name)===-1?' on':'')+'" data-vial-custom="1">Custom</button>';
+    return '<form id="rl-vial-form" class="rl-form rl-picker">'+
+      '<p class="rl-form-note">Just pick and go. No uploads needed.</p>'+
+      '<div class="rl-pk-top"><div class="rl-pk-prev" id="rl-pk-prev">'+vialPic(pick.color, pick.name || "Name")+'</div>'+
+      '<div class="rl-pk-step"><div class="rl-pk-h"><span>1</span>Pick a cap color</div><div class="rl-pickgrid">'+grid+'</div></div></div>'+
+      '<div class="rl-pk-step"><div class="rl-pk-h"><span>2</span>Pick a name or type your own</div>'+
+      '<div class="rl-chips" id="rl-name-chips">'+chips+'</div>'+
+      '<input id="rl-v-name" type="text" maxlength="22" placeholder="Type any name..." value="'+esc(pick.name)+'" autocomplete="off" aria-label="Vial name"></div>'+
+      '<button type="submit" class="rl-btn cyan rl-pk-add">'+(pick.editId ? "Save vial" : "Add to shelf")+'</button>'+
+      '<p class="rl-form-note rl-pk-foot">Saved on this device only. Nothing is sent or uploaded.</p>'+
+      '</form>';
+  }
+  function openPicker(editId){
+    pick.editId = editId || null;
+    if(editId){
+      (state.shelf||[]).forEach(function(v){ if(v.id===editId){ pick.color = v.color; pick.name = v.name; } });
+    }else{
+      pick.color = "purple"; pick.name = "";
+    }
+    modal(editId ? "Edit vial" : "Pick a vial", pickerHtml());
+    var card = document.querySelector("#acct-modal .acct-modal-card");
+    if(card) card.classList.add("rl-pickmodal");
+  }
+  function refreshPicker(){
+    var prev = document.getElementById("rl-pk-prev");
+    if(prev) prev.innerHTML = vialPic(pick.color, pick.name || "Name");
+    document.querySelectorAll("[data-vial-color]").forEach(function(b){
+      var on = b.getAttribute("data-vial-color")===pick.color;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+    document.querySelectorAll("[data-vial-name]").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-vial-name")===pick.name);
+    });
+    var cu = document.querySelector("[data-vial-custom]");
+    if(cu) cu.classList.toggle("on", !!pick.name && PRESET_NAMES.indexOf(pick.name)===-1);
+  }
+  var modalBound = false;
+  function bindModal(){
+    if(modalBound) return;
+    modalBound = true;
+    var m = document.getElementById("acct-modal");
+    if(!m) return;
+    m.addEventListener("click", function(e){
+      var c = e.target.closest("[data-vial-color]");
+      if(c){ pick.color = c.getAttribute("data-vial-color"); refreshPicker(); return; }
+      if(e.target.closest("[data-vial-custom]")){
+        var ci = document.getElementById("rl-v-name");
+        if(ci){ ci.focus(); ci.select(); }
+        return;
+      }
+      var n = e.target.closest("[data-vial-name]");
+      if(n){
+        pick.name = n.getAttribute("data-vial-name");
+        var inp = document.getElementById("rl-v-name");
+        if(inp) inp.value = pick.name;
+        refreshPicker();
+      }
+    });
+    m.addEventListener("input", function(e){
+      if(e.target && e.target.id==="rl-v-name"){ pick.name = e.target.value.trim(); refreshPicker(); }
+    });
   }
 
   function schedule(){
@@ -524,13 +632,14 @@
       '<div class="rl-ruo"><span>For research use only. Not for human consumption. Personal tracking only, not medical guidance.</span><span class="ex">Example data</span></div>'+
       hero() +
       '<div class="rl-grid rl-charts">'+ weightCard(small) + compoundCard(small) +'</div>'+
-      '<div class="rl-photorow">'+ photoCard() +'</div>'+
+      '<div class="rl-photorow">'+ shelfCard() +'</div>'+
       schedule() +
       '<div class="rl-two">'+ timeline() + linked() +'</div>'+
       '<p class="rl-toast" id="rl-toast" role="status" aria-live="polite" hidden></p>'+
       '</div>';
     tipId = null;
     bindTips();
+    bindModal();
   }
   function rerender(keepScroll){
     var y = window.scrollY;
@@ -545,6 +654,8 @@
   }
 
   function modal(title, html){
+    var card = document.querySelector("#acct-modal .acct-modal-card");
+    if(card) card.classList.remove("rl-pickmodal");
     ctx.openModal(title, html);
   }
 
@@ -600,11 +711,24 @@
   }
 
   function onClick(e){
-    var t = e.target.closest("[data-rl], [data-rl-mark], [data-rl-filter], [data-rl-view], [data-rl-range]");
+    var t = e.target.closest("[data-rl], [data-rl-mark], [data-rl-filter], [data-rl-view], [data-rl-range], [data-vial-edit], [data-vial-remove]");
     if(!t || !ctx) return;
     if(t.hasAttribute("data-rl-range")){
       range = t.getAttribute("data-rl-range");
       rerender();
+      return;
+    }
+    if(t.hasAttribute("data-vial-edit")){
+      openPicker(t.getAttribute("data-vial-edit"));
+      return;
+    }
+    if(t.hasAttribute("data-vial-remove")){
+      var rid = t.getAttribute("data-vial-remove");
+      var gone = "";
+      state.shelf = (state.shelf||[]).filter(function(v){ if(v.id===rid){ gone = v.name; return false; } return true; });
+      save();
+      rerender();
+      toastMsg((gone ? gone + " removed" : "Vial removed") + " from your shelf. Saved on this device only.");
       return;
     }
     if(t.hasAttribute("data-rl-filter")){
@@ -631,7 +755,8 @@
       return;
     }
     var a = t.getAttribute("data-rl");
-    if(a==="log-entry") entryForm();
+    if(a==="pick-vial") openPicker(null);
+    else if(a==="log-entry") entryForm();
     else if(a==="log-weight") weightForm();
     else if(a==="csv") exportCsv();
     else if(a==="pdf") window.print();
@@ -651,6 +776,27 @@
       filter = "all";
       rerender();
       toastMsg("Entry saved on this device only. Nothing was sent.");
+      return true;
+    }
+    if(f.id==="rl-vial-form"){
+      e.preventDefault();
+      var inp = document.getElementById("rl-v-name");
+      var nm = (inp ? inp.value : pick.name).trim();
+      if(!nm){
+        if(inp){ inp.focus(); inp.classList.add("is-bad"); }
+        return true;
+      }
+      if(!state.shelf) state.shelf = seedShelf();
+      if(pick.editId){
+        state.shelf.forEach(function(v){ if(v.id===pick.editId){ v.color = pick.color; v.name = nm; } });
+      }else{
+        state.shelf.push({id:"n"+(++state.vseq), color:pick.color, name:nm, lot:"", date:"2026-12-21", note:""});
+      }
+      save();
+      ctx.closeModal();
+      rerender();
+      toastMsg(nm + (pick.editId ? " updated" : " added") + " on your vial shelf. Saved on this device only.");
+      pick.editId = null;
       return true;
     }
     if(f.id==="rl-weight-form"){
@@ -675,21 +821,7 @@
   }
 
   function onChange(e){
-    var inp = e.target.closest("[data-rl-photo]");
-    if(!inp || !ctx) return;
-    var file = inp.files && inp.files[0];
-    if(!file){
-      modal("Add photo", '<p>Preview only. Nothing is uploaded.</p>');
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function(){
-      state.photos.push({src:String(reader.result), label:fmtShort("2026-12-21")});
-      save();
-      rerender();
-      toastMsg("Photo added as a local preview. Preview only. Nothing is uploaded.");
-    };
-    reader.readAsDataURL(file);
+    /* Photo uploads were removed. The vial shelf uses picked cap colors only. */
   }
 
   window.RelayResearch = {
