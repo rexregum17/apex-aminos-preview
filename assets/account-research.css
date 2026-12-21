@@ -292,3 +292,7 @@ body.is-account.is-research .acct-nav,body.is-account.is-research .acct-main,bod
   .rl-pk-foot{margin-top:8px !important}
   .rl-pickmodal #acct-modal-close{margin-top:8px}
 }
+/* Names never get cut off with "...": they wrap onto a second line on the label */
+.rl-vlbl{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.05}
+.rl-pk-prev .rl-vpic[data-n="6"] .rl-vlbl{font-size:12px}
+@media (max-width:720px){ .rl-pk-prev .rl-vpic[data-n="6"] .rl-vlbl{font-size:8px} }
