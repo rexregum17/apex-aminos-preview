@@ -38,6 +38,7 @@
     if(demoParam==="chat") hash = hash || "chat";
     if(demoParam==="addresses") hash = hash || "addresses";
     if(demoParam==="pricing") hash = hash || "pricing";
+    if(demoParam==="research") hash = hash || "research";
     demo = !!demoParam || params.get("freeze")==="1";
     if(demo) previewNow = Date.parse("2026-12-01T14:01:00-05:00");
     return demo;
@@ -408,6 +409,7 @@
       var on = (view==="orders"||view==="order") && go==="orders";
       if(view==="addresses" && go==="addresses") on = true;
       if(view==="pricing" && go==="pricing") on = true;
+      if(view==="research" && go==="research") on = true;
       if((view==="chat"||view==="reorder") && go==="chat") on = true;
       a.classList.toggle("is-on", !!on);
     });
@@ -415,14 +417,34 @@
     if(session) who.textContent = session.name;
   }
 
+  function renderResearch(){
+    var main = document.getElementById("acct-main");
+    document.body.classList.add("is-research");
+    if(window.RelayResearch){
+      window.RelayResearch.render(main, {
+        main: main,
+        demo: demo,
+        orders: orders,
+        stage: customerStage,
+        statusLabel: statusLabel,
+        histAt: histAt,
+        openModal: openModal,
+        closeModal: closeModal,
+        small: function(){ return window.innerWidth <= 720; }
+      });
+    }
+  }
+
   function render(){
     if(!session){ renderGate(); return; }
+    document.body.classList.toggle("is-research", currentView==="research");
     setNav(currentView);
     if(currentView==="order") renderOrder(currentOrderId);
     else if(currentView==="chat") renderChat({});
     else if(currentView==="reorder") renderChat({reordered:true});
     else if(currentView==="addresses") renderAddresses();
     else if(currentView==="pricing") renderPricing();
+    else if(currentView==="research") renderResearch();
     else if(currentView==="addr-edit") renderAddrEdit(currentOrderId);
     else renderOrders();
   }
@@ -437,6 +459,7 @@
       else if(view==="chat") h = "chat";
       else if(view==="addresses" || view==="addr-edit") h = "addresses";
       else if(view==="pricing") h = "pricing";
+      else if(view==="research") h = "research";
       if(location.hash.replace(/^#/,"")!==h) history.replaceState(null,"","#"+h);
     }
     render();
@@ -465,6 +488,7 @@
     if(demoParam==="chat") hash = hash || "chat";
     if(demoParam==="addresses") hash = hash || "addresses";
     if(demoParam==="pricing") hash = hash || "pricing";
+    if(demoParam==="research") hash = hash || "research";
     if(demoParam==="account" || demoParam==="orders") hash = hash || "orders";
     var base = hash.split(/[=\/]/)[0];
     if(base==="order"){
@@ -486,6 +510,7 @@
     }else if(base==="chat") currentView = "chat";
     else if(base==="addresses") currentView = "addresses";
     else if(base==="pricing") currentView = "pricing";
+    else if(base==="research") currentView = "research";
     else currentView = "orders";
     render();
   }
@@ -500,6 +525,7 @@
       go(a.getAttribute("data-go"));
     });
     main.addEventListener("click", function(e){
+      if(currentView==="research" && window.RelayResearch && e.target.closest("[data-rl], [data-rl-mark], [data-rl-filter], [data-rl-view]")){ e.preventDefault(); window.RelayResearch.onClick(e); return; }
       var back = e.target.closest("[data-go]");
       if(back){ e.preventDefault(); go(back.getAttribute("data-go")); return; }
       var open = e.target.closest("[data-open-order]");
@@ -553,6 +579,12 @@
         toast = "Address saved on this device only. Nothing was sent.";
         go("addresses");
       }
+    });
+    document.getElementById("acct-modal").addEventListener("submit", function(e){
+      if(window.RelayResearch && window.RelayResearch.onSubmit(e)) return;
+    });
+    main.addEventListener("change", function(e){
+      if(currentView==="research" && window.RelayResearch) window.RelayResearch.onChange(e);
     });
     document.getElementById("acct-modal-close").addEventListener("click", closeModal);
     document.getElementById("acct-modal").addEventListener("click", function(e){
