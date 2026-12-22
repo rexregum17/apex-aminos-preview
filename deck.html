@@ -79,6 +79,15 @@ button,select{font:inherit;color:inherit}
 .shots.pair{grid-template-columns:1fr}
 .shots.two{grid-template-columns:1fr 1fr}
 .shots.four{grid-template-columns:1fr 1fr;gap:10px}
+.shots.research-shots{grid-template-columns:minmax(0,1.72fr) minmax(0,0.78fr);align-items:start;gap:12px}
+.shots.research-shots figure img{max-height:min(68dvh,760px)}
+.slide-points{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;max-width:30em}
+.slide-points li{position:relative;padding-left:18px;font-size:clamp(15px,1.55vw,17px);line-height:1.42;color:#3a3c3f}
+.slide-points li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.slide-points strong{color:var(--ink);font-weight:500}
+.demo-row{margin-top:16px;font-size:14px}
+.demo-link{color:#007ea0;font-weight:500;text-decoration:none;border-bottom:1px solid #007ea0;padding-bottom:1px}
+.demo-link:hover{color:var(--ink);border-color:var(--ink)}
 figure{background:#fff;border:1px solid var(--line);overflow:hidden;min-width:0}
 figure a{display:block}
 figure img{width:100%;height:auto;max-height:min(74dvh,880px);object-fit:contain;object-position:top center;background:#fff;pointer-events:none}
@@ -95,7 +104,7 @@ figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid
   .slide-title,.slide-split,.slide-problem,.slide-safe{grid-template-columns:1fr;gap:20px}
   .slide-title h1{font-size:clamp(56px,18vw,88px)}
   .problems{grid-template-columns:1fr}
-  .shots.four,.shots.stack{grid-template-columns:1fr}
+  .shots.four,.shots.stack,.shots.research-shots{grid-template-columns:1fr}
   .shots.four figure img,.shots.stack figure img,figure img{max-height:none}
   .legal{position:static;margin:0 var(--pad) 64px;right:auto}
   .bar{bottom:8px}
@@ -244,7 +253,31 @@ figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid
     </div>
   </section>
 
-  <section class="slide slide-split" id="slide-8" data-slide="8" aria-label="Distributor program">
+  <section class="slide slide-split" id="slide-8" data-slide="8" aria-label="Research log bonus">
+    <div class="copy">
+      <p class="kicker">Free customer bonus · Research log</p>
+      <h2>A free research log for your customers</h2>
+      <ul class="slide-points">
+        <li><strong>Weight log and Compound log:</strong> Two charts with Week, Month and Year views. Tap a dot to see what was logged.</li>
+        <li><strong>8-color pick-and-go Vial shelf:</strong> Customers pick a cap color and a name. No uploads.</li>
+        <li><strong>Linked to Relay Orders:</strong> Every lot from the Orders tab links in automatically.</li>
+      </ul>
+      <p class="demo-row"><a class="demo-link" href="https://relay.nulimitz.com/account.html?demo=research" target="_blank" rel="noopener">Open the live demo: relay.nulimitz.com/account.html?demo=research</a></p>
+      <p class="note">For research use only. Not for human consumption. Example data only. <span class="ex">Example data</span></p>
+    </div>
+    <div class="shots research-shots">
+      <figure>
+        <a href="https://relay.nulimitz.com/account.html?demo=research" target="_blank" rel="noopener" aria-label="Open the live Research log demo in a new tab"><img src="assets/deck/research-log.png" alt="Live Research log tab with Weight log, Compound log and 8-color Vial shelf."></a>
+        <figcaption>Research log tab on desktop. Click to open the live demo.</figcaption>
+      </figure>
+      <figure>
+        <a href="https://relay.nulimitz.com/account.html?demo=research" target="_blank" rel="noopener" aria-label="Open the live Research log demo in a new tab"><img src="assets/deck/research-log-phone.png" alt="8-color Pick a vial modal on phone."></a>
+        <figcaption>Phone: Pick a vial.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide-split" id="slide-9" data-slide="9" aria-label="Distributor program">
     <div class="copy">
       <p class="kicker">Distributors</p>
       <h2>A single-tier affiliate program</h2>
@@ -263,7 +296,7 @@ figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid
     </div>
   </section>
 
-  <section class="slide slide-safe" id="slide-9" data-slide="9" aria-label="Safety built in">
+  <section class="slide slide-safe" id="slide-10" data-slide="10" aria-label="Safety built in">
     <div class="copy">
       <p class="kicker">Guardrails</p>
       <h2>Safety built in</h2>
@@ -290,7 +323,7 @@ figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid
     </div>
   </section>
 
-  <section class="slide slide-split" id="slide-10" data-slide="10" aria-label="Your brand">
+  <section class="slide slide-split" id="slide-11" data-slide="11" aria-label="Your brand">
     <div class="copy">
       <p class="kicker">White label</p>
       <h2>Your brand</h2>
@@ -309,7 +342,7 @@ figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid
     </div>
   </section>
 
-  <section class="slide slide-cta" id="slide-11" data-slide="11" aria-label="Next step">
+  <section class="slide slide-cta" id="slide-12" data-slide="12" aria-label="Next step">
     <div class="copy">
       <p class="kicker">Next step</p>
       <h2>See it live</h2>
@@ -331,7 +364,7 @@ figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid
 
 <nav class="bar" aria-label="Slide controls">
   <button type="button" id="prev" aria-label="Previous slide">&#8592;</button>
-  <div class="count" id="count" aria-live="polite"><b>1</b> / 11</div>
+  <div class="count" id="count" aria-live="polite"><b>1</b> / 12</div>
   <button type="button" id="next" aria-label="Next slide">&#8594;</button>
 </nav>
 
@@ -343,7 +376,7 @@ figcaption{padding:8px 10px;font-size:12px;color:var(--mut);border-top:1px solid
   var countEl = document.getElementById("count");
   var prevBtn = document.getElementById("prev");
   var nextBtn = document.getElementById("next");
-  var names = ["title","problem","inbox","quotes","warehouse","tracking","portal","distributors","safety","brand","next"];
+  var names = ["title","problem","inbox","quotes","warehouse","tracking","portal","research","distributors","safety","brand","next"];
 
   function indexFromHash(){
     var h = (location.hash||"").replace(/^#/, "").toLowerCase();

@@ -59,6 +59,11 @@ section p,section li{color:var(--ink)}
 .step h3{font-weight:500;font-size:15px;letter-spacing:-.02em;margin:0 0 6px}
 .step p{font-size:13px;color:#3a3c3f}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.bonus-grid{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.15fr);gap:20px;align-items:start;margin-top:20px}
+.bonus-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bonus-points li{position:relative;padding-left:16px;font-size:15px;line-height:1.5;color:#3a3c3f}
+.bonus-points li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.bonus-points strong{color:var(--ink);font-weight:500}
 .shot{border:1px solid var(--line);background:var(--soft)}
 .shot img{width:100%;height:auto}
 .shot figcaption{padding:10px 12px;font-size:13px;color:var(--mut);background:#fff;border-top:1px solid var(--line)}
@@ -104,7 +109,7 @@ section p,section li{color:var(--ink)}
 @media (max-width:860px){.growth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.growth-grid{grid-template-columns:1fr}}
 @media (max-width:860px){
-  .grid,.shots,.flow,.problems,.figures,.research-grid,.brands{grid-template-columns:1fr}
+  .grid,.shots,.bonus-grid,.flow,.problems,.figures,.research-grid,.brands{grid-template-columns:1fr}
   .wrap{padding-top:36px}
 }
 @media (min-width:861px) and (max-width:1100px){
@@ -430,6 +435,31 @@ section p,section li{color:var(--ink)}
     <p class="launch-note">Each brand launches only after the supplier's compliance review.</p>
   </section>
 
+  <section id="research-log">
+    <h2>Free customer bonus: Research log</h2>
+    <div class="prose">
+      <p>A free research log for your customers, built right into their Relay account.</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="card">
+        <h3>What customers get</h3>
+        <ul class="bonus-points">
+          <li><strong>Weight log and Compound log:</strong> Two charts with Week, Month and Year views. Tap a dot to see what was logged.</li>
+          <li><strong>8-color pick-and-go Vial shelf:</strong> Customers pick a cap color and a name. No uploads.</li>
+          <li><strong>Linked to Relay Orders:</strong> Every lot from the Orders tab links in automatically.</li>
+        </ul>
+        <div class="links" style="margin-top:20px">
+          <a class="chip solid" href="https://relay.nulimitz.com/account.html?demo=research" target="_blank" rel="noopener">Open the Research log demo</a>
+        </div>
+        <p class="ex-illust">For research use only. Not for human consumption. Example data only.</p>
+      </div>
+      <figure class="shot">
+        <a href="https://relay.nulimitz.com/account.html?demo=research" target="_blank" rel="noopener"><img src="assets/pitch-research-log.webp" alt="Live Research log tab with Weight log, Compound log and 8-color Vial shelf."></a>
+        <figcaption><a href="https://relay.nulimitz.com/account.html?demo=research" target="_blank" rel="noopener">Live Research log tab: Weight log, Compound log and 8-color Vial shelf</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section>
     <h2>Next steps</h2>
     <div class="prose">
@@ -444,6 +474,7 @@ section p,section li{color:var(--ink)}
       <a class="chip" href="admin.html#brands">See brand settings</a>
       <a class="chip" href="distributor.html">Open a distributor dashboard</a>
       <a class="chip" href="account.html?demo=orders#orders">See the customer portal</a>
+      <a class="chip" href="https://relay.nulimitz.com/account.html?demo=research" target="_blank" rel="noopener">See the Research log</a>
       <a class="chip" href="admin.html#reminders">See reorder reminders</a>
       <a class="chip" href="distributor.html#toolkit">See the distributor toolkit</a>
       <a class="chip" href="admin.html#replies">See saved replies</a>
